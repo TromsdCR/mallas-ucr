@@ -1,1081 +1,237 @@
 {
-  "id": "aduanas-ucr-plan1",
-  "careerCode": "330212",
-  "version": "Plan 1",
-  "status": "vigente",
-  "updatedAt": "2020-07-22",
-  "institution": "Escuela de Administración Pública · Universidad de Costa Rica",
-  "title": "Diplomado en Administración Aduanera y Bachillerato en Administración Aduanera y Comercio Exterior",
-  "subtitle": "Carrera 330212 · Plan de Estudio 1 (Bloque Común + 4 Énfasis de Licenciatura)",
-  "footnotes": [
-    "* TCU: Para optar por el grado de Bachillerato, el estudiantado debe aprobar 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
-    "** Grados: Ciclo V concluye el Diplomado (89 créditos). Ciclo VIII concluye el Bachillerato (141 créditos). Los énfasis de Licenciatura suman 30 créditos adicionales + TFG."
-  ],
-  "cycles": [
-    {
-      "roman": "I",
-      "courses": [
-        {
-          "code": "EG-I",
-          "name": "Curso Integrado de Humanidades I",
-          "cred": 6,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "EG-",
-          "name": "Curso de Arte",
-          "cred": 2,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "FL2075",
-          "name": "Técnicas de Expresión Escrita y Oral",
-          "cred": 2,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0243",
-          "name": "Métodos y Técnicas de Investigación",
-          "cred": 3,
-          "req": [],
-          "co": [
-            "FL2075"
-          ]
-        },
-        {
-          "code": "MA0001",
-          "name": "Precálculo",
-          "cred": 0,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XE0156",
-          "name": "Introducción a la Economía",
-          "cred": 4,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0240",
-          "name": "Introducción al Estado, Sociedad y Comercio",
-          "cred": 2,
-          "req": [],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "II",
-      "courses": [
-        {
-          "code": "EG-II",
-          "name": "Curso Integrado de Humanidades II",
-          "cred": 6,
-          "req": [
-            "EG-I"
-          ],
-          "co": []
-        },
-        {
-          "code": "EF-",
-          "name": "Actividad Deportiva",
-          "cred": 0,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "MA1021",
-          "name": "Cálculo para Ciencias Económicas I",
-          "cred": 4,
-          "req": [
-            "MA0001"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0201",
-          "name": "Economía Internacional",
-          "cred": 2,
-          "req": [
-            "XE0156"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0241",
-          "name": "Introducción al Derecho Aduanero",
-          "cred": 3,
-          "req": [
-            "XP0240"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0106"
-        },
-        {
-          "code": "XP0242",
-          "name": "Merceología y Clasificación I",
-          "cred": 3,
-          "req": [
-            "XP0240"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0106"
-        }
-      ]
-    },
-    {
-      "roman": "III",
-      "courses": [
-        {
-          "code": "SR-I",
-          "name": "Seminario de Realidad Nacional I",
-          "cred": 2,
-          "req": [
-            "EG-II"
-          ],
-          "co": []
-        },
-        {
-          "code": "LM0348",
-          "name": "Inglés para Adm. y Comercio I",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0246",
-          "name": "Teoría de las Organizaciones",
-          "cred": 3,
-          "req": [
-            "XP0201"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0247",
-          "name": "Comercio Multilateral y Regional I",
-          "cred": 3,
-          "req": [
-            "XP0240"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0106"
-        },
-        {
-          "code": "XP0301",
-          "name": "Aspectos Legales del Procedimiento Admin.",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0244",
-          "name": "Merceología y Clasificación II",
-          "cred": 3,
-          "req": [
-            "XP0242"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0213"
-        }
-      ]
-    },
-    {
-      "roman": "IV",
-      "milestoneAfter": {
-        "tag": "Requisito para TCU: 50% de créditos + SR-I",
-        "diamond": "TCU*"
-      },
-      "courses": [
-        {
-          "code": "SR-II",
-          "name": "Seminario de Realidad Nacional II",
-          "cred": 2,
-          "req": [
-            "SR-I"
-          ],
-          "co": []
-        },
-        {
-          "code": "LM0349",
-          "name": "Inglés para Adm. y Comercio II",
-          "cred": 3,
-          "req": [
-            "LM0348"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0250",
-          "name": "Planificación Estratégica",
-          "cred": 3,
-          "req": [
-            "XP0246"
-          ],
-          "co": [],
-          "equiv": "Eq: XP1002"
-        },
-        {
-          "code": "XP0249",
-          "name": "Comercio Multilateral y Regional II",
-          "cred": 3,
-          "req": [
-            "XP0247"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0302"
-        },
-        {
-          "code": "XP0527",
-          "name": "Derecho Aduanero",
-          "cred": 3,
-          "req": [
-            "XP0301"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0248",
-          "name": "Merceología y Clasificación III",
-          "cred": 3,
-          "req": [
-            "XP0244"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0233"
-        }
-      ]
-    },
-    {
-      "roman": "V",
-      "milestoneAfter": {
-        "tag": "Conclusión de Grado: Diplomado en Administración Aduanera (89 créditos)",
-        "diamond": "Diplomado**"
-      },
-      "courses": [
-        {
-          "code": "LM0350",
-          "name": "Inglés para Adm. y Comercio III",
-          "cred": 3,
-          "req": [
-            "LM0349"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0245",
-          "name": "Contabilidad para Comercio Internacional",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0502",
-          "name": "Regímenes Aduaneros y sus Procedimientos I",
-          "cred": 3,
-          "req": [
-            "XP0527"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0503",
-          "name": "Valoración Aduanera de Mercancías I",
-          "cred": 3,
-          "req": [
-            "XP0527"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0252",
-          "name": "Merceología y Clasificación IV",
-          "cred": 3,
-          "req": [
-            "XP0248"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0333"
-        },
-        {
-          "code": "XP0253",
-          "name": "Arancel y Barreras no Arancelarias",
-          "cred": 3,
-          "req": [
-            "XP0248"
-          ],
-          "co": [
-            "XP0252"
-          ],
-          "equiv": "Eq: XP0333 / CO: XP0105"
-        }
-      ]
-    },
-    {
-      "roman": "VI",
-      "courses": [
-        {
-          "code": "LM0351",
-          "name": "Inglés para Adm. y Comercio IV",
-          "cred": 3,
-          "req": [
-            "LM0350"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0251",
-          "name": "Finanzas",
-          "cred": 3,
-          "req": [
-            "XP0245"
-          ],
-          "co": [],
-          "equiv": "Eq: MA0230"
-        },
-        {
-          "code": "XP0254",
-          "name": "Mercadeo Estratégico",
-          "cred": 3,
-          "req": [
-            "XP0250"
-          ],
-          "co": [],
-          "equiv": "Eq: XP4016"
-        },
-        {
-          "code": "XP0602",
-          "name": "Regímenes Aduaneros y sus Procedimientos II",
-          "cred": 3,
-          "req": [
-            "XP0502"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0603",
-          "name": "Valoración Aduanera de Mercancías II",
-          "cred": 3,
-          "req": [
-            "XP0503"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0255",
-          "name": "Normas de Origen",
-          "cred": 3,
-          "req": [
-            "XP0253"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0501"
-        }
-      ]
-    },
-    {
-      "roman": "VII",
-      "courses": [
-        {
-          "code": "RP-1",
-          "name": "Repertorio",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0256",
-          "name": "Modelos de Negocios de la Economía Digital",
-          "cred": 3,
-          "req": [
-            "XP0254"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0801"
-        },
-        {
-          "code": "XP0258",
-          "name": "Acceso a Mercados en los Tratados Com.",
-          "cred": 3,
-          "req": [
-            "XP0249",
-            "XP0255"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0401, XP0601"
-        },
-        {
-          "code": "XP0257",
-          "name": "Introducción a la Logística",
-          "cred": 3,
-          "req": [
-            "XP0602",
-            "XP0603"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0259",
-          "name": "Control y Fiscalización Aduanera",
-          "cred": 3,
-          "req": [
-            "XP0602"
-          ],
-          "co": []
-        },
-        {
-          "code": "XP0260",
-          "name": "Taller Práctico",
-          "cred": 2,
-          "req": [
-            "XP0252",
-            "XP0253",
-            "XP0255",
-            "XP0602",
-            "XP0603"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0105, XP0501, XP0601"
-        }
-      ]
-    },
-    {
-      "roman": "VIII",
-      "milestoneAfter": {
-        "tag": "Conclusión de Grado: Bachillerato en Adm. Aduanera y Comercio Exterior (141 créditos)",
-        "diamond": "Bach.**"
-      },
-      "courses": [
-        {
-          "code": "OPT1090",
-          "name": "Optativo de Adm. Aduanera",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "XP0264",
-          "name": "Formulación de Proyectos",
-          "cred": 3,
-          "req": [
-            "XP0256"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0804"
-        },
-        {
-          "code": "XP0262",
-          "name": "Administración de Tratados y Mejores Prácticas",
-          "cred": 3,
-          "req": [
-            "XP0258"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0560"
-        },
-        {
-          "code": "XP0263",
-          "name": "Comercio de Servicios I",
-          "cred": 3,
-          "req": [
-            "XP0258"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0560"
-        },
-        {
-          "code": "XP0261",
-          "name": "Facilitación del Comercio",
-          "cred": 3,
-          "req": [
-            "XP0259"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0803"
-        },
-        {
-          "code": "XP0265",
-          "name": "Taller de TICs con Énfasis en Pedimentación",
-          "cred": 2,
-          "req": [
-            "XP0260"
-          ],
-          "co": [],
-          "equiv": "Eq: XP0702"
-        }
-      ]
-    }
-  ],
-  "emphases": [
-    {
-      "id": "1",
-      "title": "Énfasis 1: Licenciatura con Énfasis en Comercio Internacional",
-      "cycles": [
-        {
-          "roman": "IX",
-          "courses": [
-            {
-              "code": "XP0312",
-              "name": "Seminario de Investigación",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0266",
-              "name": "Comercio de Mercancías",
-              "cred": 3,
-              "req": [
-                "XP0263"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0563"
-            },
-            {
-              "code": "XP0267",
-              "name": "Comercio de Servicios II",
-              "cred": 3,
-              "req": [
-                "XP0263"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0563"
-            },
-            {
-              "code": "XP0268",
-              "name": "Solución de Controversias",
-              "cred": 3,
-              "req": [
-                "XP0262"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0574"
-            },
-            {
-              "code": "XP0269",
-              "name": "Atracción de Inversión Extranjera Directa",
-              "cred": 3,
-              "req": [
-                "XP0263"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0563"
-            }
-          ]
-        },
-        {
-          "roman": "X",
-          "courses": [
-            {
-              "code": "OPT1090",
-              "name": "Optativo de Adm. Aduanera",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0270",
-              "name": "Defensa Comercial",
-              "cred": 3,
-              "req": [
-                "XP0266"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0562"
-            },
-            {
-              "code": "XP0271",
-              "name": "Propiedad Intelectual",
-              "cred": 3,
-              "req": [
-                "XP0267",
-                "XP0269"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0272",
-              "name": "Reglas de Origen y sus Procedimientos",
-              "cred": 3,
-              "req": [
-                "XP0255",
-                "XP0266"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0601, XP0562"
-            },
-            {
-              "code": "XP0273",
-              "name": "Negociación de Tratados y Téc. de Negociación",
-              "cred": 3,
-              "req": [
-                "XP0266",
-                "XP0267",
-                "XP0268",
-                "XP0269"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0562"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "2",
-      "title": "Énfasis 2: Licenciatura con Énfasis en Logística y Cadena de Abastecimiento",
-      "cycles": [
-        {
-          "roman": "IX",
-          "courses": [
-            {
-              "code": "XP0312",
-              "name": "Seminario de Investigación",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0274",
-              "name": "Gestión de la Cadena de Abastecimiento",
-              "cred": 3,
-              "req": [
-                "XP0257"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0701"
-            },
-            {
-              "code": "XP0275",
-              "name": "Compra Venta Internacional y Medios de Pago",
-              "cred": 3,
-              "req": [
-                "XP0257"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0701"
-            },
-            {
-              "code": "XP0276",
-              "name": "Sistemas de Redes de Transporte",
-              "cred": 3,
-              "req": [
-                "XP0257"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0701"
-            },
-            {
-              "code": "XP0277",
-              "name": "Gestión de la Calidad en Logística",
-              "cred": 3,
-              "req": [
-                "XP0257"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0701"
-            }
-          ]
-        },
-        {
-          "roman": "X",
-          "courses": [
-            {
-              "code": "OPT1090",
-              "name": "Optativo de Adm. Aduanera",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0278",
-              "name": "Gestión Estratégica de Compras",
-              "cred": 3,
-              "req": [
-                "XP0274"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0279",
-              "name": "Tecnologías de la Información en Logística",
-              "cred": 3,
-              "req": [
-                "XP0274"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0280",
-              "name": "Gestión de Inventarios y Almacenes",
-              "cred": 3,
-              "req": [
-                "XP0274",
-                "XP0275",
-                "XP0276",
-                "XP0277"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0281",
-              "name": "Taller de Logística y Cadena de Abastecimiento",
-              "cred": 3,
-              "req": [
-                "XP0274",
-                "XP0275",
-                "XP0276",
-                "XP0277"
-              ],
-              "co": [
-                "XP0278",
-                "XP0279",
-                "XP0280"
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "3",
-      "title": "Énfasis 3: Licenciatura con Énfasis en Gestión de Organizaciones de Comercio Exterior",
-      "cycles": [
-        {
-          "roman": "IX",
-          "courses": [
-            {
-              "code": "XP0312",
-              "name": "Seminario de Investigación",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0282",
-              "name": "Mercadeo Internacional",
-              "cred": 3,
-              "req": [
-                "XP0251",
-                "XP0254",
-                "XP0264"
-              ],
-              "co": [],
-              "equiv": "Eq: XP3005, XP0801, XP0901"
-            },
-            {
-              "code": "XP0283",
-              "name": "Gestión y Procesos de las Organizaciones",
-              "cred": 3,
-              "req": [
-                "XP0251",
-                "XP0254",
-                "XP0264"
-              ],
-              "co": [],
-              "equiv": "Eq: XP3005, XP0801, XP0901"
-            },
-            {
-              "code": "XP0284",
-              "name": "Evaluación de Proyectos",
-              "cred": 3,
-              "req": [
-                "XP0251",
-                "XP0254",
-                "XP0264"
-              ],
-              "co": [],
-              "equiv": "Eq: XP3005, XP0801, XP0901"
-            },
-            {
-              "code": "XP0285",
-              "name": "Gestión de la Financiación de Operaciones Int.",
-              "cred": 3,
-              "req": [
-                "XP0251",
-                "XP0254",
-                "XP0264"
-              ],
-              "co": [],
-              "equiv": "Eq: XP3005, XP0801, XP0901"
-            }
-          ]
-        },
-        {
-          "roman": "X",
-          "courses": [
-            {
-              "code": "OPT1090",
-              "name": "Optativo de Adm. Aduanera",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0287",
-              "name": "Gestión de Servicios",
-              "cred": 3,
-              "req": [
-                "XP0282"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0289",
-              "name": "Liderazgo y Gestión Efectiva de Equipos",
-              "cred": 3,
-              "req": [
-                "XP0283"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0286",
-              "name": "Gestión de Riesgos Operativos y Financieros",
-              "cred": 3,
-              "req": [
-                "XP0285"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0288",
-              "name": "Etiqueta, Protocolo y Cultura de Negocios",
-              "cred": 3,
-              "req": [
-                "XP0285"
-              ],
-              "co": []
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "4",
-      "title": "Énfasis 4: Licenciatura con Énfasis en Gestión Aduanera",
-      "cycles": [
-        {
-          "roman": "IX",
-          "courses": [
-            {
-              "code": "XP0312",
-              "name": "Seminario de Investigación",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0313",
-              "name": "Análisis de Datos para Comercio Internacional",
-              "cred": 3,
-              "req": [
-                "MA1021",
-                "XP0201",
-                "XP0258"
-              ],
-              "co": [],
-              "equiv": "Eq: MA0230, XP0560"
-            },
-            {
-              "code": "XP0314",
-              "name": "Sistemas de Información Aduanera",
-              "cred": 3,
-              "req": [
-                "XP0265"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0104"
-            },
-            {
-              "code": "XP0315",
-              "name": "Regímenes Aduaneros y sus Procedimientos III",
-              "cred": 3,
-              "req": [
-                "XP0602"
-              ],
-              "co": []
-            },
-            {
-              "code": "XP0316",
-              "name": "Derecho Aduanero Especializado",
-              "cred": 3,
-              "req": [
-                "XP0265",
-                "XP0527",
-                "XP0602"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0104"
-            }
-          ]
-        },
-        {
-          "roman": "X",
-          "courses": [
-            {
-              "code": "OPT1090",
-              "name": "Optativo de Adm. Aduanera",
-              "cred": 3,
-              "req": [],
-              "co": []
-            },
-            {
-              "code": "XP0272",
-              "name": "Reglas de Origen y sus Procedimientos",
-              "cred": 3,
-              "req": [
-                "XP0255",
-                "XP0266"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0601, XP0562"
-            },
-            {
-              "code": "XP0317",
-              "name": "Gestión e Inteligencia del Riesgo Aduanero",
-              "cred": 3,
-              "req": [
-                "XP0259",
-                "XP0313",
-                "XP0314"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0803"
-            },
-            {
-              "code": "XP0318",
-              "name": "Política Aduanera y Gestión Tributaria",
-              "cred": 3,
-              "req": [
-                "XP0259",
-                "XP0260",
-                "XP0313",
-                "XP0314",
-                "XP0315",
-                "XP0316"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0803, XP0702"
-            },
-            {
-              "code": "XP0319",
-              "name": "Gerencia Aduanera",
-              "cred": 3,
-              "req": [
-                "XP0259",
-                "XP0264",
-                "XP0314"
-              ],
-              "co": [],
-              "equiv": "Eq: XP0803, XP0901"
-            }
-          ]
-        }
-      ]
-    }
-  ],
-  "optativesTitle": "Bloque Optativo · Optativos de Administración Aduanera (OPT1090)",
-  "optatives": [
-    {
-      "code": "XP0290",
-      "name": "Construcción e Interpretación de Indicadores de Gestión",
-      "req": "XP0250"
-    },
-    {
-      "code": "XP0291",
-      "name": "Economía de la Innovación",
-      "req": "XP0250"
-    },
-    {
-      "code": "XP0292",
-      "name": "Economía Política Internacional",
-      "req": "XP0249"
-    },
-    {
-      "code": "XP0293",
-      "name": "Elementos Esenciales en los Negocios Internacionales",
-      "req": ""
-    },
-    {
-      "code": "XP0294",
-      "name": "Emprendimiento Social",
-      "req": "XP0254"
-    },
-    {
-      "code": "XP0295",
-      "name": "Estudios de Mercado",
-      "req": "XP0254"
-    },
-    {
-      "code": "XP0296",
-      "name": "Financiamiento y Banca Internacional",
-      "req": "XP0251"
-    },
-    {
-      "code": "XP0297",
-      "name": "Haciendo Negocios con Asia",
-      "req": "XP0254"
-    },
-    {
-      "code": "XP0298",
-      "name": "Haciendo Negocios con Oriente Medio y África",
-      "req": "XP0254"
-    },
-    {
-      "code": "XP0299",
-      "name": "Haciendo Negocios con la Unión Europea",
-      "req": "XP0254"
-    },
-    {
-      "code": "XP0303",
-      "name": "Interpretando Datos Estadísticos",
-      "req": "XP0243"
-    },
-    {
-      "code": "XP0304",
-      "name": "Logística Inversa y Medio Ambiente",
-      "req": "XP0257"
-    },
-    {
-      "code": "XP0305",
-      "name": "Manejo de Bases de Datos",
-      "req": ""
-    },
-    {
-      "code": "XP0306",
-      "name": "OMA - Tendencias y Actualidad",
-      "req": "XP0259"
-    },
-    {
-      "code": "XP0307",
-      "name": "OMC - Tendencias y Actualidad",
-      "req": "XP0249"
-    },
-    {
-      "code": "XP0308",
-      "name": "Pasantía Profesional",
-      "req": "XP0260"
-    },
-    {
-      "code": "XP0309",
-      "name": "Presentando Licitaciones Internacionales",
-      "req": ""
-    },
-    {
-      "code": "XP0310",
-      "name": "Técnicas de Búsqueda de Empleo y Selección de Personal",
-      "req": ""
-    },
-    {
-      "code": "XP0311",
-      "name": "Toma de Decisiones",
-      "req": "XP0250"
-    }
-  ],
-  "fileName": "aduanas-ucr-plan1.json"
+"id": "aduanas-ucr-plan1",
+"fileName": "aduanas-ucr-plan1.json",
+"careerCode": "330212",
+"version": "Plan 1 (Versión 2020)",
+"status": "historico",
+"updatedAt": "2020-07-22",
+"institution": "Escuela de Administración Pública · Universidad de Costa Rica",
+"title": "Diplomado en Administración Aduanera y Bachillerato en Administración Aduanera y Comercio Exterior",
+"subtitle": "Carrera 330212 · Plan de Estudio 1 (Versión anterior 2020 con 4 cursos de Inglés)",
+"footnotes": [
+"* TCU: Para optar por el grado de Bachillerato, el estudiantado debe aprobar 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
+" Grados: Ciclo V concluye el Diplomado (89 créditos). Ciclo VIII concluye el Bachillerato (141 créditos). Los énfasis de Licenciatura suman 30 créditos adicionales + TFG."
+],
+"cycles": [
+{
+"roman": "I",
+"courses": [
+{ "code": "EG-I", "name": "Curso Integrado de Humanidades I", "cred": 6, "req": [], "co": [] },
+{ "code": "EG-", "name": "Curso de Arte", "cred": 2, "req": [], "co": [] },
+{ "code": "FL2075", "name": "Técnicas de Expresión Escrita y Oral", "cred": 2, "req": [], "co": [] },
+{ "code": "XP0243", "name": "Métodos y Técnicas de Investigación", "cred": 3, "req": [], "co": ["FL2075"] },
+{ "code": "MA0001", "name": "Precálculo", "cred": 0, "req": [], "co": [] },
+{ "code": "XE0156", "name": "Introducción a la Economía", "cred": 4, "req": [], "co": [] },
+{ "code": "XP0240", "name": "Introducción al Estado, Sociedad y Comercio", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "II",
+"courses": [
+{ "code": "EG-II", "name": "Curso Integrado de Humanidades II", "cred": 6, "req": ["EG-I"], "co": [] },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
+{ "code": "MA1021", "name": "Cálculo para Ciencias Económicas I", "cred": 4, "req": ["MA0001"], "co": [] },
+{ "code": "XP0201", "name": "Economía Internacional", "cred": 2, "req": ["XE0156"], "co": [] },
+{ "code": "XP0241", "name": "Introducción al Derecho Aduanero", "cred": 3, "req": ["XP0240"], "co": [], "equiv": "Eq: XP0106" },
+{ "code": "XP0242", "name": "Merceología y Clasificación I", "cred": 3, "req": ["XP0240"], "co": [], "equiv": "Eq: XP0106" }
+]
+},
+{
+"roman": "III",
+"courses": [
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] },
+{ "code": "LM0348", "name": "Inglés para Adm. y Comercio I", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0246", "name": "Teoría de las Organizaciones", "cred": 3, "req": ["XP0201"], "co": [] },
+{ "code": "XP0247", "name": "Comercio Multilateral y Regional I", "cred": 3, "req": ["XP0240"], "co": [], "equiv": "Eq: XP0106" },
+{ "code": "XP0301", "name": "Aspectos Legales del Procedimiento Admin.", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0244", "name": "Merceología y Clasificación II", "cred": 3, "req": ["XP0242"], "co": [], "equiv": "Eq: XP0213" }
+]
+},
+{
+"roman": "IV",
+"milestoneAfter": { "tag": "Requisito para TCU: 50% de créditos + SR-I", "diamond": "TCU*" },
+"courses": [
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] },
+{ "code": "LM0349", "name": "Inglés para Adm. y Comercio II", "cred": 3, "req": ["LM0348"], "co": [] },
+{ "code": "XP0250", "name": "Planificación Estratégica", "cred": 3, "req": ["XP0246"], "co": [], "equiv": "Eq: XP1002" },
+{ "code": "XP0249", "name": "Comercio Multilateral y Regional II", "cred": 3, "req": ["XP0247"], "co": [], "equiv": "Eq: XP0302" },
+{ "code": "XP0527", "name": "Derecho Aduanero", "cred": 3, "req": ["XP0301"], "co": [] },
+{ "code": "XP0248", "name": "Merceología y Clasificación III", "cred": 3, "req": ["XP0244"], "co": [], "equiv": "Eq: XP0233" }
+]
+},
+{
+"roman": "V",
+"milestoneAfter": { "tag": "Conclusión de Grado: Diplomado en Administración Aduanera (89 créditos)", "diamond": "Diplomado" },
+"courses": [
+{ "code": "LM0350", "name": "Inglés para Adm. y Comercio III", "cred": 3, "req": ["LM0349"], "co": [] },
+{ "code": "XP0245", "name": "Contabilidad para Comercio Internacional", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0502", "name": "Regímenes Aduaneros y sus Procedimientos I", "cred": 3, "req": ["XP0527"], "co": [] },
+{ "code": "XP0503", "name": "Valoración Aduanera de Mercancías I", "cred": 3, "req": ["XP0527"], "co": [] },
+{ "code": "XP0252", "name": "Merceología y Clasificación IV", "cred": 3, "req": ["XP0248"], "co": [], "equiv": "Eq: XP0333" },
+{ "code": "XP0253", "name": "Arancel y Barreras no Arancelarias", "cred": 3, "req": ["XP0248"], "co": ["XP0252"], "equiv": "Eq: XP0333 / CO: XP0105" }
+]
+},
+{
+"roman": "VI",
+"courses": [
+{ "code": "LM0351", "name": "Inglés para Adm. y Comercio IV", "cred": 3, "req": ["LM0350"], "co": [] },
+{ "code": "XP0251", "name": "Finanzas", "cred": 3, "req": ["XP0245"], "co": [], "equiv": "Eq: MA0230" },
+{ "code": "XP0254", "name": "Mercadeo Estratégico", "cred": 3, "req": ["XP0250"], "co": [], "equiv": "Eq: XP4016" },
+{ "code": "XP0602", "name": "Regímenes Aduaneros y sus Procedimientos II", "cred": 3, "req": ["XP0502"], "co": [] },
+{ "code": "XP0603", "name": "Valoración Aduanera de Mercancías II", "cred": 3, "req": ["XP0503"], "co": [] },
+{ "code": "XP0255", "name": "Normas de Origen", "cred": 3, "req": ["XP0253"], "co": [], "equiv": "Eq: XP0501" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "RP-1", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0256", "name": "Modelos de Negocios de la Economía Digital", "cred": 3, "req": ["XP0254"], "co": [], "equiv": "Eq: XP0801" },
+{ "code": "XP0258", "name": "Acceso a Mercados en los Tratados Com.", "cred": 3, "req": ["XP0249", "XP0255"], "co": [], "equiv": "Eq: XP0401, XP0601" },
+{ "code": "XP0257", "name": "Introducción a la Logística", "cred": 3, "req": ["XP0602", "XP0603"], "co": [] },
+{ "code": "XP0259", "name": "Control y Fiscalización Aduanera", "cred": 3, "req": ["XP0602"], "co": [] },
+{ "code": "XP0260", "name": "Taller Práctico", "cred": 2, "req": ["XP0252", "XP0253", "XP0255", "XP0602", "XP0603"], "co": [], "equiv": "Eq: XP0105, XP0501, XP0601" }
+]
+},
+{
+"roman": "VIII",
+"milestoneAfter": { "tag": "Conclusión de Grado: Bachillerato en Adm. Aduanera y Comercio Exterior (141 créditos)", "diamond": "Bach." },
+"courses": [
+{ "code": "OPT1090", "name": "Optativo de Adm. Aduanera", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0264", "name": "Formulación de Proyectos", "cred": 3, "req": ["XP0256"], "co": [], "equiv": "Eq: XP0804" },
+{ "code": "XP0262", "name": "Administración de Tratados y Mejores Prácticas", "cred": 3, "req": ["XP0258"], "co": [], "equiv": "Eq: XP0560" },
+{ "code": "XP0263", "name": "Comercio de Servicios I", "cred": 3, "req": ["XP0258"], "co": [], "equiv": "Eq: XP0560" },
+{ "code": "XP0261", "name": "Facilitación del Comercio", "cred": 3, "req": ["XP0259"], "co": [], "equiv": "Eq: XP0803" },
+{ "code": "XP0265", "name": "Taller de TICs con Énfasis en Pedimentación", "cred": 2, "req": ["XP0260"], "co": [], "equiv": "Eq: XP0702" }
+]
+}
+],
+"emphases": [
+{
+"id": "1",
+"title": "Énfasis 1: Licenciatura con Énfasis en Comercio Internacional",
+"cycles": [
+{
+"roman": "IX",
+"courses": [
+{ "code": "XP0312", "name": "Seminario de Investigación", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0266", "name": "Comercio de Mercancías", "cred": 3, "req": ["XP0263"], "co": [], "equiv": "Eq: XP0563" },
+{ "code": "XP0267", "name": "Comercio de Servicios II", "cred": 3, "req": ["XP0263"], "co": [], "equiv": "Eq: XP0563" },
+{ "code": "XP0268", "name": "Solución de Controversias", "cred": 3, "req": ["XP0262"], "co": [], "equiv": "Eq: XP0574" },
+{ "code": "XP0269", "name": "Atracción de Inversión Extranjera Directa", "cred": 3, "req": ["XP0263"], "co": [], "equiv": "Eq: XP0563" }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "OPT1090", "name": "Optativo de Adm. Aduanera", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0270", "name": "Defensa Comercial", "cred": 3, "req": ["XP0266"], "co": [], "equiv": "Eq: XP0562" },
+{ "code": "XP0271", "name": "Propiedad Intelectual", "cred": 3, "req": ["XP0267", "XP0269"], "co": [] },
+{ "code": "XP0272", "name": "Reglas de Origen y sus Procedimientos", "cred": 3, "req": ["XP0255", "XP0266"], "co": [], "equiv": "Eq: XP0601, XP0562" },
+{ "code": "XP0273", "name": "Negociación de Tratados y Téc. de Negociación", "cred": 3, "req": ["XP0266", "XP0267", "XP0268", "XP0269"], "co": [], "equiv": "Eq: XP0562" }
+]
+}
+]
+},
+{
+"id": "2",
+"title": "Énfasis 2: Licenciatura con Énfasis en Logística y Cadena de Abastecimiento",
+"cycles": [
+{
+"roman": "IX",
+"courses": [
+{ "code": "XP0312", "name": "Seminario de Investigación", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0274", "name": "Gestión de la Cadena de Abastecimiento", "cred": 3, "req": ["XP0257"], "co": [], "equiv": "Eq: XP0701" },
+{ "code": "XP0275", "name": "Compra Venta Internacional y Medios de Pago", "cred": 3, "req": ["XP0257"], "co": [], "equiv": "Eq: XP0701" },
+{ "code": "XP0276", "name": "Sistemas de Redes de Transporte", "cred": 3, "req": ["XP0257"], "co": [], "equiv": "Eq: XP0701" },
+{ "code": "XP0277", "name": "Gestión de la Calidad en Logística", "cred": 3, "req": ["XP0257"], "co": [], "equiv": "Eq: XP0701" }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "OPT1090", "name": "Optativo de Adm. Aduanera", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0278", "name": "Gestión Estratégica de Compras", "cred": 3, "req": ["XP0274"], "co": [] },
+{ "code": "XP0279", "name": "Tecnologías de la Información en Logística", "cred": 3, "req": ["XP0274"], "co": [] },
+{ "code": "XP0280", "name": "Gestión de Inventarios y Almacenes", "cred": 3, "req": ["XP0274", "XP0275", "XP0276", "XP0277"], "co": [] },
+{ "code": "XP0281", "name": "Taller de Logística y Cadena de Abastecimiento", "cred": 3, "req": ["XP0274", "XP0275", "XP0276", "XP0277"], "co": ["XP0278", "XP0279", "XP0280"] }
+]
+}
+]
+},
+{
+"id": "3",
+"title": "Énfasis 3: Licenciatura con Énfasis en Gestión de Organizaciones de Comercio Exterior",
+"cycles": [
+{
+"roman": "IX",
+"courses": [
+{ "code": "XP0312", "name": "Seminario de Investigación", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0282", "name": "Mercadeo Internacional", "cred": 3, "req": ["XP0251", "XP0254", "XP0264"], "co": [], "equiv": "Eq: XP3005, XP0801, XP0901" },
+{ "code": "XP0283", "name": "Gestión y Procesos de las Organizaciones", "cred": 3, "req": ["XP0251", "XP0254", "XP0264"], "co": [], "equiv": "Eq: XP3005, XP0801, XP0901" },
+{ "code": "XP0284", "name": "Evaluación de Proyectos", "cred": 3, "req": ["XP0251", "XP0254", "XP0264"], "co": [], "equiv": "Eq: XP3005, XP0801, XP0901" },
+{ "code": "XP0285", "name": "Gestión de la Financiación de Operaciones Int.", "cred": 3, "req": ["XP0251", "XP0254", "XP0264"], "co": [], "equiv": "Eq: XP3005, XP0801, XP0901" }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "OPT1090", "name": "Optativo de Adm. Aduanera", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0287", "name": "Gestión de Servicios", "cred": 3, "req": ["XP0282"], "co": [] },
+{ "code": "XP0289", "name": "Liderazgo y Gestión Efectiva de Equipos", "cred": 3, "req": ["XP0283"], "co": [] },
+{ "code": "XP0286", "name": "Gestión de Riesgos Operativos y Financieros", "cred": 3, "req": ["XP0285"], "co": [] },
+{ "code": "XP0288", "name": "Etiqueta, Protocolo y Cultura de Negocios", "cred": 3, "req": ["XP0285"], "co": [] }
+]
+}
+]
+},
+{
+"id": "4",
+"title": "Énfasis 4: Licenciatura con Énfasis en Gestión Aduanera",
+"cycles": [
+{
+"roman": "IX",
+"courses": [
+{ "code": "XP0312", "name": "Seminario de Investigación", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0313", "name": "Análisis de Datos para Comercio Internacional", "cred": 3, "req": ["MA1021", "XP0201", "XP0258"], "co": [], "equiv": "Eq: MA0230, XP0560" },
+{ "code": "XP0314", "name": "Sistemas de Información Aduanera", "cred": 3, "req": ["XP0265"], "co": [], "equiv": "Eq: XP0104" },
+{ "code": "XP0315", "name": "Regímenes Aduaneros y sus Procedimientos III", "cred": 3, "req": ["XP0602"], "co": [] },
+{ "code": "XP0316", "name": "Derecho Aduanero Especializado", "cred": 3, "req": ["XP0265", "XP0527", "XP0602"], "co": [], "equiv": "Eq: XP0104" }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "OPT1090", "name": "Optativo de Adm. Aduanera", "cred": 3, "req": [], "co": [] },
+{ "code": "XP0272", "name": "Reglas de Origen y sus Procedimientos", "cred": 3, "req": ["XP0255", "XP0266"], "co": [], "equiv": "Eq: XP0601, XP0562" },
+{ "code": "XP0317", "name": "Gestión e Inteligencia del Riesgo Aduanero", "cred": 3, "req": ["XP0259", "XP0313", "XP0314"], "co": [], "equiv": "Eq: XP0803" },
+{ "code": "XP0318", "name": "Política Aduanera y Gestión Tributaria", "cred": 3, "req": ["XP0259", "XP0260", "XP0313", "XP0314", "XP0315", "XP0316"], "co": [], "equiv": "Eq: XP0803, XP0702" },
+{ "code": "XP0319", "name": "Gerencia Aduanera", "cred": 3, "req": ["XP0259", "XP0264", "XP0314"], "co": [], "equiv": "Eq: XP0803, XP0901" }
+]
+}
+]
+}
+],
+"optativesTitle": "Bloque Optativo · Optativos de Administración Aduanera (OPT1090)",
+"optatives": [
+{ "code": "XP0290", "name": "Construcción e Interpretación de Indicadores de Gestión", "req": "XP0250" },
+{ "code": "XP0291", "name": "Economía de la Innovación", "req": "XP0250" },
+{ "code": "XP0292", "name": "Economía Política Internacional", "req": "XP0249" },
+{ "code": "XP0293", "name": "Elementos Esenciales en los Negocios Internacionales", "req": "" },
+{ "code": "XP0294", "name": "Emprendimiento Social", "req": "XP0254" },
+{ "code": "XP0295", "name": "Estudios de Mercado", "req": "XP0254" },
+{ "code": "XP0296", "name": "Financiamiento y Banca Internacional", "req": "XP0251" },
+{ "code": "XP0297", "name": "Haciendo Negocios con Asia", "req": "XP0254" },
+{ "code": "XP0298", "name": "Haciendo Negocios con Oriente Medio y África", "req": "XP0254" },
+{ "code": "XP0299", "name": "Haciendo Negocios con la Unión Europea", "req": "XP0254" },
+{ "code": "XP0303", "name": "Interpretando Datos Estadísticos", "req": "XP0243" },
+{ "code": "XP0304", "name": "Logística Inversa y Medio Ambiente", "req": "XP0257" },
+{ "code": "XP0305", "name": "Manejo de Bases de Datos", "req": "" },
+{ "code": "XP0306", "name": "OMA - Tendencias y Actualidad", "req": "XP0259" },
+{ "code": "XP0307", "name": "OMC - Tendencias y Actualidad", "req": "XP0249" },
+{ "code": "XP0308", "name": "Pasantía Profesional", "req": "XP0260" },
+{ "code": "XP0309", "name": "Presentando Licitaciones Internacionales", "req": "" },
+{ "code": "XP0310", "name": "Técnicas de Búsqueda de Empleo y Selección de Personal", "req": "" },
+{ "code": "XP0311", "name": "Toma de Decisiones", "req": "XP0250" }
+]
 }
