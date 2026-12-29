@@ -132,6 +132,7 @@
 
     .cycle-courses {
       display: grid;
+      grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
       gap: 10px;
       align-items: end;
     }
@@ -518,17 +519,154 @@
       overflow-x: auto;
     }
 
-    @media (max-width: 980px) {
+    /* Tablets (768px - 980px): mantiene diseño horizontal con scroll suave si hace falta */
+    @media screen and (max-width: 980px) and (min-width: 768px) {
       .sheet {
-        padding: 16px 12px;
+        padding: 18px 14px;
       }
       .cycle-row,
       .grid-top-labels,
       .milestone-divider {
-        min-width: 860px;
+        min-width: 820px;
       }
       .optativos-grid {
         grid-template-columns: 1fr;
+      }
+    }
+
+    /* Celulares (< 768px): diseño vertical en tarjetas de 2 columnas, cero scroll horizontal */
+    @media screen and (max-width: 767px) {
+      body {
+        overflow-x: hidden;
+      }
+      .sheet {
+        padding: 16px 12px 20px;
+        border-radius: 12px;
+      }
+      .doc-header h1 {
+        font-size: 14.5px;
+        line-height: 1.3;
+      }
+      .doc-header .inst {
+        font-size: 11px;
+      }
+      .doc-header .meta {
+        gap: 6px 10px;
+        font-size: 11px;
+      }
+      .sheet-scroll-wrap {
+        overflow-x: visible;
+      }
+      .grid-top-labels {
+        display: none;
+      }
+      .cycle-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        min-width: 0;
+        padding: 12px 0 14px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+      .cycle-roman {
+        order: 1;
+        padding: 3px 10px;
+        margin-bottom: 10px;
+        font-size: 13px;
+        background: #0f172a;
+        color: #ffffff;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        align-self: center;
+      }
+      .cycle-roman::before {
+        content: "Ciclo";
+        font-family: "Inter", sans-serif;
+        font-size: 11px;
+        font-weight: 600;
+        opacity: 0.85;
+      }
+      .cycle-credits {
+        order: 2;
+        padding: 3px 10px;
+        margin-bottom: 10px;
+        font-size: 12px;
+        color: #334155;
+        background: #f1f5f9;
+        border: 1px solid #e2e8f0;
+        border-radius: 999px;
+        align-self: center;
+      }
+      .cycle-credits::after {
+        content: " créd.";
+        font-weight: 600;
+      }
+      .cycle-courses {
+        order: 3;
+        width: 100%;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .req-block {
+        min-height: 18px;
+      }
+      .req-text-stack {
+        font-size: 8.5px;
+      }
+      .course-pill {
+        border-radius: 20px;
+        min-height: 66px;
+        padding: 8px 6px;
+      }
+      .course-code {
+        font-size: 10px;
+      }
+      .course-name {
+        font-size: 9.5px;
+      }
+      .add-course-btn {
+        border-radius: 20px;
+        min-height: 66px;
+      }
+      .milestone-divider {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 10px 0;
+      }
+      .dashed-line-wrap {
+        width: 100%;
+        gap: 6px;
+      }
+      .milestone-tag {
+        white-space: normal;
+        text-align: center;
+        font-size: 9.5px;
+        line-height: 1.25;
+        padding: 4px 10px;
+      }
+      .diamond-cell {
+        display: none;
+      }
+      .optativos-grid {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+      /* Banner de curso seleccionado fijo abajo en celular */
+      #selectionBanner:not(.hidden) {
+        position: fixed;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        z-index: 45;
+        margin: 0;
+        max-height: 32vh;
+        overflow-y: auto;
+        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+        border: 1px solid rgba(255, 255, 255, 0.15);
       }
     }
 
@@ -577,10 +715,10 @@
        BARRA SUPERIOR DE NAVEGACIÓN DEL PORTAL (No se imprime)
        ========================================================================= -->
   <nav class="no-print sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
-    <div class="max-w-[1240px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+    <div class="max-w-[1240px] mx-auto px-3 sm:px-4 py-2 sm:py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
         <span id="brandSignature" class="font-extrabold tracking-tight text-sm text-white whitespace-nowrap select-none cursor-default">
-          Mallas Curriculares <span class="text-slate-400 font-semibold text-xs">· Troms</span>
+          Mallas <span class="hidden sm:inline">Curriculares</span> <span class="text-slate-400 font-semibold text-xs">· Troms</span>
           <span class="admin-only ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-bold align-middle">ADMIN</span>
         </span>
 
@@ -595,8 +733,8 @@
 
         <!-- Botón de búsqueda rápida de carreras (Ctrl + K) -->
         <button id="btnOpenSearch" type="button"
-          class="flex items-center justify-between gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 transition max-w-xs sm:max-w-md min-w-[200px]">
-          <span class="flex items-center gap-1.5 truncate">
+          class="flex items-center justify-between gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-2.5 sm:px-3 py-1.5 text-xs text-slate-100 transition w-full sm:w-auto sm:max-w-md sm:min-w-[220px] min-w-0">
+          <span class="flex items-center gap-1.5 truncate min-w-0">
             <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
             </svg>
@@ -614,7 +752,8 @@
           Editar Malla
         </button>
         <button id="btnDownloadHTML" type="button" class="plan-only px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">
-          Descargar HTML Interactivo
+          <span class="hidden sm:inline">Descargar HTML Interactivo</span>
+          <span class="sm:hidden">Descargar HTML</span>
         </button>
         <button id="btnExportJSON" type="button" class="admin-only plan-only px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition" title="Exportar solo el plan actual en JSON">
           JSON ↓
@@ -666,30 +805,30 @@
   <!-- =========================================================================
        BARRA SECUNDARIA DE INTERACCIÓN Y PROGRESO (No se imprime)
        ========================================================================= -->
-  <div class="no-print plan-only max-w-[1240px] w-full mx-auto px-4 mt-4 mb-4">
-    <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+  <div class="no-print plan-only max-w-[1240px] w-full mx-auto px-3 sm:px-4 mt-3 sm:mt-4 mb-3 sm:mb-4">
+    <div class="bg-white border border-slate-200 rounded-xl px-3 sm:px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
       <!-- Modo de vista / clic -->
-      <div class="flex flex-wrap items-center gap-2">
-        <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Vista / Modo:</span>
-        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
-          <button id="modeDepsBtn" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
-            Ver Requisitos
+      <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
+        <span class="hidden sm:inline text-xs font-bold text-slate-600 uppercase tracking-wide">Vista / Modo:</span>
+        <div class="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+          <button id="modeDepsBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold bg-white text-slate-900 shadow-sm transition text-center">
+            Requisitos
           </button>
-          <button id="modeProgressBtn" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-            Marcar Aprobados
+          <button id="modeProgressBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition text-center">
+            Aprobados
           </button>
-          <button id="modeHistoryBtn" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
-            Mi Historial y Ponderado
+          <button id="modeHistoryBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition text-center">
+            Historial / Pond.
           </button>
         </div>
 
         <!-- Filtro de énfasis (se oculta si el plan no tiene énfasis) -->
-        <div id="enfasisFilterWrap" class="hidden items-center gap-1.5 ml-1">
-          <select id="enfasisFilter" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 font-medium">
+        <div id="enfasisFilterWrap" class="hidden items-center gap-1.5 w-full sm:w-auto max-w-full min-w-0 sm:ml-1">
+          <select id="enfasisFilter" class="w-full sm:w-auto max-w-full text-xs border border-slate-300 rounded-lg px-2.5 py-2 sm:py-1.5 bg-slate-50 text-slate-800 font-medium truncate">
           </select>
         </div>
 
-        <button id="btnToggleEquiv" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+        <button id="btnToggleEquiv" class="hidden w-full sm:w-auto px-2.5 py-2 sm:py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
           Equivalencias / Transición
         </button>
       </div>
@@ -1802,7 +1941,7 @@
               class="edit-only mx-auto mt-1 text-[10px] text-red-500 hover:text-red-700 font-sans font-bold"
               title="Eliminar ciclo">✕</button>` : ""}
           </div>
-          <div class="cycle-courses" style="grid-template-columns: repeat(${cols}, minmax(0, 1fr));">
+          <div class="cycle-courses" style="--cols: ${cols};">
             ${cycle.courses.map((c, idx) => buildCourseSlotHTML(c, scope, enfIdx, cycIdx, idx, statusSets)).join("")}
             <div class="course-slot">
               <div class="req-block"></div>
@@ -2947,7 +3086,7 @@
     .credits-col-title { text-align: center; font-size: 11px; font-weight: 700; color: #374151; }
     .cycle-row { padding: 6px 0 10px; }
     .cycle-roman { font-family: Georgia, serif; font-size: 16px; font-weight: 700; text-align: center; align-self: end; padding-bottom: 24px; }
-    .cycle-courses { display: grid; gap: 10px; align-items: end; }
+    .cycle-courses { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 10px; align-items: end; }
     .cycle-credits { text-align: center; font-size: 15px; font-weight: 700; align-self: end; padding-bottom: 24px; }
     .course-slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
     .req-block { width: 100%; min-height: 24px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 2px; }
@@ -2983,6 +3122,24 @@
     .opt-item { padding: 4px 0; border-bottom: 1px dotted #e2e8f0; }
     .footnotes { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #374151; line-height: 1.45; }
     .legal-footer { max-width: 1220px; margin: 18px auto 0; text-align: center; font-size: 11px; color: #64748b; line-height: 1.4; }
+    @media screen and (max-width: 767px) {
+      body { padding: 10px 8px 36px; overflow-x: hidden; }
+      .sheet { padding: 14px 10px; overflow-x: visible; }
+      .select { width: 100%; max-width: 100%; }
+      .grid-top-labels { display: none; }
+      .cycle-row { display: flex; flex-wrap: wrap; justify-content: space-between; min-width: 0; padding: 12px 0; border-bottom: 1px solid #e2e8f0; }
+      .cycle-roman { order: 1; padding: 3px 10px; margin-bottom: 10px; font-size: 13px; background: #0f172a; color: #fff; border-radius: 999px; }
+      .cycle-roman::before { content: "Ciclo "; font-family: sans-serif; font-size: 11px; }
+      .cycle-credits { order: 2; padding: 3px 10px; margin-bottom: 10px; font-size: 12px; background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 999px; }
+      .cycle-credits::after { content: " créd."; }
+      .cycle-courses { order: 3; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .course-pill { border-radius: 20px; min-height: 64px; padding: 8px 6px; }
+      .milestone-divider { display: flex; flex-direction: column; min-width: 0; margin: 10px 0; }
+      .dashed-line-wrap { width: 100%; }
+      .diamond-cell { display: none; }
+      .optativos-grid { grid-template-columns: 1fr; }
+      .banner.visible { position: fixed; bottom: 10px; left: 10px; right: 10px; z-index: 45; margin: 0; box-shadow: 0 10px 25px rgba(15,23,42,.35); }
+    }
     @media print { @page { size: letter landscape; margin: 0.7cm; } body { background: #fff; padding: 0; } .no-print { display: none !important; } .sheet { border: none; box-shadow: none; margin: 0; padding: 0; page-break-after: always; } .sheet:last-of-type { page-break-after: auto; } .co-badge, .course-pill.is-passed { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
   </style>
 </head>
@@ -3024,7 +3181,7 @@
     }
     function cycHTML(cyc){
       const cols = Math.max((cyc.courses||[]).length, 5);
-      let h = '<div class="cycle-row"><div class="cycle-roman">'+cyc.roman+'</div><div class="cycle-courses" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+(cyc.courses||[]).map(courseHTML).join("")+'</div><div class="cycle-credits">'+sum(cyc.courses)+'</div></div>';
+      let h = '<div class="cycle-row"><div class="cycle-roman">'+cyc.roman+'</div><div class="cycle-courses" style="--cols:'+cols+'">'+(cyc.courses||[]).map(courseHTML).join("")+'</div><div class="cycle-credits">'+sum(cyc.courses)+'</div></div>';
       if(cyc.milestoneAfter) h += '<div class="milestone-divider"><div class="dashed-line-wrap"><div class="dashed-line"></div><span class="milestone-tag">'+cyc.milestoneAfter.tag+'</span><div class="dashed-line"></div></div><div class="diamond-cell"><div class="diamond-box"><span class="diamond-label">'+cyc.milestoneAfter.diamond+'</span></div></div></div>';
       return h;
     }
