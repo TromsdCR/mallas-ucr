@@ -202,14 +202,19 @@
     }
 
     .equiv-note {
-      font-size: 8.5px;
-      font-weight: 400;
-      color: #6b7280;
+      font-size: 9px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1px solid #fde68a;
+      border-radius: 4px;
+      padding: 0 4px;
+      margin-top: 2px;
       display: none;
     }
 
     body.show-equiv .equiv-note {
-      display: block;
+      display: inline-block;
     }
 
     .elbow-arrow {
@@ -472,17 +477,19 @@
       display: none !important;
     }
 
-    /* Controles exclusivos de modo edición */
-    .edit-only {
-      display: none;
+    /* Controles exclusivos de modo edición (solo en Modo Admin) */
+    body:not(.edit-mode) .edit-only,
+    body:not(.is-admin) .edit-only {
+      display: none !important;
     }
-    body.edit-mode .edit-only {
+    body.is-admin.edit-mode .edit-only {
       display: inline-flex;
     }
-    .edit-only-block {
-      display: none;
+    body:not(.edit-mode) .edit-only-block,
+    body:not(.is-admin) .edit-only-block {
+      display: none !important;
     }
-    body.edit-mode .edit-only-block {
+    body.is-admin.edit-mode .edit-only-block {
       display: block;
     }
     .add-course-btn {
@@ -683,7 +690,7 @@
         </div>
 
         <button id="btnToggleEquiv" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
-          Ver equivalencias
+          Equivalencias / Transición
         </button>
       </div>
 
@@ -1713,6 +1720,7 @@
     function buildCourseSlotHTML(course, scope, enfIdx, cycIdx, courseIdx, statusSets) {
       const hasReq = course.req && course.req.length > 0;
       const hasCo = course.co && course.co.length > 0;
+      const hasEquiv = Boolean(course.equiv);
       let reqBlockHTML = `<div class="req-block"></div>`;
 
       if (hasReq || hasCo) {
@@ -1722,7 +1730,7 @@
         const coLines = hasCo
           ? formatCodeLines(course.co, 2).map(l => `<span class="co-badge">CO: ${l}</span>`).join("")
           : "";
-        const equivHTML = course.equiv
+        const equivHTML = hasEquiv
           ? `<span class="equiv-note">${course.equiv}</span>`
           : "";
 
@@ -1736,6 +1744,12 @@
               </div>
               ${getElbowArrowSVG()}
             </div>
+          </div>
+        `;
+      } else if (hasEquiv) {
+        reqBlockHTML = `
+          <div class="req-block">
+            <span class="equiv-note">${course.equiv}</span>
           </div>
         `;
       }
@@ -1761,6 +1775,7 @@
                data-cred="${course.cred}"
                data-req="${reqAttr}"
                data-co="${coAttr}"
+               data-equiv="${(course.equiv || "").replace(/"/g, "&quot;")}"
                data-scope="${scope}"
                data-enf="${enfIdx}"
                data-cyc="${cycIdx}"
@@ -1776,15 +1791,16 @@
 
     function buildCycleRowHTML(cycle, scope, enfIdx, cycIdx, statusSets) {
       const cycleCredits = sumCredits(cycle.courses);
-      const cols = Math.max(cycle.courses.length + (isEditMode ? 1 : 0), 5);
+      const cols = Math.max(cycle.courses.length + (isAdminMode && isEditMode ? 1 : 0), 5);
 
       let html = `
         <div class="cycle-row">
           <div class="cycle-roman">
-            ${cycle.roman}
+            <div>${cycle.roman}</div>
+            ${(isAdminMode && isEditMode) ? `
             <button type="button" onclick="deleteCycle('${scope}', ${enfIdx}, ${cycIdx})"
-              class="edit-only block mx-auto mt-1 text-[10px] text-red-500 hover:text-red-700 font-sans font-bold"
-              title="Eliminar ciclo">✕</button>
+              class="edit-only mx-auto mt-1 text-[10px] text-red-500 hover:text-red-700 font-sans font-bold"
+              title="Eliminar ciclo">✕</button>` : ""}
           </div>
           <div class="cycle-courses" style="grid-template-columns: repeat(${cols}, minmax(0, 1fr));">
             ${cycle.courses.map((c, idx) => buildCourseSlotHTML(c, scope, enfIdx, cycIdx, idx, statusSets)).join("")}
@@ -2753,11 +2769,14 @@
       });
 
       const banner = document.getElementById("selectionBanner");
+      const equivTxt = pillEl.dataset.equiv
+        ? ` &nbsp;|&nbsp; <span class="text-amber-300">Equiv. / Transición: <strong>${pillEl.dataset.equiv}</strong></span>`
+        : "";
       document.getElementById("selectionInfo").innerHTML = `
         <strong>${code} · ${pillEl.dataset.name}</strong> &nbsp;|&nbsp;
         Requisitos: <strong>${reqs.length ? reqs.join(", ") : "Ninguno"}</strong> &nbsp;|&nbsp;
         Correquisitos: <strong>${cos.length ? cos.join(", ") : "Ninguno"}</strong> &nbsp;|&nbsp;
-        Desbloquea: <strong>${unlocked.size ? Array.from(unlocked).join(", ") : "Ninguno directo"}</strong>
+        Desbloquea: <strong>${unlocked.size ? Array.from(unlocked).join(", ") : "Ninguno directo"}</strong>${equivTxt}
       `;
       banner.classList.remove("hidden");
     }
@@ -2935,8 +2954,8 @@
     .req-inner { display: inline-flex; align-items: flex-end; max-width: 100%; }
     .req-text-stack { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 9.5px; line-height: 1.15; font-weight: 600; padding-right: 4px; padding-bottom: 4px; }
     .co-badge { color: var(--accent-co); background: var(--accent-co-bg); border: 1px solid var(--accent-co-border); border-radius: 3px; padding: 0 3px; margin-top: 1px; font-weight: 700; font-size: 9px; }
-    .equiv-note { font-size: 8.5px; font-weight: 400; color: #6b7280; display: none; }
-    body.show-equiv .equiv-note { display: block; }
+    .equiv-note { font-size: 9px; font-weight: 700; color: #92400e; background: #fef3c7; border: 1px solid #fde68a; border-radius: 4px; padding: 0 4px; margin-top: 2px; display: none; }
+    body.show-equiv .equiv-note { display: inline-block; }
     .elbow-arrow { width: 14px; height: 18px; flex-shrink: 0; margin-bottom: -2px; }
     .course-pill { width: 100%; min-height: 68px; border: 1.8px solid var(--border-course); border-radius: 34px; background: #fff; padding: 7px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; transition: .12s; }
     .course-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,.1); }
@@ -2973,7 +2992,7 @@
       <button id="mDeps" class="btn active">Ver Requisitos</button>
       <button id="mProg" class="btn">Marcar Aprobados</button>
       <select id="enfSel" class="select" style="display:none;"></select>
-      <button id="eqBtn" class="btn" style="display:none;">Ver equivalencias</button>
+      <button id="eqBtn" class="btn" style="display:none;">Equivalencias / Transición</button>
     </div>
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;">
       <span id="progLbl" style="display:none;font-weight:700;color:#059669;"></span>
@@ -2999,7 +3018,7 @@
       const reqBlk = has ? '<div class="req-block"><div class="req-inner"><div class="req-text-stack">' +
         fmt(r).map(l=>'<span>'+l+'</span>').join("") +
         fmt(co).map(l=>'<span class="co-badge">CO: '+l+'</span>').join("") +
-        (c.equiv ? '<span class="equiv-note">'+c.equiv+'</span>' : '') + '</div>'+arrow+'</div></div>' : '<div class="req-block"></div>';
+        (c.equiv ? '<span class="equiv-note">'+c.equiv+'</span>' : '') + '</div>'+arrow+'</div></div>' : (c.equiv ? '<div class="req-block"><span class="equiv-note">'+c.equiv+'</span></div>' : '<div class="req-block"></div>');
       const isP = passed.has(c.code);
       return '<div class="course-slot">'+reqBlk+'<div class="course-pill '+(isP?'is-passed':'')+'" data-code="'+c.code+'" data-name="'+c.name+'" data-req="'+r.join(",")+'" data-co="'+co.join(",")+'">'+(isP?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+c.code+'</div><div class="course-name">'+c.name+'</div><div class="course-cred">('+c.cred+')</div></div></div>';
     }
@@ -3259,7 +3278,10 @@
       document.getElementById("enfasisFilter").addEventListener("change", renderActivePlan);
       document.getElementById("btnToggleEquiv").addEventListener("click", (e) => {
         const on = document.body.classList.toggle("show-equiv");
-        e.target.textContent = on ? "Ocultar equivalencias" : "Ver equivalencias";
+        e.target.textContent = on ? "Ocultar equivalencias / transición" : "Equivalencias / Transición";
+        e.target.classList.toggle("bg-amber-100", on);
+        e.target.classList.toggle("border-amber-400", on);
+        e.target.classList.toggle("text-amber-900", on);
       });
 
       document.getElementById("btnToggleEdit").addEventListener("click", (e) => {
