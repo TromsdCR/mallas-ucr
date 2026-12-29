@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<!--
+  Mallas Curriculares Interactivas · Portal y Generador
+  Copyright (c) 2026 Troms
+  Licencia: Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)
+  https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es
+  Herramienta estudiantil independiente. Los planes de estudio oficiales pertenecen a la Universidad de Costa Rica (UCR).
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Troms" />
+  <title>Mallas Curriculares Interactivas · por Troms</title>
+  <!-- Tailwind CSS para la interfaz del portal y modales -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       ESTILOS DEL DOCUMENTO DE MALLA CURRICULAR (Estilo Ingeniería Eléctrica)
+       ========================================================================= */
+    :root {
+      --bg-sheet: #ffffff;
+      --ink-main: #111827;
+      --border-course: #1f2937;
+      --accent-req: #111827;
+      --accent-co: #1d4ed8;
+      --accent-co-bg: #eff6ff;
+      --accent-co-border: #bfdbfe;
+
+      --hl-selected-bg: #1e293b;
+      --hl-selected-text: #ffffff;
+      --hl-req-bg: #fef3c7;
+      --hl-req-border: #d97706;
+      --hl-co-bg: #dbeafe;
+      --hl-co-border: #2563eb;
+      --hl-unlock-bg: #d1fae5;
+      --hl-unlock-border: #059669;
+      --hl-passed-bg: #ecfdf5;
+      --hl-passed-border: #10b981;
+    }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f1f5f9;
+      color: var(--ink-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .sheet {
+      max-width: 1240px;
+      margin: 0 auto 24px;
+      background: var(--bg-sheet);
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 28px 28px 32px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .doc-header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1.5px solid #e5e7eb;
+    }
+
+    .doc-header .inst {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1f2937;
+      text-transform: uppercase;
+    }
+
+    .doc-header h1 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 4px 0;
+      text-transform: uppercase;
+    }
+
+    .doc-header .meta {
+      font-size: 12px;
+      color: #4b5563;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 4px;
+    }
+
+    .doc-header .meta strong {
+      color: #111827;
+    }
+
+    .grid-top-labels {
+      display: grid;
+      grid-template-columns: 38px 1fr 96px;
+      align-items: end;
+      margin-bottom: 6px;
+    }
+
+    .credits-col-title {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #374151;
+      line-height: 1.15;
+    }
+
+    .cycle-row {
+      display: grid;
+      grid-template-columns: 38px 1fr 96px;
+      align-items: center;
+      padding: 6px 0 10px;
+      position: relative;
+    }
+
+    .cycle-roman {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      align-self: end;
+      padding-bottom: 24px;
+    }
+
+    .cycle-courses {
+      display: grid;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .cycle-credits {
+      text-align: center;
+      font-size: 15px;
+      font-weight: 700;
+      color: #111827;
+      align-self: end;
+      padding-bottom: 24px;
+    }
+
+    .course-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .req-block {
+      width: 100%;
+      min-height: 26px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      margin-bottom: 2px;
+      padding: 0 2px;
+    }
+
+    .req-inner {
+      display: inline-flex;
+      align-items: flex-end;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .req-text-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+      font-size: 9.5px;
+      line-height: 1.18;
+      font-weight: 600;
+      color: var(--accent-req);
+      padding-right: 4px;
+      padding-bottom: 4px;
+      max-width: calc(100% - 14px);
+    }
+
+    .req-line {
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    .co-badge {
+      color: var(--accent-co);
+      background: var(--accent-co-bg);
+      border: 1px solid var(--accent-co-border);
+      border-radius: 3px;
+      padding: 0 3px;
+      margin-top: 1px;
+      font-weight: 700;
+      font-size: 9px;
+      display: inline-block;
+    }
+
+    .equiv-note {
+      font-size: 8.5px;
+      font-weight: 400;
+      color: #6b7280;
+      display: none;
+    }
+
+    body.show-equiv .equiv-note {
+      display: block;
+    }
+
+    .elbow-arrow {
+      flex-shrink: 0;
+      width: 14px;
+      height: 18px;
+      display: block;
+      margin-bottom: -2px;
+    }
+
+    .course-pill {
+      width: 100%;
+      min-height: 70px;
+      border: 1.8px solid var(--border-course);
+      border-radius: 34px;
+      background: #ffffff;
+      padding: 7px 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .course-pill:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+    }
+
+    .course-code {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #111827;
+      margin-bottom: 2px;
+    }
+
+    .course-name {
+      font-size: 10px;
+      font-weight: 500;
+      color: #1f2937;
+      line-height: 1.15;
+    }
+
+    .course-cred {
+      font-size: 10px;
+      font-weight: 700;
+      color: #111827;
+      margin-top: 2px;
+    }
+
+    /* Estados interactivos */
+    .course-pill.is-selected {
+      background: var(--hl-selected-bg);
+      border-color: var(--hl-selected-bg);
+      box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.2);
+    }
+    .course-pill.is-selected .course-code,
+    .course-pill.is-selected .course-name,
+    .course-pill.is-selected .course-cred {
+      color: var(--hl-selected-text);
+    }
+
+    .course-pill.is-req {
+      background: var(--hl-req-bg);
+      border-color: var(--hl-req-border);
+      border-width: 2.2px;
+    }
+
+    .course-pill.is-co {
+      background: var(--hl-co-bg);
+      border-color: var(--hl-co-border);
+      border-width: 2.2px;
+    }
+
+    .course-pill.is-unlock {
+      background: var(--hl-unlock-bg);
+      border-color: var(--hl-unlock-border);
+      border-width: 2.2px;
+    }
+
+    .course-pill.is-dimmed {
+      opacity: 0.32;
+    }
+
+    .course-pill.is-passed {
+      background: var(--hl-passed-bg);
+      border-color: var(--hl-passed-border);
+      border-width: 2.2px;
+    }
+
+    .course-pill.is-enrolled {
+      background: #eff6ff;
+      border-color: #3b82f6;
+      border-width: 2.2px;
+    }
+
+    .course-pill.is-failed {
+      background: #fef2f2;
+      border-color: #ef4444;
+      border-width: 2.2px;
+    }
+
+    .passed-check {
+      position: absolute;
+      top: 4px;
+      right: 10px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #059669;
+    }
+
+    .status-pill-tag {
+      position: absolute;
+      top: 3px;
+      right: 9px;
+      font-size: 8.5px;
+      font-weight: 800;
+      padding: 0 4px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .status-pill-tag.enrolled {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .status-pill-tag.failed {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Separadores punteados y rombos de hitos */
+    .milestone-divider {
+      display: grid;
+      grid-template-columns: 38px 1fr 96px;
+      align-items: center;
+      margin: 4px 0 6px;
+    }
+
+    .dashed-line-wrap {
+      grid-column: 1 / 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dashed-line {
+      flex: 1;
+      border-top: 1.8px dashed #374151;
+    }
+
+    .milestone-tag {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #374151;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .diamond-cell {
+      display: flex;
+      justify-content: center;
+    }
+
+    .diamond-box {
+      width: 58px;
+      height: 58px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .diamond-box::before {
+      content: "";
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border: 1.6px solid #111827;
+      background: #ffffff;
+      transform: rotate(45deg);
+    }
+
+    .diamond-label {
+      position: relative;
+      z-index: 1;
+      font-size: 8.5px;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.05;
+      color: #111827;
+      max-width: 50px;
+    }
+
+    .footnotes {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 11px;
+      color: #374151;
+      line-height: 1.45;
+    }
+
+    .section-banner {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+    }
+
+    .section-banner h2 {
+      font-size: 14px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #0f172a;
+    }
+
+    .section-banner span {
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+    }
+
+    .optativos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 26px;
+      font-size: 11.5px;
+      line-height: 1.38;
+      margin-top: 10px;
+    }
+
+    .opt-item {
+      padding: 4px 0;
+      border-bottom: 1px dotted #e2e8f0;
+    }
+
+    /* Controles exclusivos de modo edición */
+    .edit-only {
+      display: none;
+    }
+    body.edit-mode .edit-only {
+      display: inline-flex;
+    }
+    .edit-only-block {
+      display: none;
+    }
+    body.edit-mode .edit-only-block {
+      display: block;
+    }
+    .add-course-btn {
+      display: none;
+      width: 100%;
+      min-height: 70px;
+      border: 2px dashed #93c5fd;
+      border-radius: 34px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease;
+    }
+    .add-course-btn:hover {
+      background: #dbeafe;
+    }
+    body.edit-mode .add-course-btn {
+      display: flex;
+    }
+
+    .sheet-scroll-wrap {
+      overflow-x: auto;
+    }
+
+    @media (max-width: 980px) {
+      .sheet {
+        padding: 16px 12px;
+      }
+      .cycle-row,
+      .grid-top-labels,
+      .milestone-divider {
+        min-width: 860px;
+      }
+      .optativos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: letter landscape;
+        margin: 0.7cm;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .sheet {
+        max-width: none;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 0;
+        page-break-after: always;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+      }
+      .course-pill {
+        min-height: 60px;
+        padding: 5px 8px;
+        box-shadow: none !important;
+        transform: none !important;
+      }
+      .co-badge,
+      .course-pill.is-passed,
+      .course-pill.is-enrolled,
+      .course-pill.is-failed {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-8 flex flex-col">
+
+  <!-- =========================================================================
+       BARRA SUPERIOR DE NAVEGACIÓN DEL PORTAL (No se imprime)
+       ========================================================================= -->
+  <nav class="no-print sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
+    <div class="max-w-[1240px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+        <span class="font-extrabold tracking-tight text-sm text-white whitespace-nowrap">
+          Mallas Curriculares <span class="text-slate-400 font-semibold text-xs">· Troms</span>
+        </span>
+
+        <!-- Botón de búsqueda rápida de carreras (Ctrl + K) -->
+        <button id="btnOpenSearch" type="button"
+          class="flex items-center justify-between gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 transition max-w-xs sm:max-w-md min-w-[200px]">
+          <span class="flex items-center gap-1.5 truncate">
+            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <span id="currentPlanBtnLabel" class="truncate font-semibold">Seleccionar carrera...</span>
+          </span>
+          <kbd class="hidden sm:inline-block text-[10px] font-mono bg-slate-900 text-slate-400 border border-slate-700 rounded px-1.5 py-0.5 shrink-0">Ctrl K</kbd>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btnNewPlan" type="button" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">
+          + Subir / Nuevo Plan
+        </button>
+        <button id="btnToggleEdit" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">
+          Editar Malla
+        </button>
+        <button id="btnDownloadHTML" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">
+          Descargar HTML Interactivo
+        </button>
+        <button id="btnExportJSON" type="button" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition" title="Exportar solo el plan actual en JSON">
+          JSON ↓
+        </button>
+        <label class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold cursor-pointer transition" title="Importar un plan o catálogo completo en JSON">
+          JSON ↑
+          <input id="importJsonInput" type="file" accept=".json" class="hidden" />
+        </label>
+        <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold transition">
+          PDF
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =========================================================================
+       MODAL: BUSCADOR RÁPIDO DE CARRERAS Y VERSIONES
+       ========================================================================= -->
+  <div id="modalSearchPlans" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-start justify-center p-4 pt-16">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full overflow-hidden border border-slate-200">
+      <div class="p-4 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <input id="planSearchInput" type="text" placeholder="Buscar por carrera, código (ej. 330212), escuela o versión..."
+            class="w-full text-sm text-slate-900 placeholder-slate-400 focus:outline-none" />
+          <button onclick="closeModal('modalSearchPlans')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-status="all" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">Todos</button>
+            <button type="button" data-status="vigente" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Vigentes</button>
+            <button type="button" data-status="transicion" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">En transición</button>
+            <button type="button" data-status="historico" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Históricos</button>
+          </div>
+          <span id="searchResultCount" class="text-[11px] font-semibold text-slate-500"></span>
+        </div>
+      </div>
+
+      <div id="planSearchResults" class="max-h-[55vh] overflow-y-auto p-3 space-y-1.5"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       BARRA SECUNDARIA DE INTERACCIÓN Y PROGRESO (No se imprime)
+       ========================================================================= -->
+  <div class="no-print max-w-[1240px] w-full mx-auto px-4 mt-4 mb-4">
+    <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
+      <!-- Modo de vista / clic -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="text-xs font-bold text-slate-600 uppercase tracking-wide">Vista / Modo:</span>
+        <div class="inline-flex rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+          <button id="modeDepsBtn" class="px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-900 shadow-sm transition">
+            Ver Requisitos
+          </button>
+          <button id="modeProgressBtn" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Marcar Aprobados
+          </button>
+          <button id="modeHistoryBtn" class="px-3 py-1 rounded-md text-xs font-semibold text-slate-600 hover:text-slate-900 transition">
+            Mi Historial y Ponderado
+          </button>
+        </div>
+
+        <!-- Filtro de énfasis (se oculta si el plan no tiene énfasis) -->
+        <div id="enfasisFilterWrap" class="hidden items-center gap-1.5 ml-1">
+          <select id="enfasisFilter" class="text-xs border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50 text-slate-800 font-medium">
+          </select>
+        </div>
+
+        <button id="btnToggleEquiv" class="hidden px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
+          Ver equivalencias
+        </button>
+      </div>
+
+      <!-- Leyenda / Barra de progreso -->
+      <div id="depsLegend" class="flex flex-wrap items-center gap-3 text-xs text-slate-600">
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-amber-100 border border-amber-600 inline-block"></span> Requisito
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-blue-100 border border-blue-600 inline-block"></span> Correquisito
+        </span>
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded bg-emerald-100 border border-emerald-600 inline-block"></span> Desbloquea
+        </span>
+      </div>
+
+      <div id="progressStats" class="hidden flex-wrap items-center gap-3 text-xs">
+        <span class="font-semibold text-emerald-700" id="progressText">0 / 0 créditos (0%)</span>
+        <div class="w-28 h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="progressBarFill" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
+        </div>
+        <button id="btnClearProgress" class="text-slate-500 hover:text-red-600 underline text-xs">Reiniciar</button>
+      </div>
+    </div>
+
+    <!-- Banner de modo edición -->
+    <div id="editModeBanner" class="hidden mt-3 bg-blue-50 border border-blue-200 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-900">
+      <div>
+        <strong>Modo Edición Activo:</strong> Haz clic en cualquier curso para editarlo o eliminarlo. Para publicar cambios en GitHub, exporta el <strong>.json individual de esta carrera</strong> (y el <strong>indice.json</strong> si es una carrera nueva) dentro de la carpeta <code>planes/</code>.
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnExportCurrentPlanFile" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold shadow-xs transition" title="Descarga el archivo .json individual de la carrera actual para subirlo a planes/">
+          Exportar carrera (.json) ↓
+        </button>
+        <button id="btnExportIndex" class="px-3 py-1 rounded-lg bg-teal-600 hover:bg-teal-700 text-white font-semibold shadow-xs transition" title="Descarga el archivo indice.json que lista todas las carreras de la carpeta planes/">
+          Exportar indice.json ↓
+        </button>
+        <button id="btnCloneVersion" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xs transition">
+          + Crear Nueva Versión
+        </button>
+        <button id="btnEditPlanMeta" class="px-3 py-1 rounded-lg bg-white border border-blue-300 hover:bg-blue-100 font-semibold text-blue-800">
+          Editar Encabezado / Versión
+        </button>
+        <button id="btnDeletePlan" class="px-3 py-1 rounded-lg bg-red-50 border border-red-200 hover:bg-red-100 font-semibold text-red-700">
+          Eliminar Plan
+        </button>
+      </div>
+    </div>
+
+    <!-- Banner de aviso para planes en transición o históricos -->
+    <div id="versionAlertBanner" class="hidden mt-3 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs border">
+      <div id="versionAlertText" class="flex items-center gap-2"></div>
+      <button id="btnGoToCurrentVersion" class="hidden px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition">
+        Ver versión vigente →
+      </button>
+    </div>
+
+    <!-- Banner de curso seleccionado -->
+    <div id="selectionBanner" class="hidden mt-3 bg-slate-900 text-white rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div id="selectionInfo"></div>
+      <button id="clearSelectionBtn" class="px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 text-white font-medium">
+        Limpiar selección
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       CONTENEDOR PRINCIPAL DE LA MALLA CURRICULAR
+       ========================================================================= -->
+  <main id="planContainer" class="px-4 flex-1"></main>
+
+  <!-- =========================================================================
+       APARTADO: MI HISTORIAL ACADÉMICO Y CALCULADORA DE PONDERADO (UCR)
+       ========================================================================= -->
+  <section id="historyContainer" class="hidden no-print max-w-[1240px] w-full mx-auto px-4 flex-1"></section>
+
+  <!-- =========================================================================
+       PIE DE PÁGINA LEGAL Y DERECHOS DE AUTOR (TROMS · CC BY-NC-SA 4.0)
+       ========================================================================= -->
+  <footer class="no-print max-w-[1240px] w-full mx-auto px-4 mt-8 pt-5 border-t border-slate-300/80 text-center text-xs text-slate-500 space-y-1">
+    <p class="font-semibold text-slate-700">
+      © 2026 Troms · Distribuido bajo licencia
+      <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">
+        CC BY-NC-SA 4.0
+      </a>
+      (Uso libre no comercial con crédito).
+    </p>
+    <p class="text-[11px] text-slate-500">
+      Herramienta independiente creada para la comunidad estudiantil. Los planes de estudio oficiales, siglas y reglamentos pertenecen a la Universidad de Costa Rica (UCR). Verifique siempre la información oficial en el SAE o en su unidad académica.
+    </p>
+    <p id="catalogSourceBadge" class="text-[10px] text-slate-400 pt-1"></p>
+  </footer>
+
+  <!-- =========================================================================
+       MODAL: AGREGAR CURSO A UN CICLO DEL HISTORIAL
+       ========================================================================= -->
+  <div id="modalAddHistoryCourse" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 id="modalHistCourseTitle" class="text-base font-bold text-slate-900">Agregar Curso al Ciclo</h3>
+        <button onclick="closeModal('modalAddHistoryCourse')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Seleccionar curso de la malla actual</label>
+        <select id="histPlanCourseSelect" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white"></select>
+        <p class="text-[11px] text-slate-500 mt-1">Al seleccionar un curso se rellenan la sigla, nombre y créditos, o puedes escribir uno externo manualmente.</p>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mb-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Sigla *</label>
+          <input id="hcCode" type="text" placeholder="Ej. XP0241" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase" />
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre del curso *</label>
+          <input id="hcName" type="text" placeholder="Ej. Derecho Aduanero" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mb-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Créditos</label>
+          <input id="hcCred" type="number" min="0" max="20" value="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
+          <select id="hcStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="matriculado">Matriculado (En curso)</option>
+            <option value="aprobado">Aprobado</option>
+            <option value="reprobado">Perdido / Reprobado</option>
+            <option value="retirado">Retirado (RM/RJ)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Nota (0 - 10)</label>
+          <input id="hcGrade" type="number" min="0" max="10" step="0.5" placeholder="Ej. 8.5" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 mb-5 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700">
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="hcNoObas" type="checkbox" class="rounded border-slate-300 text-blue-600" />
+          <span>No ponderable para OBAS (Becas)</span>
+        </label>
+        <label class="inline-flex items-center gap-2 cursor-pointer">
+          <input id="hcNoMat" type="checkbox" class="rounded border-slate-300 text-blue-600" />
+          <span>No ponderable para Matrícula</span>
+        </label>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modalAddHistoryCourse')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="btnSaveHistoryCourse" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Agregar al Ciclo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: NUEVO PLAN / IMPORTADOR RÁPIDO (SAE)
+       ========================================================================= -->
+  <div id="modalNewPlan" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 class="text-lg font-bold text-slate-900">Subir o Crear Nuevo Plan de Estudios</h3>
+        <button onclick="closeModal('modalNewPlan')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Institución / Escuela</label>
+          <input id="newPlanInst" type="text" placeholder="Ej. Escuela de Administración Pública · UCR" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Código de Carrera</label>
+          <input id="newPlanCareerCode" type="text" placeholder="Ej. 330212" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Versión / Año</label>
+          <input id="newPlanVersion" type="text" placeholder="Ej. Plan 1 (2026)" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
+          <select id="newPlanStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+            <option value="vigente">Vigente</option>
+            <option value="transicion">En transición</option>
+            <option value="historico">Histórico</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Resolución / Subtítulo</label>
+          <input id="newPlanCode" type="text" placeholder="Ej. Res. VD-1234-2026" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre de la Carrera / Plan *</label>
+        <input id="newPlanTitle" type="text" placeholder="Ej. Bachillerato en Ingeniería Industrial" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+
+      <div class="mb-4 bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-xs font-bold text-slate-800">Importación Rápida de Cursos (Opcional)</label>
+          <span class="text-[11px] text-slate-500">Formato: Ciclo | Sigla | Nombre | Créditos | Requisitos | Correquisitos</span>
+        </div>
+        <p class="text-xs text-slate-600 mb-2">
+          Puedes dejar esto vacío para crear una malla en blanco y llenarla visualmente, o pegar líneas separadas por <code>|</code> (o tabulaciones desde Excel/SAE) para generar todos los ciclos automáticamente:
+        </p>
+        <textarea id="newPlanQuickPaste" rows="6" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs font-mono bg-white" placeholder="1 | EG-I | Curso Integrado de Humanidades I | 6 | | 
+1 | MA1001 | Cálculo I | 3 | | 
+2 | EG-II | Curso Integrado de Humanidades II | 6 | EG-I | 
+2 | MA1002 | Cálculo II | 4 | MA1001 | FS0210"></textarea>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('modalNewPlan')" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-medium text-slate-700 hover:bg-slate-50">
+          Cancelar
+        </button>
+        <button id="btnCreatePlanConfirm" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">
+          Crear Plan y Abrir
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: AGREGAR / EDITAR CURSO
+       ========================================================================= -->
+  <div id="modalCourse" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 id="modalCourseTitle" class="text-base font-bold text-slate-900">Editar Curso</h3>
+        <button onclick="closeModal('modalCourse')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mb-3">
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Sigla / Código *</label>
+          <input id="cCode" type="text" placeholder="Ej. XP0241" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm uppercase" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Créditos *</label>
+          <input id="cCred" type="number" min="0" max="20" value="3" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Nombre del curso *</label>
+        <input id="cName" type="text" placeholder="Ej. Introducción al Derecho Aduanero" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Requisitos (separados por coma)</label>
+          <input id="cReq" type="text" placeholder="Ej. XP0240, MA1001" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Correquisitos (separados por coma)</label>
+          <input id="cCo" type="text" placeholder="Ej. XP0252" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label class="block text-xs font-semibold text-slate-700 mb-1">Equivalencia / Nota opcional</label>
+        <input id="cEquiv" type="text" placeholder="Ej. Eq: XP0106" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-slate-200">
+        <div class="flex items-center gap-1.5">
+          <button id="btnMoveCourseLeft" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100" title="Mover a la izquierda">← Mover</button>
+          <button id="btnMoveCourseRight" class="px-2.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold hover:bg-slate-100" title="Mover a la derecha">Mover →</button>
+          <button id="btnDeleteCourse" class="px-2.5 py-1.5 rounded-lg bg-red-50 text-red-700 border border-red-200 text-xs font-semibold hover:bg-red-100">Eliminar</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="closeModal('modalCourse')" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+          <button id="btnSaveCourse" class="px-4 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Guardar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: EDITAR METADATOS DEL PLAN
+       ========================================================================= -->
+  <div id="modalPlanMeta" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 class="text-base font-bold text-slate-900">Editar Información del Plan</h3>
+        <button onclick="closeModal('modalPlanMeta')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="space-y-3 mb-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Institución / Escuela</label>
+          <input id="metaInst" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Título Principal</label>
+          <input id="metaTitle" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Código de Carrera</label>
+            <input id="metaCareerCode" type="text" placeholder="Ej. 330212" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Versión / Año</label>
+            <input id="metaVersion" type="text" placeholder="Ej. Plan 1" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">Estado</label>
+            <select id="metaStatus" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white">
+              <option value="vigente">Vigente</option>
+              <option value="transicion">En transición</option>
+              <option value="historico">Histórico</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Subtítulo / Resolución</label>
+          <input id="metaSubtitle" type="text" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Notas al pie (una nota por línea)</label>
+          <textarea id="metaFootnotes" rows="4" class="w-full border border-slate-300 rounded-lg p-2.5 text-xs"></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modalPlanMeta')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="btnSavePlanMeta" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Guardar Cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL DE CONFIRMACIÓN PERSONALIZADO (Sin usar confirm())
+       ========================================================================= -->
+  <div id="modalConfirm" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-5">
+      <h3 class="text-base font-bold text-slate-900 mb-2" id="confirmTitle">Confirmar acción</h3>
+      <p class="text-sm text-slate-600 mb-5" id="confirmMessage"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('modalConfirm')" class="px-3.5 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="btnConfirmAction" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICACIONES -->
+  <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all"></div>
+
+  <script>
+    /* =========================================================================
+       1. PLANES PRECARGADOS (Respaldo si aún no existe planes/indice.json)
+       ========================================================================= */
+    const DEFAULT_PLANS = [
+      {
+        id: "aduanas-ucr-plan1",
+        careerCode: "330212",
+        version: "Plan 1",
+        status: "vigente",
+        updatedAt: "2020-07-22",
+        institution: "Escuela de Administración Pública · Universidad de Costa Rica",
+        title: "Diplomado en Administración Aduanera y Bachillerato en Administración Aduanera y Comercio Exterior",
+        subtitle: "Carrera 330212 · Plan de Estudio 1 (Bloque Común + 4 Énfasis de Licenciatura)",
+        footnotes: [
+          "* TCU: Para optar por el grado de Bachillerato, el estudiantado debe aprobar 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
+          "** Grados: Ciclo V concluye el Diplomado (89 créditos). Ciclo VIII concluye el Bachillerato (141 créditos). Los énfasis de Licenciatura suman 30 créditos adicionales + TFG."
+        ],
+        cycles: [
+          {
+            roman: "I",
+            courses: [
+              { code: "EG-I", name: "Curso Integrado de Humanidades I", cred: 6, req: [], co: [] },
+              { code: "EG-", name: "Curso de Arte", cred: 2, req: [], co: [] },
+              { code: "FL2075", name: "Técnicas de Expresión Escrita y Oral", cred: 2, req: [], co: [] },
+              { code: "XP0243", name: "Métodos y Técnicas de Investigación", cred: 3, req: [], co: ["FL2075"] },
+              { code: "MA0001", name: "Precálculo", cred: 0, req: [], co: [] },
+              { code: "XE0156", name: "Introducción a la Economía", cred: 4, req: [], co: [] },
+              { code: "XP0240", name: "Introducción al Estado, Sociedad y Comercio", cred: 2, req: [], co: [] }
+            ]
+          },
+          {
+            roman: "II",
+            courses: [
+              { code: "EG-II", name: "Curso Integrado de Humanidades II", cred: 6, req: ["EG-I"], co: [] },
+              { code: "EF-", name: "Actividad Deportiva", cred: 0, req: [], co: [] },
+              { code: "MA1021", name: "Cálculo para Ciencias Económicas I", cred: 4, req: ["MA0001"], co: [] },
+              { code: "XP0201", name: "Economía Internacional", cred: 2, req: ["XE0156"], co: [] },
+              { code: "XP0241", name: "Introducción al Derecho Aduanero", cred: 3, req: ["XP0240"], co: [], equiv: "Eq: XP0106" },
+              { code: "XP0242", name: "Merceología y Clasificación I", cred: 3, req: ["XP0240"], co: [], equiv: "Eq: XP0106" }
+            ]
+          },
+          {
+            roman: "III",
+            courses: [
+              { code: "SR-I", name: "Seminario de Realidad Nacional I", cred: 2, req: ["EG-II"], co: [] },
+              { code: "LM0348", name: "Inglés para Adm. y Comercio I", cred: 3, req: [], co: [] },
+              { code: "XP0246", name: "Teoría de las Organizaciones", cred: 3, req: ["XP0201"], co: [] },
+              { code: "XP0247", name: "Comercio Multilateral y Regional I", cred: 3, req: ["XP0240"], co: [], equiv: "Eq: XP0106" },
+              { code: "XP0301", name: "Aspectos Legales del Procedimiento Admin.", cred: 3, req: [], co: [] },
+              { code: "XP0244", name: "Merceología y Clasificación II", cred: 3, req: ["XP0242"], co: [], equiv: "Eq: XP0213" }
+            ]
+          },
+          {
+            roman: "IV",
+            milestoneAfter: { tag: "Requisito para TCU: 50% de créditos + SR-I", diamond: "TCU*" },
+            courses: [
+              { code: "SR-II", name: "Seminario de Realidad Nacional II", cred: 2, req: ["SR-I"], co: [] },
+              { code: "LM0349", name: "Inglés para Adm. y Comercio II", cred: 3, req: ["LM0348"], co: [] },
+              { code: "XP0250", name: "Planificación Estratégica", cred: 3, req: ["XP0246"], co: [], equiv: "Eq: XP1002" },
+              { code: "XP0249", name: "Comercio Multilateral y Regional II", cred: 3, req: ["XP0247"], co: [], equiv: "Eq: XP0302" },
+              { code: "XP0527", name: "Derecho Aduanero", cred: 3, req: ["XP0301"], co: [] },
+              { code: "XP0248", name: "Merceología y Clasificación III", cred: 3, req: ["XP0244"], co: [], equiv: "Eq: XP0233" }
+            ]
+          },
+          {
+            roman: "V",
+            milestoneAfter: { tag: "Conclusión de Grado: Diplomado en Administración Aduanera (89 créditos)", diamond: "Diplomado**" },
+            courses: [
+              { code: "LM0350", name: "Inglés para Adm. y Comercio III", cred: 3, req: ["LM0349"], co: [] },
+              { code: "XP0245", name: "Contabilidad para Comercio Internacional", cred: 3, req: [], co: [] },
+              { code: "XP0502", name: "Regímenes Aduaneros y sus Procedimientos I", cred: 3, req: ["XP0527"], co: [] },
+              { code: "XP0503", name: "Valoración Aduanera de Mercancías I", cred: 3, req: ["XP0527"], co: [] },
+              { code: "XP0252", name: "Merceología y Clasificación IV", cred: 3, req: ["XP0248"], co: [], equiv: "Eq: XP0333" },
+              { code: "XP0253", name: "Arancel y Barreras no Arancelarias", cred: 3, req: ["XP0248"], co: ["XP0252"], equiv: "Eq: XP0333 / CO: XP0105" }
+            ]
+          },
+          {
+            roman: "VI",
+            courses: [
+              { code: "LM0351", name: "Inglés para Adm. y Comercio IV", cred: 3, req: ["LM0350"], co: [] },
+              { code: "XP0251", name: "Finanzas", cred: 3, req: ["XP0245"], co: [], equiv: "Eq: MA0230" },
+              { code: "XP0254", name: "Mercadeo Estratégico", cred: 3, req: ["XP0250"], co: [], equiv: "Eq: XP4016" },
+              { code: "XP0602", name: "Regímenes Aduaneros y sus Procedimientos II", cred: 3, req: ["XP0502"], co: [] },
+              { code: "XP0603", name: "Valoración Aduanera de Mercancías II", cred: 3, req: ["XP0503"], co: [] },
+              { code: "XP0255", name: "Normas de Origen", cred: 3, req: ["XP0253"], co: [], equiv: "Eq: XP0501" }
+            ]
+          },
+          {
+            roman: "VII",
+            courses: [
+              { code: "RP-1", name: "Repertorio", cred: 3, req: [], co: [] },
+              { code: "XP0256", name: "Modelos de Negocios de la Economía Digital", cred: 3, req: ["XP0254"], co: [], equiv: "Eq: XP0801" },
+              { code: "XP0258", name: "Acceso a Mercados en los Tratados Com.", cred: 3, req: ["XP0249", "XP0255"], co: [], equiv: "Eq: XP0401, XP0601" },
+              { code: "XP0257", name: "Introducción a la Logística", cred: 3, req: ["XP0602", "XP0603"], co: [] },
+              { code: "XP0259", name: "Control y Fiscalización Aduanera", cred: 3, req: ["XP0602"], co: [] },
+              { code: "XP0260", name: "Taller Práctico", cred: 2, req: ["XP0252", "XP0253", "XP0255", "XP0602", "XP0603"], co: [], equiv: "Eq: XP0105, XP0501, XP0601" }
+            ]
+          },
+          {
+            roman: "VIII",
+            milestoneAfter: { tag: "Conclusión de Grado: Bachillerato en Adm. Aduanera y Comercio Exterior (141 créditos)", diamond: "Bach.**" },
+            courses: [
+              { code: "OPT1090", name: "Optativo de Adm. Aduanera", cred: 3, req: [], co: [] },
+              { code: "XP0264", name: "Formulación de Proyectos", cred: 3, req: ["XP0256"], co: [], equiv: "Eq: XP0804" },
+              { code: "XP0262", name: "Administración de Tratados y Mejores Prácticas", cred: 3, req: ["XP0258"], co: [], equiv: "Eq: XP0560" },
+              { code: "XP0263", name: "Comercio de Servicios I", cred: 3, req: ["XP0258"], co: [], equiv: "Eq: XP0560" },
+              { code: "XP0261", name: "Facilitación del Comercio", cred: 3, req: ["XP0259"], co: [], equiv: "Eq: XP0803" },
+              { code: "XP0265", name: "Taller de TICs con Énfasis en Pedimentación", cred: 2, req: ["XP0260"], co: [], equiv: "Eq: XP0702" }
+            ]
+          }
+        ],
+        emphases: [
+          {
+            id: "1",
+            title: "Énfasis 1: Licenciatura con Énfasis en Comercio Internacional",
+            cycles: [
+              {
+                roman: "IX",
+                courses: [
+                  { code: "XP0312", name: "Seminario de Investigación", cred: 3, req: [], co: [] },
+                  { code: "XP0266", name: "Comercio de Mercancías", cred: 3, req: ["XP0263"], co: [], equiv: "Eq: XP0563" },
+                  { code: "XP0267", name: "Comercio de Servicios II", cred: 3, req: ["XP0263"], co: [], equiv: "Eq: XP0563" },
+                  { code: "XP0268", name: "Solución de Controversias", cred: 3, req: ["XP0262"], co: [], equiv: "Eq: XP0574" },
+                  { code: "XP0269", name: "Atracción de Inversión Extranjera Directa", cred: 3, req: ["XP0263"], co: [], equiv: "Eq: XP0563" }
+                ]
+              },
+              {
+                roman: "X",
+                courses: [
+                  { code: "OPT1090", name: "Optativo de Adm. Aduanera", cred: 3, req: [], co: [] },
+                  { code: "XP0270", name: "Defensa Comercial", cred: 3, req: ["XP0266"], co: [], equiv: "Eq: XP0562" },
+                  { code: "XP0271", name: "Propiedad Intelectual", cred: 3, req: ["XP0267", "XP0269"], co: [] },
+                  { code: "XP0272", name: "Reglas de Origen y sus Procedimientos", cred: 3, req: ["XP0255", "XP0266"], co: [], equiv: "Eq: XP0601, XP0562" },
+                  { code: "XP0273", name: "Negociación de Tratados y Téc. de Negociación", cred: 3, req: ["XP0266", "XP0267", "XP0268", "XP0269"], co: [], equiv: "Eq: XP0562" }
+                ]
+              }
+            ]
+          },
+          {
+            id: "2",
+            title: "Énfasis 2: Licenciatura con Énfasis en Logística y Cadena de Abastecimiento",
+            cycles: [
+              {
+                roman: "IX",
+                courses: [
+                  { code: "XP0312", name: "Seminario de Investigación", cred: 3, req: [], co: [] },
+                  { code: "XP0274", name: "Gestión de la Cadena de Abastecimiento", cred: 3, req: ["XP0257"], co: [], equiv: "Eq: XP0701" },
+                  { code: "XP0275", name: "Compra Venta Internacional y Medios de Pago", cred: 3, req: ["XP0257"], co: [], equiv: "Eq: XP0701" },
+                  { code: "XP0276", name: "Sistemas de Redes de Transporte", cred: 3, req: ["XP0257"], co: [], equiv: "Eq: XP0701" },
+                  { code: "XP0277", name: "Gestión de la Calidad en Logística", cred: 3, req: ["XP0257"], co: [], equiv: "Eq: XP0701" }
+                ]
+              },
+              {
+                roman: "X",
+                courses: [
+                  { code: "OPT1090", name: "Optativo de Adm. Aduanera", cred: 3, req: [], co: [] },
+                  { code: "XP0278", name: "Gestión Estratégica de Compras", cred: 3, req: ["XP0274"], co: [] },
+                  { code: "XP0279", name: "Tecnologías de la Información en Logística", cred: 3, req: ["XP0274"], co: [] },
+                  { code: "XP0280", name: "Gestión de Inventarios y Almacenes", cred: 3, req: ["XP0274", "XP0275", "XP0276", "XP0277"], co: [] },
+                  { code: "XP0281", name: "Taller de Logística y Cadena de Abastecimiento", cred: 3, req: ["XP0274", "XP0275", "XP0276", "XP0277"], co: ["XP0278", "XP0279", "XP0280"] }
+                ]
+              }
+            ]
+          },
+          {
+            id: "3",
+            title: "Énfasis 3: Licenciatura con Énfasis en Gestión de Organizaciones de Comercio Exterior",
+            cycles: [
+              {
+                roman: "IX",
+                courses: [
+                  { code: "XP0312", name: "Seminario de Investigación", cred: 3, req: [], co: [] },
+                  { code: "XP0282", name: "Mercadeo Internacional", cred: 3, req: ["XP0251", "XP0254", "XP0264"], co: [], equiv: "Eq: XP3005, XP0801, XP0901" },
+                  { code: "XP0283", name: "Gestión y Procesos de las Organizaciones", cred: 3, req: ["XP0251", "XP0254", "XP0264"], co: [], equiv: "Eq: XP3005, XP0801, XP0901" },
+                  { code: "XP0284", name: "Evaluación de Proyectos", cred: 3, req: ["XP0251", "XP0254", "XP0264"], co: [], equiv: "Eq: XP3005, XP0801, XP0901" },
+                  { code: "XP0285", name: "Gestión de la Financiación de Operaciones Int.", cred: 3, req: ["XP0251", "XP0254", "XP0264"], co: [], equiv: "Eq: XP3005, XP0801, XP0901" }
+                ]
+              },
+              {
+                roman: "X",
+                courses: [
+                  { code: "OPT1090", name: "Optativo de Adm. Aduanera", cred: 3, req: [], co: [] },
+                  { code: "XP0287", name: "Gestión de Servicios", cred: 3, req: ["XP0282"], co: [] },
+                  { code: "XP0289", name: "Liderazgo y Gestión Efectiva de Equipos", cred: 3, req: ["XP0283"], co: [] },
+                  { code: "XP0286", name: "Gestión de Riesgos Operativos y Financieros", cred: 3, req: ["XP0285"], co: [] },
+                  { code: "XP0288", name: "Etiqueta, Protocolo y Cultura de Negocios", cred: 3, req: ["XP0285"], co: [] }
+                ]
+              }
+            ]
+          },
+          {
+            id: "4",
+            title: "Énfasis 4: Licenciatura con Énfasis en Gestión Aduanera",
+            cycles: [
+              {
+                roman: "IX",
+                courses: [
+                  { code: "XP0312", name: "Seminario de Investigación", cred: 3, req: [], co: [] },
+                  { code: "XP0313", name: "Análisis de Datos para Comercio Internacional", cred: 3, req: ["MA1021", "XP0201", "XP0258"], co: [], equiv: "Eq: MA0230, XP0560" },
+                  { code: "XP0314", name: "Sistemas de Información Aduanera", cred: 3, req: ["XP0265"], co: [], equiv: "Eq: XP0104" },
+                  { code: "XP0315", name: "Regímenes Aduaneros y sus Procedimientos III", cred: 3, req: ["XP0602"], co: [] },
+                  { code: "XP0316", name: "Derecho Aduanero Especializado", cred: 3, req: ["XP0265", "XP0527", "XP0602"], co: [], equiv: "Eq: XP0104" }
+                ]
+              },
+              {
+                roman: "X",
+                courses: [
+                  { code: "OPT1090", name: "Optativo de Adm. Aduanera", cred: 3, req: [], co: [] },
+                  { code: "XP0272", name: "Reglas de Origen y sus Procedimientos", cred: 3, req: ["XP0255", "XP0266"], co: [], equiv: "Eq: XP0601, XP0562" },
+                  { code: "XP0317", name: "Gestión e Inteligencia del Riesgo Aduanero", cred: 3, req: ["XP0259", "XP0313", "XP0314"], co: [], equiv: "Eq: XP0803" },
+                  { code: "XP0318", name: "Política Aduanera y Gestión Tributaria", cred: 3, req: ["XP0259", "XP0260", "XP0313", "XP0314", "XP0315", "XP0316"], co: [], equiv: "Eq: XP0803, XP0702" },
+                  { code: "XP0319", name: "Gerencia Aduanera", cred: 3, req: ["XP0259", "XP0264", "XP0314"], co: [], equiv: "Eq: XP0803, XP0901" }
+                ]
+              }
+            ]
+          }
+        ],
+        optativesTitle: "Bloque Optativo · Optativos de Administración Aduanera (OPT1090)",
+        optatives: [
+          { code: "XP0290", name: "Construcción e Interpretación de Indicadores de Gestión", req: "XP0250" },
+          { code: "XP0291", name: "Economía de la Innovación", req: "XP0250" },
+          { code: "XP0292", name: "Economía Política Internacional", req: "XP0249" },
+          { code: "XP0293", name: "Elementos Esenciales en los Negocios Internacionales", req: "" },
+          { code: "XP0294", name: "Emprendimiento Social", req: "XP0254" },
+          { code: "XP0295", name: "Estudios de Mercado", req: "XP0254" },
+          { code: "XP0296", name: "Financiamiento y Banca Internacional", req: "XP0251" },
+          { code: "XP0297", name: "Haciendo Negocios con Asia", req: "XP0254" },
+          { code: "XP0298", name: "Haciendo Negocios con Oriente Medio y África", req: "XP0254" },
+          { code: "XP0299", name: "Haciendo Negocios con la Unión Europea", req: "XP0254" },
+          { code: "XP0303", name: "Interpretando Datos Estadísticos", req: "XP0243" },
+          { code: "XP0304", name: "Logística Inversa y Medio Ambiente", req: "XP0257" },
+          { code: "XP0305", name: "Manejo de Bases de Datos", req: "" },
+          { code: "XP0306", name: "OMA - Tendencias y Actualidad", req: "XP0259" },
+          { code: "XP0307", name: "OMC - Tendencias y Actualidad", req: "XP0249" },
+          { code: "XP0308", name: "Pasantía Profesional", req: "XP0260" },
+          { code: "XP0309", name: "Presentando Licitaciones Internacionales", req: "" },
+          { code: "XP0310", name: "Técnicas de Búsqueda de Empleo y Selección de Personal", req: "" },
+          { code: "XP0311", name: "Toma de Decisiones", req: "XP0250" }
+        ]
+      },
+      {
+        id: "ie-energia-2026",
+        careerCode: "420201",
+        version: "Plan 2026",
+        status: "vigente",
+        updatedAt: "2025-11-06",
+        institution: "Escuela de Ingeniería Eléctrica · Universidad de Costa Rica",
+        title: "Bachillerato en Ingeniería Eléctrica - Énfasis en Sistemas de Energía",
+        subtitle: "Resolución VD-13502-2025, del 06 de noviembre de 2025",
+        footnotes: [
+          "* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
+          "** Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso)."
+        ],
+        cycles: [
+          {
+            roman: "I",
+            courses: [
+              { code: "EG-I", name: "Curso Integrado de Humanidades I", cred: 6, req: [], co: [] },
+              { code: "QU-0100", name: "Química General I + Lab. QU-0101", cred: 4, req: [], co: ["QU-0101"] },
+              { code: "MA-1101", name: "Cálculo I", cred: 3, req: [], co: [] },
+              { code: "MA-1004", name: "Álgebra Lineal", cred: 3, req: [], co: [] },
+              { code: "EF-", name: "Actividad Deportiva", cred: 0, req: [], co: [] },
+              { code: "EG-", name: "Curso de Arte", cred: 2, req: [], co: [] }
+            ]
+          },
+          {
+            roman: "II",
+            courses: [
+              { code: "EG-II", name: "Curso Integrado de Humanidades II", cred: 6, req: ["EG-I"], co: [] },
+              { code: "CI-0202", name: "Principios de Informática", cred: 4, req: ["MA-1101"], co: [] },
+              { code: "MA-1002", name: "Cálculo II", cred: 4, req: ["MA-1101"], co: [] },
+              { code: "FS-0210", name: "Física General I + Lab. FS-0211", cred: 4, req: ["MA-1101"], co: ["FS-0211"] }
+            ]
+          },
+          {
+            roman: "III",
+            courses: [
+              { code: "IM-0101", name: "Gráfica", cred: 3, req: [], co: ["MA-1002"] },
+              { code: "IE-0209", name: "Circuitos Lineales I", cred: 3, req: ["MA-1002", "MA-1004", "FS-0210"], co: ["FS-0310", "MA-1005"] },
+              { code: "MA-1003", name: "Cálculo III", cred: 4, req: ["MA-1002"], co: ["MA-1004"] },
+              { code: "FS-0310", name: "Física General II + Lab. FS-0311", cred: 4, req: ["MA-1002", "FS-0210"], co: ["FS-0311"] },
+              { code: "MA-1005", name: "Ecuaciones Diferenciales", cred: 4, req: ["MA-1002", "MA-1004"], co: [] }
+            ]
+          },
+          {
+            roman: "IV",
+            milestoneAfter: { tag: "50% de créditos + SR-I para TCU", diamond: "TCU*" },
+            courses: [
+              { code: "IM-0207", name: "Mecánica I", cred: 3, req: ["FS-0210", "MA-1002", "IM-0101"], co: [] },
+              { code: "IE-0309", name: "Circuitos Lineales II", cred: 3, req: ["IE-0209", "MA-1005", "FS-0310"], co: ["FS-0410"] },
+              { code: "IE-0247", name: "Señales y Sistemas I", cred: 3, req: ["MA-1005", "IE-0209", "CI-0202"], co: [] },
+              { code: "FS-0410", name: "Física General III + Lab. FS-0411", cred: 4, req: ["MA-1003", "FS-0310"], co: ["FS-0411"] },
+              { code: "IE-0313", name: "Electrónica I", cred: 3, req: ["IE-0209"], co: [] },
+              { code: "SR-I", name: "Seminario de Realidad Nacional I", cred: 2, req: ["EG-II"], co: [] }
+            ]
+          },
+          {
+            roman: "V",
+            courses: [
+              { code: "IM-0307", name: "Mecánica II", cred: 3, req: ["IM-0207"], co: [] },
+              { code: "IE-0323", name: "Sistemas Digitales I", cred: 4, req: ["IE-0313"], co: [] },
+              { code: "IE-0347", name: "Señales y Sistemas II", cred: 3, req: ["IE-0247"], co: [] },
+              { code: "IE-0307", name: "Electromagnetismo I", cred: 3, req: ["FS-0410", "IE-0247", "IE-0313", "MA-1003"], co: [] },
+              { code: "IE-0413", name: "Electrónica II", cred: 3, req: ["IE-0247", "IE-0313"], co: [] },
+              { code: "IE-0308", name: "Laboratorio de Electrónica I", cred: 3, req: ["IE-0309", "IE-0313"], co: [] }
+            ]
+          },
+          {
+            roman: "VI",
+            milestoneAfter: { tag: "107 créditos aprobados para Práctica Profesional", diamond: "Práctica**" },
+            courses: [
+              { code: "RP-", name: "Repertorio", cred: 3, req: [], co: [] },
+              { code: "IE-0281", name: "Termofluidos", cred: 3, req: ["FS-0310", "QU-0100"], co: [] },
+              { code: "IE-0405", name: "Modelos Probabilísticos de Señales", cred: 3, req: ["IE-0347"], co: [] },
+              { code: "IE-0315", name: "Máquinas Eléctricas I + Lab. IE-0316", cred: 4, req: ["IE-0307", "IE-0309"], co: ["IE-0316"] },
+              { code: "IE-0408", name: "Laboratorio de Electrónica II", cred: 3, req: ["IE-0308", "IE-0413"], co: [] },
+              { code: "IE-0501", name: "Responsabilidad en el Ejercicio Prof.", cred: 1, req: ["IE-0307"], co: [] }
+            ]
+          },
+          {
+            roman: "VII",
+            courses: [
+              { code: "IE-OPT1", name: "Optativa I", cred: 3, req: [], co: [] },
+              { code: "IE-0365", name: "Transmisión de Potencia", cred: 3, req: ["IE-0315"], co: [] },
+              { code: "IE-0431", name: "Sistemas de Control", cred: 3, req: ["IE-0347"], co: [] },
+              { code: "IE-0615", name: "Máquinas Eléctricas II + Lab. IE-0616", cred: 4, req: ["IE-0315", "IE-0347"], co: ["IE-0616"] },
+              { code: "IE-0381", name: "Ciencia de los Materiales", cred: 3, req: ["FS-0410", "QU-0100"], co: [] },
+              { code: "SR-II", name: "Seminario de Realidad Nacional II", cred: 2, req: ["SR-I"], co: [] }
+            ]
+          },
+          {
+            roman: "VIII",
+            courses: [
+              { code: "IE-OPT2", name: "Optativa II", cred: 3, req: [], co: [] },
+              { code: "IE-0469", name: "Sistemas de Potencia I", cred: 3, req: ["IE-0365", "IE-0615"], co: [] },
+              { code: "IE-0499", name: "Proyecto Eléctrico", cred: 3, req: ["IE-0431"], co: [] },
+              { code: "IE-0471", name: "Diseño Eléctrico Industrial I", cred: 3, req: ["IE-0315"], co: [] },
+              { code: "IE-0479", name: "Ingeniería Económica", cred: 3, req: ["IE-0501"], co: [] }
+            ]
+          }
+        ],
+        emphases: [],
+        optativesTitle: "Cursos Optativos (Ejemplos destacados)",
+        optatives: [
+          { code: "IE-0117", name: "Programación bajo plataformas abiertas", req: "CI-0202" },
+          { code: "IE-0435", name: "Inteligencia artificial aplicada a la ingeniería eléctrica", req: "IE-0347, CI-0202" },
+          { code: "IE-0457", name: "Conservación de la energía eléctrica", req: "IE-0315, IE-0316" },
+          { code: "IE-0559", name: "Energía solar fotovoltaica", req: "IE-0315, IE-0316" }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       2. ESTADO DE LA APLICACIÓN, CATÁLOGO MODULAR (planes/*.json) Y PERSISTENCIA
+       ========================================================================= */
+    const STORAGE_KEY = "mallas_ucr_portal_v1";
+    const PROGRESS_KEY = "mallas_ucr_progress_v1";
+    const HISTORY_KEY = "mallas_ucr_history_v1";
+    const EXTERNAL_INDEX_URL = "./planes/indice.json";
+    const EXTERNAL_PLAN_DIR = "./planes/";
+    const LEGACY_CATALOG_URL = "./planes.json";
+
+    let plans = [];
+    let activePlanId = null;
+    let isEditMode = false;
+    let clickMode = "deps"; // "deps" | "progress" | "history"
+    let activeSelectedCode = null;
+    let passedMap = {}; // { planId: [code1, code2] }
+    let historyMap = {}; // { planId: [ { id, term: 'I'|'II'|'III', year: 2026, courses: [...] } ] }
+    let activeHistoryCycleId = null;
+    let editingCourseTarget = null; // { scope: 'common'|'emphasis', enfIdx, cycIdx, courseIdx }
+    let searchStatusFilter = "all"; // "all" | "vigente" | "transicion" | "historico"
+
+    const STATUS_META = {
+      vigente: { label: "Vigente", badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200" },
+      transicion: { label: "En transición", badgeClass: "bg-amber-100 text-amber-800 border-amber-200" },
+      historico: { label: "Histórico", badgeClass: "bg-slate-200 text-slate-700 border-slate-300" }
+    };
+
+    function getStatusInfo(status) {
+      return STATUS_META[status] || STATUS_META.vigente;
+    }
+
+    function normalizePlanMeta(p) {
+      if (!p.status) p.status = "vigente";
+      if (!p.version) p.version = "Plan 1";
+      if (!p.careerCode) p.careerCode = "";
+      if (!p.updatedAt) p.updatedAt = new Date().toISOString().slice(0, 10);
+      return p;
+    }
+
+    /**
+     * Devuelve el nombre de archivo .json limpio y consistente para cada carrera
+     * (por ejemplo: "aduanas-ucr-plan1.json" o "330212-plan-2026.json").
+     */
+    function getPlanFileName(plan) {
+      if (plan && plan.fileName) {
+        return plan.fileName.endsWith(".json") ? plan.fileName : `${plan.fileName}.json`;
+      }
+      const rawBase = (plan && plan.id)
+        ? plan.id
+        : `${(plan && plan.careerCode) || ""}-${(plan && plan.title) || "plan"}`;
+      const clean = rawBase
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9_-]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 50) || "plan";
+      return `${clean}.json`;
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        plans = raw ? JSON.parse(raw) : structuredClone(DEFAULT_PLANS);
+        if (!Array.isArray(plans) || plans.length === 0) {
+          plans = structuredClone(DEFAULT_PLANS);
+        }
+        plans = plans.map(normalizePlanMeta);
+        const rawProg = localStorage.getItem(PROGRESS_KEY);
+        passedMap = rawProg ? JSON.parse(rawProg) : {};
+        const rawHist = localStorage.getItem(HISTORY_KEY);
+        historyMap = rawHist ? JSON.parse(rawHist) : {};
+      } catch (e) {
+        plans = structuredClone(DEFAULT_PLANS);
+        passedMap = {};
+        historyMap = {};
+      }
+      activePlanId = plans[0].id;
+    }
+
+    /**
+     * Carga automáticamente los planes individuales listados en ./planes/indice.json
+     * (ej. ["aduanas-ucr-plan1.json", "ie-energia-2026.json"]).
+     * Si aún no existe indice.json, intenta como respaldo ./planes.json.
+     * Conserva siempre los planes creados localmente y el historial del estudiante.
+     */
+    async function loadRemoteCatalog() {
+      const badgeEl = document.getElementById("catalogSourceBadge");
+      const cacheBust = `?t=${Date.now()}`;
+
+      try {
+        // 1. Intentar cargar el índice modular (planes/indice.json)
+        const idxRes = await fetch(`${EXTERNAL_INDEX_URL}${cacheBust}`, { cache: "no-store" });
+        if (idxRes.ok) {
+          const idxData = await idxRes.json();
+          const entries = Array.isArray(idxData) ? idxData : (Array.isArray(idxData.files) ? idxData.files : []);
+
+          if (entries.length > 0) {
+            const results = await Promise.allSettled(
+              entries.map(async (entry) => {
+                const rawPath = typeof entry === "string" ? entry : (entry && entry.file);
+                if (!rawPath) return null;
+                const url = rawPath.startsWith("http") || rawPath.startsWith("./") || rawPath.startsWith("/") || rawPath.startsWith("planes/")
+                  ? rawPath
+                  : `${EXTERNAL_PLAN_DIR}${rawPath}`;
+                const res = await fetch(`${url}${cacheBust}`, { cache: "no-store" });
+                if (!res.ok) return null;
+                const planObj = await res.json();
+                if (!planObj || !planObj.title || !Array.isArray(planObj.cycles)) return null;
+                planObj.fileName = rawPath.split("/").pop();
+                return normalizePlanMeta(planObj);
+              })
+            );
+
+            const remotePlans = results
+              .filter(r => r.status === "fulfilled" && r.value)
+              .map(r => r.value);
+
+            if (remotePlans.length > 0) {
+              const remoteIds = new Set(remotePlans.map(p => p.id));
+              const localOnlyPlans = plans.filter(p => p._isLocalCustom && !remoteIds.has(p.id));
+              plans = [...remotePlans, ...localOnlyPlans];
+              if (!plans.some(p => p.id === activePlanId)) activePlanId = plans[0].id;
+              savePlans();
+              renderActivePlan();
+              if (badgeEl) {
+                badgeEl.textContent = `Catálogo modular sincronizado desde planes/indice.json (${remotePlans.length} ${remotePlans.length === 1 ? "carrera" : "carreras"}).`;
+              }
+              return;
+            }
+          }
+        }
+
+        // 2. Respaldo: intentar cargar un archivo único ./planes.json si existiera
+        const legacyRes = await fetch(`${LEGACY_CATALOG_URL}${cacheBust}`, { cache: "no-store" });
+        if (!legacyRes.ok) throw new Error("No external catalog");
+        const data = await legacyRes.json();
+        const remotePlans = Array.isArray(data) ? data : (Array.isArray(data.plans) ? data.plans : null);
+        if (!remotePlans || remotePlans.length === 0) return;
+
+        const remoteIds = new Set(remotePlans.map(p => p.id));
+        const localOnlyPlans = plans.filter(p => p._isLocalCustom && !remoteIds.has(p.id));
+
+        plans = [...remotePlans.map(normalizePlanMeta), ...localOnlyPlans];
+        if (!plans.some(p => p.id === activePlanId)) activePlanId = plans[0].id;
+        savePlans();
+        renderActivePlan();
+        if (badgeEl) {
+          badgeEl.textContent = `Catálogo sincronizado desde planes.json (${remotePlans.length} ${remotePlans.length === 1 ? "plan" : "planes"}).`;
+        }
+      } catch (err) {
+        if (badgeEl) {
+          badgeEl.textContent = `Catálogo local activo (${plans.length} ${plans.length === 1 ? "plan" : "planes"}).`;
+        }
+      }
+    }
+
+    function savePlans() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(plans));
+      } catch (e) {
+        showToast("No se pudo guardar en el almacenamiento local.");
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(passedMap));
+      } catch (e) {}
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(historyMap));
+      } catch (e) {}
+    }
+
+    function getActivePlan() {
+      return plans.find(p => p.id === activePlanId) || plans[0];
+    }
+
+    /**
+     * Obtiene el estado más reciente de cada curso a partir del historial del estudiante
+     * combinado con los aprobados manuales, para reflejarlo en la malla curricular.
+     */
+    function getCourseStatusSets(planId) {
+      const passed = new Set(passedMap[planId] || []);
+      const enrolled = new Set();
+      const failed = new Set();
+      const cycles = (historyMap[planId] || []).slice().sort((a, b) => {
+        if (a.year !== b.year) return a.year - b.year;
+        const order = { I: 1, II: 2, III: 3 };
+        return (order[a.term] || 0) - (order[b.term] || 0);
+      });
+
+      cycles.forEach(cyc => {
+        (cyc.courses || []).forEach(c => {
+          const code = (c.code || "").toUpperCase();
+          if (!code) return;
+          if (c.status === "aprobado") {
+            passed.add(code);
+            enrolled.delete(code);
+            failed.delete(code);
+          } else if (c.status === "matriculado") {
+            if (!passed.has(code)) {
+              enrolled.add(code);
+              failed.delete(code);
+            }
+          } else if (c.status === "reprobado") {
+            if (!passed.has(code) && !enrolled.has(code)) {
+              failed.add(code);
+            }
+          }
+        });
+      });
+
+      return { passed, enrolled, failed };
+    }
+
+    /* =========================================================================
+       3. UTILIDADES VISUALES Y RENDERIZADO DE LA MALLA
+       ========================================================================= */
+    const ROMAN_NUMERALS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function openModal(id) {
+      const m = document.getElementById(id);
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function formatCodeLines(codes, perLine = 2) {
+      const lines = [];
+      for (let i = 0; i < codes.length; i += perLine) {
+        lines.push(codes.slice(i, i + perLine).join(", "));
+      }
+      return lines;
+    }
+
+    function getElbowArrowSVG() {
+      return `
+        <svg class="elbow-arrow" viewBox="0 0 14 18" aria-hidden="true">
+          <path d="M 0 3 L 8 3 L 8 13" fill="none" stroke="#111827" stroke-width="1.5" stroke-linecap="square" />
+          <polygon points="4.5,11 11.5,11 8,17.5" fill="#111827" />
+        </svg>
+      `;
+    }
+
+    function sumCredits(courses) {
+      return (courses || []).reduce((acc, c) => acc + (Number(c.cred) || 0), 0);
+    }
+
+    function buildCourseSlotHTML(course, scope, enfIdx, cycIdx, courseIdx, statusSets) {
+      const hasReq = course.req && course.req.length > 0;
+      const hasCo = course.co && course.co.length > 0;
+      let reqBlockHTML = `<div class="req-block"></div>`;
+
+      if (hasReq || hasCo) {
+        const reqLines = hasReq
+          ? formatCodeLines(course.req, 2).map(l => `<span class="req-line">${l}</span>`).join("")
+          : "";
+        const coLines = hasCo
+          ? formatCodeLines(course.co, 2).map(l => `<span class="co-badge">CO: ${l}</span>`).join("")
+          : "";
+        const equivHTML = course.equiv
+          ? `<span class="equiv-note">${course.equiv}</span>`
+          : "";
+
+        reqBlockHTML = `
+          <div class="req-block">
+            <div class="req-inner">
+              <div class="req-text-stack">
+                ${reqLines}
+                ${coLines}
+                ${equivHTML}
+              </div>
+              ${getElbowArrowSVG()}
+            </div>
+          </div>
+        `;
+      }
+
+      const isPassed = statusSets.passed.has(course.code);
+      const isEnrolled = !isPassed && statusSets.enrolled.has(course.code);
+      const isFailed = !isPassed && !isEnrolled && statusSets.failed.has(course.code);
+      const statusClass = isPassed ? "is-passed" : (isEnrolled ? "is-enrolled" : (isFailed ? "is-failed" : ""));
+      const badgeHTML = isPassed
+        ? '<span class="passed-check">✓</span>'
+        : (isEnrolled
+            ? '<span class="status-pill-tag enrolled">En curso</span>'
+            : (isFailed ? '<span class="status-pill-tag failed">Perdido</span>' : ''));
+      const reqAttr = (course.req || []).join(",");
+      const coAttr = (course.co || []).join(",");
+
+      return `
+        <div class="course-slot">
+          ${reqBlockHTML}
+          <div class="course-pill ${statusClass}"
+               data-code="${course.code}"
+               data-name="${course.name}"
+               data-cred="${course.cred}"
+               data-req="${reqAttr}"
+               data-co="${coAttr}"
+               data-scope="${scope}"
+               data-enf="${enfIdx}"
+               data-cyc="${cycIdx}"
+               data-idx="${courseIdx}">
+            ${badgeHTML}
+            <div class="course-code">${course.code}</div>
+            <div class="course-name">${course.name}</div>
+            <div class="course-cred">(${course.cred})</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildCycleRowHTML(cycle, scope, enfIdx, cycIdx, statusSets) {
+      const cycleCredits = sumCredits(cycle.courses);
+      const cols = Math.max(cycle.courses.length + (isEditMode ? 1 : 0), 5);
+
+      let html = `
+        <div class="cycle-row">
+          <div class="cycle-roman">
+            ${cycle.roman}
+            <button type="button" onclick="deleteCycle('${scope}', ${enfIdx}, ${cycIdx})"
+              class="edit-only block mx-auto mt-1 text-[10px] text-red-500 hover:text-red-700 font-sans font-bold"
+              title="Eliminar ciclo">✕</button>
+          </div>
+          <div class="cycle-courses" style="grid-template-columns: repeat(${cols}, minmax(0, 1fr));">
+            ${cycle.courses.map((c, idx) => buildCourseSlotHTML(c, scope, enfIdx, cycIdx, idx, statusSets)).join("")}
+            <div class="course-slot">
+              <div class="req-block"></div>
+              <button type="button" class="add-course-btn" onclick="openCourseModal('${scope}', ${enfIdx}, ${cycIdx}, -1)">
+                + Curso
+              </button>
+            </div>
+          </div>
+          <div class="cycle-credits">${cycleCredits}</div>
+        </div>
+      `;
+
+      if (cycle.milestoneAfter) {
+        html += `
+          <div class="milestone-divider">
+            <div class="dashed-line-wrap">
+              <div class="dashed-line"></div>
+              <span class="milestone-tag">${cycle.milestoneAfter.tag}</span>
+              <div class="dashed-line"></div>
+            </div>
+            <div class="diamond-cell">
+              <div class="diamond-box">
+                <span class="diamond-label">${cycle.milestoneAfter.diamond}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return html;
+    }
+
+    function renderPlanSelector() {
+      const plan = getActivePlan();
+      const labelEl = document.getElementById("currentPlanBtnLabel");
+      if (labelEl && plan) {
+        const prefix = plan.careerCode ? `[${plan.careerCode}] ` : "";
+        labelEl.textContent = `${prefix}${plan.title}`;
+      }
+    }
+
+    function renderSearchResults() {
+      const query = (document.getElementById("planSearchInput").value || "").trim().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      const filtered = plans.filter(p => {
+        const st = p.status || "vigente";
+        if (searchStatusFilter !== "all" && st !== searchStatusFilter) return false;
+        if (!query) return true;
+        const haystack = `${p.title} ${p.careerCode || ""} ${p.version || ""} ${p.institution || ""} ${p.subtitle || ""}`
+          .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return haystack.includes(query);
+      });
+
+      document.getElementById("searchResultCount").textContent = `${filtered.length} ${filtered.length === 1 ? "plan" : "planes"}`;
+      const container = document.getElementById("planSearchResults");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="py-10 text-center text-sm text-slate-500">
+            No se encontraron planes de estudio con ese criterio.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const stInfo = getStatusInfo(p.status);
+        const isCurrent = p.id === activePlanId;
+        const totalCreds = (p.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+        return `
+          <button type="button" onclick="selectPlanFromSearch('${p.id}')"
+            class="w-full text-left p-3 rounded-xl transition flex items-start justify-between gap-3 ${isCurrent ? "bg-blue-50/80 ring-1 ring-blue-300" : "hover:bg-slate-50"}">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                ${p.careerCode ? `<span class="text-[11px] font-mono font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded">${p.careerCode}</span>` : ""}
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.badgeClass}">${stInfo.label}</span>
+                ${p.version ? `<span class="text-[11px] font-semibold text-slate-600">${p.version}</span>` : ""}
+              </div>
+              <div class="text-sm font-bold text-slate-900 leading-snug">${p.title}</div>
+              <div class="text-xs text-slate-500 truncate mt-0.5">${p.institution || ""}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-bold text-slate-700">${totalCreds} créd.</div>
+              ${isCurrent ? `<span class="text-[10px] font-bold text-blue-600">Activo</span>` : ""}
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectPlanFromSearch(planId) {
+      activePlanId = planId;
+      closeModal("modalSearchPlans");
+      renderActivePlan();
+    }
+
+    function updateVersionBanner(plan) {
+      const banner = document.getElementById("versionAlertBanner");
+      const textEl = document.getElementById("versionAlertText");
+      const goBtn = document.getElementById("btnGoToCurrentVersion");
+
+      if (!plan || plan.status === "vigente") {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const isTrans = plan.status === "transicion";
+      banner.className = `mt-3 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs border ${
+        isTrans ? "bg-amber-50 border-amber-200 text-amber-900" : "bg-slate-200/70 border-slate-300 text-slate-800"
+      }`;
+
+      textEl.innerHTML = isTrans
+        ? `<strong>Plan en transición (${plan.version || "versión anterior"}):</strong> Este plan sigue activo para estudiantes regulares, pero podría existir una versión más reciente para nuevo ingreso.`
+        : `<strong>Plan histórico (${plan.version || "versión anterior"}):</strong> Este plan se mantiene solo como referencia y ya no está vigente.`;
+
+      const newerPlan = plan.careerCode
+        ? plans.find(p => p.id !== plan.id && p.careerCode === plan.careerCode && p.status === "vigente")
+        : null;
+
+      if (newerPlan) {
+        goBtn.classList.remove("hidden");
+        goBtn.onclick = () => {
+          activePlanId = newerPlan.id;
+          renderActivePlan();
+          showToast(`Cambiado a la versión vigente (${newerPlan.version}).`);
+        };
+      } else {
+        goBtn.classList.add("hidden");
+      }
+    }
+
+    function renderActivePlan() {
+      const plan = getActivePlan();
+      if (!plan) return;
+
+      renderPlanSelector();
+      updateVersionBanner(plan);
+      clearHighlights();
+
+      const statusSets = getCourseStatusSets(plan.id);
+      const totalCommonCredits = (plan.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+      const stInfo = getStatusInfo(plan.status);
+
+      const hasEquiv = JSON.stringify(plan).includes('"equiv":');
+      document.getElementById("btnToggleEquiv").classList.toggle("hidden", !hasEquiv);
+
+      const enfWrap = document.getElementById("enfasisFilterWrap");
+      const enfSel = document.getElementById("enfasisFilter");
+      if (plan.emphases && plan.emphases.length > 0) {
+        enfWrap.classList.remove("hidden");
+        enfWrap.classList.add("flex");
+        const prevVal = enfSel.value || "all";
+        enfSel.innerHTML = `<option value="all">Todos los énfasis (${plan.emphases.length})</option>` +
+          plan.emphases.map(e => `<option value="${e.id}">${e.title}</option>`).join("");
+        if ([...enfSel.options].some(o => o.value === prevVal)) enfSel.value = prevVal;
+      } else {
+        enfWrap.classList.add("hidden");
+        enfWrap.classList.remove("flex");
+      }
+
+      let html = `
+        <section class="sheet">
+          <header class="doc-header">
+            <div class="inst">${plan.institution || "Universidad de Costa Rica"}</div>
+            <h1>${plan.title}</h1>
+            <div class="meta">
+              ${plan.careerCode ? `<span><strong>Código:</strong> ${plan.careerCode}</span>` : ""}
+              ${plan.version ? `<span><strong>Versión:</strong> ${plan.version}</span>` : ""}
+              <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${stInfo.badgeClass}">${stInfo.label}</span>
+              ${plan.subtitle ? `<span>${plan.subtitle}</span>` : ""}
+              <span><strong>Créditos bloque principal:</strong> ${totalCommonCredits}</span>
+            </div>
+          </header>
+
+          <div class="sheet-scroll-wrap">
+            <div class="grid-top-labels">
+              <div></div>
+              <div></div>
+              <div class="credits-col-title"># créditos<br/>por ciclo</div>
+            </div>
+
+            ${(plan.cycles || []).map((cyc, idx) => buildCycleRowHTML(cyc, "common", -1, idx, statusSets)).join("")}
+          </div>
+
+          <div class="edit-only-block mt-4 text-center">
+            <button type="button" onclick="addNewCycle('common', -1)" class="px-4 py-2 rounded-lg border-2 border-dashed border-blue-400 text-blue-700 hover:bg-blue-50 text-xs font-bold">
+              + Agregar Ciclo ${(ROMAN_NUMERALS[(plan.cycles || []).length] || ((plan.cycles || []).length + 1))}
+            </button>
+          </div>
+
+          <footer class="footnotes">
+            <p><strong>Lectura de flechas:</strong> Las siglas en negro indican <strong>requisitos</strong> previos. Las etiquetas en azul <span class="co-badge">CO:</span> indican <strong>correquisitos</strong>.</p>
+            ${(plan.footnotes || []).map(f => `<p>${f}</p>`).join("")}
+          </footer>
+        </section>
+      `;
+
+      if (plan.emphases && plan.emphases.length > 0) {
+        const selectedEnf = enfSel.value || "all";
+        html += `
+          <section class="sheet">
+            <header class="doc-header">
+              <div class="inst">${plan.institution || ""}</div>
+              <h1>Énfasis / Licenciatura</h1>
+            </header>
+            ${plan.emphases.map((enf, eIdx) => {
+              const enfCreds = (enf.cycles || []).reduce((a, c) => a + sumCredits(c.courses), 0);
+              const displayStyle = (selectedEnf === "all" || selectedEnf === enf.id) ? "block" : "none";
+              return `
+                <div class="enfasis-block mb-6" data-enfasis="${enf.id}" style="display:${displayStyle}">
+                  <div class="section-banner">
+                    <h2>${enf.title}</h2>
+                    <span>Total énfasis: ${enfCreds} créditos</span>
+                  </div>
+                  <div class="sheet-scroll-wrap">
+                    <div class="grid-top-labels">
+                      <div></div>
+                      <div></div>
+                      <div class="credits-col-title"># créditos<br/>por ciclo</div>
+                    </div>
+                    ${(enf.cycles || []).map((cyc, cIdx) => buildCycleRowHTML(cyc, "emphasis", eIdx, cIdx, statusSets)).join("")}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </section>
+        `;
+      }
+
+      if (plan.optatives && plan.optatives.length > 0) {
+        html += `
+          <section class="sheet">
+            <header class="doc-header">
+              <div class="inst">${plan.institution || ""}</div>
+              <h1>${plan.optativesTitle || "Cursos Optativos"}</h1>
+            </header>
+            <div class="optativos-grid">
+              ${plan.optatives.map(opt => `
+                <div class="opt-item">
+                  <strong class="text-slate-900">${opt.code}</strong> ${opt.name}
+                  <span class="text-slate-500 italic">(${opt.req ? "req. " + opt.req : "sin req."})</span>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        `;
+      }
+
+      document.getElementById("planContainer").innerHTML = html;
+      attachCourseClickHandlers();
+      updateProgressUI();
+      if (clickMode === "history") {
+        renderHistoryView();
+      }
+    }
+
+    /* =========================================================================
+       4B. HISTORIAL ACADÉMICO Y CALCULADORA DE PONDERADO UCR (Matrícula y OBAS)
+       ========================================================================= */
+    function getMatriculaTargetInfo(term, year) {
+      const y = Number(year);
+      if (term === "I") {
+        return {
+          badge: `Sirve para matrícula: I Ciclo ${y + 1}`,
+          detail: `Según la normativa UCR (ciclo lectivo ordinario tras anterior), este promedio define tu cita de matrícula del I Ciclo ${y + 1}. Si cursaste III Ciclo (Verano) ${y - 1}, sus cursos se ponderan junto con este ciclo.`
+        };
+      }
+      if (term === "II") {
+        return {
+          badge: `Sirve para matrícula: II Ciclo ${y + 1} y Verano ${y + 1}`,
+          detail: `Este promedio define tu cita de matrícula para el II Ciclo ${y + 1} y también se reutiliza para la matrícula del III Ciclo (Verano) ${y + 1}.`
+        };
+      }
+      return {
+        badge: `Se pondera con I Ciclo ${y + 1} (Matrícula I Ciclo ${y + 2})`,
+        detail: `Las notas del III Ciclo (Verano) ${y} no generan una cita por sí solas; la UCR las pondera junto con las del I Ciclo ${y + 1} para calcular tu promedio de matrícula del I Ciclo ${y + 2}.`
+      };
+    }
+
+    function calculateCourseListAverages(courses) {
+      let matNum = 0, matDen = 0;
+      let obasNum = 0, obasDen = 0;
+      let realNum = 0, realDen = 0;
+      let credEnrolled = 0, credPassed = 0, credFailed = 0;
+
+      (courses || []).forEach(c => {
+        const cred = Number(c.cred) || 0;
+        if (c.status !== "retirado") credEnrolled += cred;
+        if (c.status === "aprobado") credPassed += cred;
+        if (c.status === "reprobado") credFailed += cred;
+
+        const hasGrade = c.grade !== "" && c.grade !== null && c.grade !== undefined && !isNaN(Number(c.grade));
+        if (!hasGrade || cred <= 0 || c.status === "retirado") return;
+
+        const rawGrade = Math.max(0, Math.min(10, Number(c.grade)));
+        const flooredGrade = rawGrade < 5.0 ? 5.0 : rawGrade;
+
+        realNum += rawGrade * cred;
+        realDen += cred;
+
+        if (!c.noPondMatricula) {
+          matNum += flooredGrade * cred;
+          matDen += cred;
+        }
+        if (!c.noPondObas) {
+          obasNum += flooredGrade * cred;
+          obasDen += cred;
+        }
+      });
+
+      return {
+        matriculaAvg: matDen > 0 ? matNum / matDen : null,
+        matCredits: matDen,
+        obasAvg: obasDen > 0 ? obasNum / obasDen : null,
+        obasCredits: obasDen,
+        realAvg: realDen > 0 ? realNum / realDen : null,
+        credEnrolled,
+        credPassed,
+        credFailed
+      };
+    }
+
+    function getAllCoursesOfPlan(plan) {
+      const list = [];
+      (plan.cycles || []).forEach(cyc => {
+        (cyc.courses || []).forEach(c => list.push({ group: `Bloque Común · Ciclo ${cyc.roman}`, ...c }));
+      });
+      (plan.emphases || []).forEach(enf => {
+        (enf.cycles || []).forEach(cyc => {
+          (cyc.courses || []).forEach(c => list.push({ group: `${enf.title} · Ciclo ${cyc.roman}`, ...c }));
+        });
+      });
+      return list;
+    }
+
+    function addHistoryCycle() {
+      const plan = getActivePlan();
+      const term = document.getElementById("newHistTerm").value;
+      const year = parseInt(document.getElementById("newHistYear").value, 10) || new Date().getFullYear();
+
+      if (!historyMap[plan.id]) historyMap[plan.id] = [];
+      const exists = historyMap[plan.id].some(c => c.term === term && Number(c.year) === year);
+      if (exists) {
+        showToast(`El ${term} Ciclo ${year} ya existe en tu historial.`);
+        return;
+      }
+
+      historyMap[plan.id].push({
+        id: `hc_${term}_${year}_${Date.now()}`,
+        term,
+        year,
+        courses: []
+      });
+      saveHistory();
+      renderHistoryView();
+      showToast(`${term} Ciclo ${year} agregado a tu historial.`);
+    }
+
+    function deleteHistoryCycle(cycleId) {
+      const plan = getActivePlan();
+      askConfirm("Eliminar ciclo del historial", "¿Deseas eliminar este ciclo y todos sus cursos registrados?", () => {
+        historyMap[plan.id] = (historyMap[plan.id] || []).filter(c => c.id !== cycleId);
+        saveHistory();
+        renderActivePlan();
+        showToast("Ciclo eliminado del historial.");
+      });
+    }
+
+    function openAddHistoryCourseModal(cycleId) {
+      activeHistoryCycleId = cycleId;
+      const plan = getActivePlan();
+      const cyc = (historyMap[plan.id] || []).find(c => c.id === cycleId);
+      if (!cyc) return;
+
+      document.getElementById("modalHistCourseTitle").textContent = `Agregar curso al ${cyc.term} Ciclo ${cyc.year}`;
+      const sel = document.getElementById("histPlanCourseSelect");
+      const allCourses = getAllCoursesOfPlan(plan);
+      sel.innerHTML = `<option value="">-- Elegir curso de la malla (o escribir abajo) --</option>` +
+        allCourses.map((c, i) => `<option value="${i}">[${c.code}] ${c.name} (${c.cred} créd.) — ${c.group}</option>`).join("");
+
+      sel.onchange = () => {
+        const idx = sel.value;
+        if (idx === "") return;
+        const picked = allCourses[Number(idx)];
+        document.getElementById("hcCode").value = picked.code;
+        document.getElementById("hcName").value = picked.name;
+        document.getElementById("hcCred").value = picked.cred;
+        document.getElementById("hcNoObas").checked = Number(picked.cred) === 0;
+        document.getElementById("hcNoMat").checked = Number(picked.cred) === 0;
+      };
+
+      document.getElementById("hcCode").value = "";
+      document.getElementById("hcName").value = "";
+      document.getElementById("hcCred").value = 3;
+      document.getElementById("hcStatus").value = "matriculado";
+      document.getElementById("hcGrade").value = "";
+      document.getElementById("hcNoObas").checked = false;
+      document.getElementById("hcNoMat").checked = false;
+
+      openModal("modalAddHistoryCourse");
+    }
+
+    function updateHistoryCourseField(cycleId, courseIdx, field, value) {
+      const plan = getActivePlan();
+      const cyc = (historyMap[plan.id] || []).find(c => c.id === cycleId);
+      if (!cyc || !cyc.courses[courseIdx]) return;
+      const item = cyc.courses[courseIdx];
+
+      if (field === "grade") {
+        item.grade = value === "" ? "" : Number(value);
+        if (item.grade !== "" && !isNaN(item.grade) && item.status === "matriculado") {
+          item.status = item.grade >= 7.0 ? "aprobado" : "reprobado";
+        }
+      } else if (field === "cred") {
+        item.cred = Math.max(0, Number(value) || 0);
+      } else {
+        item[field] = value;
+      }
+
+      saveHistory();
+      renderHistoryView();
+      updateProgressUI();
+    }
+
+    function removeHistoryCourse(cycleId, courseIdx) {
+      const plan = getActivePlan();
+      const cyc = (historyMap[plan.id] || []).find(c => c.id === cycleId);
+      if (!cyc) return;
+      cyc.courses.splice(courseIdx, 1);
+      saveHistory();
+      renderActivePlan();
+    }
+
+    function renderHistoryView() {
+      const plan = getActivePlan();
+      const container = document.getElementById("historyContainer");
+      const rawCycles = (historyMap[plan.id] || []).slice().sort((a, b) => {
+        if (b.year !== a.year) return b.year - a.year;
+        const order = { III: 3, II: 2, I: 1 };
+        return (order[b.term] || 0) - (order[a.term] || 0);
+      });
+
+      const statusSets = getCourseStatusSets(plan.id);
+      const totalPlanCreds = (plan.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+      let passedCreds = 0;
+      (plan.cycles || []).forEach(cyc => cyc.courses.forEach(c => {
+        if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
+      }));
+
+      const allHistCourses = rawCycles.flatMap(c => c.courses || []);
+      const globalStats = calculateCourseListAverages(allHistCourses);
+      const currentYear = new Date().getFullYear();
+
+      const cyclesHTML = rawCycles.length === 0
+        ? `
+          <div class="bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+            <div class="text-base font-bold text-slate-800 mb-1">Aún no has registrado ciclos en tu historial</div>
+            <p class="text-xs text-slate-500 max-w-lg mx-auto mb-4">
+              Agrega tu primer ciclo arriba (por ejemplo <strong>I Ciclo ${currentYear}</strong>) para llevar el control real de los cursos que matriculaste, los que perdiste y calcular tu promedio ponderado de matrícula y OBAS.
+            </p>
+          </div>
+        `
+        : rawCycles.map(cyc => {
+            const target = getMatriculaTargetInfo(cyc.term, cyc.year);
+            const stats = calculateCourseListAverages(cyc.courses);
+
+            let combinedBanner = "";
+            if (cyc.term === "I") {
+              const prevSummer = rawCycles.find(x => x.term === "III" && Number(x.year) === Number(cyc.year) - 1);
+              if (prevSummer && prevSummer.courses.length > 0) {
+                const combStats = calculateCourseListAverages([...(cyc.courses || []), ...(prevSummer.courses || [])]);
+                if (combStats.matriculaAvg !== null) {
+                  combinedBanner = `
+                    <div class="mt-2 px-3 py-2 rounded-lg bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 flex flex-wrap items-center justify-between gap-2">
+                      <span><strong>Ponderado combinado oficial (I Ciclo ${cyc.year} + Verano ${cyc.year - 1}):</strong></span>
+                      <span class="font-extrabold text-sm text-indigo-700">${combStats.matriculaAvg.toFixed(2)}</span>
+                    </div>
+                  `;
+                }
+              }
+            }
+
+            const rowsHTML = (cyc.courses || []).length === 0
+              ? `<tr><td colspan="7" class="py-5 text-center text-xs text-slate-400">Sin cursos registrados en este ciclo. Haz clic en "+ Agregar curso".</td></tr>`
+              : cyc.courses.map((c, idx) => {
+                  const hasGrade = c.grade !== "" && c.grade !== null && c.grade !== undefined && !isNaN(Number(c.grade));
+                  const floorApplied = hasGrade && Number(c.grade) < 5.0 && c.status !== "retirado" && Number(c.cred) > 0;
+                  const statusColors = {
+                    matriculado: "bg-blue-50 text-blue-800 border-blue-200",
+                    aprobado: "bg-emerald-50 text-emerald-800 border-emerald-200",
+                    reprobado: "bg-red-50 text-red-800 border-red-200",
+                    retirado: "bg-slate-100 text-slate-600 border-slate-300"
+                  };
+                  return `
+                    <tr class="border-b border-slate-100 hover:bg-slate-50/70">
+                      <td class="py-2.5 px-2 font-mono text-xs font-bold text-slate-800 whitespace-nowrap">${c.code}</td>
+                      <td class="py-2.5 px-2 text-xs text-slate-800 font-medium">${c.name}</td>
+                      <td class="py-2.5 px-2 text-center">
+                        <input type="number" min="0" max="20" value="${c.cred}"
+                          onchange="updateHistoryCourseField('${cyc.id}', ${idx}, 'cred', this.value)"
+                          class="w-14 text-center border border-slate-300 rounded-md py-1 text-xs font-semibold" />
+                      </td>
+                      <td class="py-2.5 px-2">
+                        <select onchange="updateHistoryCourseField('${cyc.id}', ${idx}, 'status', this.value)"
+                          class="text-xs font-semibold rounded-md border px-2 py-1 ${statusColors[c.status] || ''}">
+                          <option value="matriculado" ${c.status === "matriculado" ? "selected" : ""}>Matriculado</option>
+                          <option value="aprobado" ${c.status === "aprobado" ? "selected" : ""}>Aprobado</option>
+                          <option value="reprobado" ${c.status === "reprobado" ? "selected" : ""}>Perdido</option>
+                          <option value="retirado" ${c.status === "retirado" ? "selected" : ""}>Retirado</option>
+                        </select>
+                      </td>
+                      <td class="py-2.5 px-2">
+                        <div class="flex items-center gap-1.5">
+                          <input type="number" min="0" max="10" step="0.5" placeholder="—"
+                            value="${hasGrade ? c.grade : ""}"
+                            onchange="updateHistoryCourseField('${cyc.id}', ${idx}, 'grade', this.value)"
+                            class="w-16 text-center border border-slate-300 rounded-md py-1 text-xs font-bold" />
+                          ${floorApplied ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 whitespace-nowrap" title="En la UCR las notas menores a 5.0 cuentan como 5.0 en el ponderado">→ 5.0</span>` : ""}
+                        </div>
+                      </td>
+                      <td class="py-2.5 px-2 text-center">
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-2 text-[11px] text-slate-600">
+                          <label class="inline-flex items-center gap-1 cursor-pointer" title="Excluir del cálculo de OBAS / Becas">
+                            <input type="checkbox" ${c.noPondObas ? "checked" : ""}
+                              onchange="updateHistoryCourseField('${cyc.id}', ${idx}, 'noPondObas', this.checked)" />
+                            <span>No OBAS</span>
+                          </label>
+                          <label class="inline-flex items-center gap-1 cursor-pointer" title="Excluir del ponderado de Matrícula">
+                            <input type="checkbox" ${c.noPondMatricula ? "checked" : ""}
+                              onchange="updateHistoryCourseField('${cyc.id}', ${idx}, 'noPondMatricula', this.checked)" />
+                            <span>No Matr.</span>
+                          </label>
+                        </div>
+                      </td>
+                      <td class="py-2.5 px-2 text-right">
+                        <button type="button" onclick="removeHistoryCourse('${cyc.id}', ${idx})"
+                          class="text-slate-400 hover:text-red-600 text-xs font-bold px-1.5" title="Quitar curso">✕</button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("");
+
+            return `
+              <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden mb-5">
+                <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="text-sm font-extrabold text-slate-900">${cyc.term} Ciclo ${cyc.year}</h3>
+                      <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 border border-blue-200">
+                        ${target.badge}
+                      </span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mt-1">${target.detail}</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button type="button" onclick="openAddHistoryCourseModal('${cyc.id}')"
+                      class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold transition">
+                      + Agregar curso
+                    </button>
+                    <button type="button" onclick="deleteHistoryCycle('${cyc.id}')"
+                      class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-red-50 hover:text-red-700 hover:border-red-200 text-xs font-semibold text-slate-600 transition">
+                      Eliminar
+                    </button>
+                  </div>
+                </div>
+
+                <div class="overflow-x-auto px-4 py-2">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-slate-200 text-[11px] font-bold uppercase text-slate-500">
+                        <th class="py-2 px-2">Sigla</th>
+                        <th class="py-2 px-2">Curso</th>
+                        <th class="py-2 px-2 text-center">Créd.</th>
+                        <th class="py-2 px-2">Estado</th>
+                        <th class="py-2 px-2">Nota Final</th>
+                        <th class="py-2 px-2 text-center">Exclusiones</th>
+                        <th class="py-2 px-2 text-right"></th>
+                      </tr>
+                    </thead>
+                    <tbody>${rowsHTML}</tbody>
+                  </table>
+                </div>
+
+                <div class="px-5 py-3.5 bg-slate-50/80 border-t border-slate-200">
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+                      <div class="text-[11px] text-slate-500 font-semibold">Ponderado Matrícula</div>
+                      <div class="text-lg font-extrabold text-slate-900 mt-0.5">${stats.matriculaAvg !== null ? stats.matriculaAvg.toFixed(2) : "—"}</div>
+                      <div class="text-[10px] text-slate-500">Con piso 5.0 · ${stats.matCredits} créd.</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+                      <div class="text-[11px] text-slate-500 font-semibold">Ponderado OBAS (Becas)</div>
+                      <div class="text-lg font-extrabold text-emerald-700 mt-0.5">${stats.obasAvg !== null ? stats.obasAvg.toFixed(2) : "—"}</div>
+                      <div class="text-[10px] text-slate-500">Con piso 5.0 · ${stats.obasCredits} créd.</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+                      <div class="text-[11px] text-slate-500 font-semibold">Promedio Real (sin piso)</div>
+                      <div class="text-lg font-extrabold text-slate-700 mt-0.5">${stats.realAvg !== null ? stats.realAvg.toFixed(2) : "—"}</div>
+                      <div class="text-[10px] text-slate-500">Nota exacta sin ajuste a 5.0</div>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-xl p-2.5">
+                      <div class="text-[11px] text-slate-500 font-semibold">Carga del Ciclo</div>
+                      <div class="text-sm font-bold text-slate-800 mt-1">
+                        <span class="text-emerald-700">${stats.credPassed} aprob.</span> ·
+                        <span class="text-red-600">${stats.credFailed} perd.</span>
+                      </div>
+                      <div class="text-[10px] text-slate-500">${stats.credEnrolled} créd. matriculados</div>
+                    </div>
+                  </div>
+                  ${combinedBanner}
+                </div>
+              </div>
+            `;
+          }).join("");
+
+      container.innerHTML = `
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Mi Historial Académico y Ponderado (UCR)</h2>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Lleva tu propio ritmo ciclo por ciclo para <strong>${plan.title}</strong>. Los cursos aprobados, en curso y perdidos también se reflejan automáticamente en la malla visual.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2">
+              <select id="newHistTerm" class="text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white">
+                <option value="I">I Ciclo</option>
+                <option value="II">II Ciclo</option>
+                <option value="III">III Ciclo (Verano)</option>
+              </select>
+              <input id="newHistYear" type="number" min="2015" max="2040" value="${currentYear}" class="w-20 text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white" />
+              <button type="button" onclick="addHistoryCycle()" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                + Agregar Ciclo
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+              <div class="text-emerald-800 font-semibold">Avance en la Malla</div>
+              <div class="text-xl font-extrabold text-emerald-900 mt-0.5">${passedCreds} / ${totalPlanCreds} créd.</div>
+              <div class="text-[11px] text-emerald-700">${totalPlanCreds ? Math.round((passedCreds / totalPlanCreds) * 100) : 0}% completado</div>
+            </div>
+            <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+              <div class="text-blue-800 font-semibold">En Curso / Perdidos</div>
+              <div class="text-xl font-extrabold text-blue-900 mt-0.5">${statusSets.enrolled.size} / ${statusSets.failed.size}</div>
+              <div class="text-[11px] text-blue-700">Cursos matriculados / por repetir</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-slate-600 font-semibold">Ponderado Acumulado (Matr.)</div>
+              <div class="text-xl font-extrabold text-slate-900 mt-0.5">${globalStats.matriculaAvg !== null ? globalStats.matriculaAvg.toFixed(2) : "—"}</div>
+              <div class="text-[11px] text-slate-500">Todos los ciclos registrados</div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <div class="text-slate-600 font-semibold">Ponderado Acumulado (OBAS)</div>
+              <div class="text-xl font-extrabold text-emerald-700 mt-0.5">${globalStats.obasAvg !== null ? globalStats.obasAvg.toFixed(2) : "—"}</div>
+              <div class="text-[11px] text-slate-500">Solo cursos ponderables OBAS</div>
+            </div>
+          </div>
+        </div>
+
+        ${cyclesHTML}
+
+        <div class="bg-amber-50/80 border border-amber-200 rounded-xl p-4 text-xs text-amber-950 leading-relaxed">
+          <strong>Referencia de normativa UCR aplicada en el cálculo:</strong>
+          <ul class="list-disc ml-5 mt-1 space-y-0.5">
+            <li><strong>Nota mínima de 5.0:</strong> Según el Reglamento de Régimen Académico Estudiantil, cualquier calificación inferior a 5.0 se toma como <strong>5.0</strong> únicamente para el cálculo del promedio ponderado.</li>
+            <li><strong>Ciclo de vigencia para matrícula:</strong> El promedio del <strong>I Ciclo</strong> se usa para matricular el <strong>I Ciclo del año siguiente</strong>; el del <strong>II Ciclo</strong> se usa para el <strong>II Ciclo y III Ciclo (Verano) del año siguiente</strong>; y los cursos de <strong>Verano</strong> se ponderan junto con el <strong>I Ciclo siguiente</strong>.</li>
+            <li><strong>OBAS (Becas):</strong> Puedes marcar individualmente cursos como <em>No OBAS</em> (por ejemplo, cursos fuera de plan o con 0 créditos) para ver por separado tu promedio de beca.</li>
+          </ul>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       4. INTERACTIVIDAD: REQUISITOS, PROGRESO Y EDICIÓN
+       ========================================================================= */
+    function clearHighlights() {
+      activeSelectedCode = null;
+      document.querySelectorAll(".course-pill").forEach(el => {
+        el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed");
+      });
+      document.getElementById("selectionBanner").classList.add("hidden");
+    }
+
+    function highlightCourse(pillEl) {
+      const code = pillEl.dataset.code;
+      if (activeSelectedCode === code) {
+        clearHighlights();
+        return;
+      }
+      clearHighlights();
+      activeSelectedCode = code;
+
+      const reqs = pillEl.dataset.req ? pillEl.dataset.req.split(",").filter(Boolean) : [];
+      const cos = pillEl.dataset.co ? pillEl.dataset.co.split(",").filter(Boolean) : [];
+      const unlocked = new Set();
+
+      document.querySelectorAll(".course-pill").forEach(p => {
+        const pCode = p.dataset.code;
+        const pReqs = p.dataset.req ? p.dataset.req.split(",").filter(Boolean) : [];
+        const pCos = p.dataset.co ? p.dataset.co.split(",").filter(Boolean) : [];
+
+        if (pCode === code) p.classList.add("is-selected");
+        else if (reqs.includes(pCode)) p.classList.add("is-req");
+        else if (cos.includes(pCode)) p.classList.add("is-co");
+        else if (pReqs.includes(code) || pCos.includes(code)) {
+          p.classList.add("is-unlock");
+          unlocked.add(pCode);
+        } else {
+          p.classList.add("is-dimmed");
+        }
+      });
+
+      const banner = document.getElementById("selectionBanner");
+      document.getElementById("selectionInfo").innerHTML = `
+        <strong>${code} · ${pillEl.dataset.name}</strong> &nbsp;|&nbsp;
+        Requisitos: <strong>${reqs.length ? reqs.join(", ") : "Ninguno"}</strong> &nbsp;|&nbsp;
+        Correquisitos: <strong>${cos.length ? cos.join(", ") : "Ninguno"}</strong> &nbsp;|&nbsp;
+        Desbloquea: <strong>${unlocked.size ? Array.from(unlocked).join(", ") : "Ninguno directo"}</strong>
+      `;
+      banner.classList.remove("hidden");
+    }
+
+    function togglePassedCourse(code) {
+      const plan = getActivePlan();
+      if (!passedMap[plan.id]) passedMap[plan.id] = [];
+      const idx = passedMap[plan.id].indexOf(code);
+      if (idx >= 0) passedMap[plan.id].splice(idx, 1);
+      else passedMap[plan.id].push(code);
+      saveProgress();
+      renderActivePlan();
+    }
+
+    function updateProgressUI() {
+      const plan = getActivePlan();
+      const statusSets = getCourseStatusSets(plan.id);
+      let totalCred = 0;
+      let passedCred = 0;
+      (plan.cycles || []).forEach(cyc => {
+        cyc.courses.forEach(c => {
+          const cr = Number(c.cred) || 0;
+          totalCred += cr;
+          if (statusSets.passed.has(c.code)) passedCred += cr;
+        });
+      });
+      const pct = totalCred > 0 ? Math.round((passedCred / totalCred) * 100) : 0;
+      document.getElementById("progressText").textContent = `${passedCred} / ${totalCred} créditos (${pct}%)`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    function attachCourseClickHandlers() {
+      document.querySelectorAll(".course-pill").forEach(pill => {
+        pill.addEventListener("click", () => {
+          if (isEditMode) {
+            openCourseModal(
+              pill.dataset.scope,
+              Number(pill.dataset.enf),
+              Number(pill.dataset.cyc),
+              Number(pill.dataset.idx)
+            );
+          } else if (clickMode === "progress") {
+            togglePassedCourse(pill.dataset.code);
+          } else {
+            highlightCourse(pill);
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+       5. CRUD DE CURSOS, CICLOS Y PLANES
+       ========================================================================= */
+    function getCycleArray(plan, scope, enfIdx) {
+      return scope === "common" ? plan.cycles : plan.emphases[enfIdx].cycles;
+    }
+
+    function openCourseModal(scope, enfIdx, cycIdx, courseIdx) {
+      editingCourseTarget = { scope, enfIdx, cycIdx, courseIdx };
+      const plan = getActivePlan();
+      const cycles = getCycleArray(plan, scope, enfIdx);
+      const isNew = courseIdx === -1;
+
+      document.getElementById("modalCourseTitle").textContent = isNew
+        ? `Agregar Curso al Ciclo ${cycles[cycIdx].roman}`
+        : `Editar Curso (Ciclo ${cycles[cycIdx].roman})`;
+
+      const course = isNew
+        ? { code: "", name: "", cred: 3, req: [], co: [], equiv: "" }
+        : cycles[cycIdx].courses[courseIdx];
+
+      document.getElementById("cCode").value = course.code || "";
+      document.getElementById("cName").value = course.name || "";
+      document.getElementById("cCred").value = course.cred ?? 3;
+      document.getElementById("cReq").value = (course.req || []).join(", ");
+      document.getElementById("cCo").value = (course.co || []).join(", ");
+      document.getElementById("cEquiv").value = course.equiv || "";
+
+      document.getElementById("btnDeleteCourse").classList.toggle("hidden", isNew);
+      document.getElementById("btnMoveCourseLeft").classList.toggle("hidden", isNew);
+      document.getElementById("btnMoveCourseRight").classList.toggle("hidden", isNew);
+
+      openModal("modalCourse");
+    }
+
+    function parseCodeList(str) {
+      return str.split(/[,;]+/).map(s => s.trim().toUpperCase()).filter(Boolean);
+    }
+
+    function addNewCycle(scope, enfIdx) {
+      const plan = getActivePlan();
+      const cycles = getCycleArray(plan, scope, enfIdx);
+      const nextRoman = ROMAN_NUMERALS[cycles.length] || String(cycles.length + 1);
+      cycles.push({ roman: nextRoman, courses: [] });
+      savePlans();
+      renderActivePlan();
+      showToast(`Ciclo ${nextRoman} agregado.`);
+    }
+
+    function deleteCycle(scope, enfIdx, cycIdx) {
+      const plan = getActivePlan();
+      const cycles = getCycleArray(plan, scope, enfIdx);
+      if (cycles.length <= 1) {
+        showToast("El plan debe tener al menos un ciclo.");
+        return;
+      }
+      askConfirm("Eliminar ciclo", `¿Seguro que deseas eliminar el Ciclo ${cycles[cycIdx].roman} y todos sus cursos?`, () => {
+        cycles.splice(cycIdx, 1);
+        savePlans();
+        renderActivePlan();
+        showToast("Ciclo eliminado.");
+      });
+    }
+
+    function askConfirm(title, msg, onConfirm) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmMessage").textContent = msg;
+      const btn = document.getElementById("btnConfirmAction");
+      const newBtn = btn.cloneNode(true);
+      btn.parentNode.replaceChild(newBtn, btn);
+      newBtn.addEventListener("click", () => {
+        closeModal("modalConfirm");
+        onConfirm();
+      });
+      openModal("modalConfirm");
+    }
+
+    /* =========================================================================
+       6. EXPORTADOR A ARCHIVO HTML AUTÓNOMO E INTERACTIVO (.html)
+       ========================================================================= */
+    function generateStandaloneHTML(plan) {
+      const safeJson = JSON.stringify(plan).replace(/<\/script>/gi, "<\\/script>");
+      const pageTitle = (plan.title || "Plan de Estudios").replace(/</g, "&lt;");
+
+      return `<!DOCTYPE html>
+<!--
+  Malla Curricular Interactiva · Generada con el portal de Troms
+  Copyright (c) 2026 Troms · Licencia CC BY-NC-SA 4.0 (Uso libre no comercial con crédito)
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Troms" />
+  <title>${pageTitle}</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9; --bg-sheet: #ffffff; --ink-main: #111827; --border-course: #1f2937;
+      --accent-co: #1d4ed8; --accent-co-bg: #eff6ff; --accent-co-border: #bfdbfe;
+      --hl-selected-bg: #1e293b; --hl-req-bg: #fef3c7; --hl-req-border: #d97706;
+      --hl-co-bg: #dbeafe; --hl-co-border: #2563eb; --hl-unlock-bg: #d1fae5; --hl-unlock-border: #059669;
+      --hl-passed-bg: #ecfdf5; --hl-passed-border: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background: var(--bg-app); color: var(--ink-main); padding: 18px 14px 40px; line-height: 1.25; }
+    .toolbar { max-width: 1220px; margin: 0 auto 14px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 2px 8px rgba(15,23,42,.05); }
+    .btn { font-family: inherit; font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #1e293b; cursor: pointer; }
+    .btn.active { background: #0f172a; color: #fff; border-color: #0f172a; }
+    .select { font-family: inherit; font-size: 12px; padding: 6px 10px; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; }
+    .banner { max-width: 1220px; margin: 0 auto 14px; background: #0f172a; color: #fff; border-radius: 10px; padding: 10px 16px; display: none; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; }
+    .banner.visible { display: flex; }
+    .sheet { max-width: 1220px; margin: 0 auto 22px; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 26px; box-shadow: 0 4px 18px rgba(15,23,42,.05); overflow-x: auto; }
+    .doc-header { text-align: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1.5px solid #e5e7eb; }
+    .doc-header .inst { font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: #374151; }
+    .doc-header h1 { font-size: 17px; font-weight: 800; text-transform: uppercase; margin: 4px 0; }
+    .doc-header .meta { font-size: 12px; color: #4b5563; display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .grid-top-labels, .cycle-row, .milestone-divider { display: grid; grid-template-columns: 36px 1fr 94px; align-items: center; min-width: 860px; }
+    .credits-col-title { text-align: center; font-size: 11px; font-weight: 700; color: #374151; }
+    .cycle-row { padding: 6px 0 10px; }
+    .cycle-roman { font-family: Georgia, serif; font-size: 16px; font-weight: 700; text-align: center; align-self: end; padding-bottom: 24px; }
+    .cycle-courses { display: grid; gap: 10px; align-items: end; }
+    .cycle-credits { text-align: center; font-size: 15px; font-weight: 700; align-self: end; padding-bottom: 24px; }
+    .course-slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
+    .req-block { width: 100%; min-height: 24px; display: flex; align-items: flex-end; justify-content: center; margin-bottom: 2px; }
+    .req-inner { display: inline-flex; align-items: flex-end; max-width: 100%; }
+    .req-text-stack { display: flex; flex-direction: column; align-items: flex-end; text-align: right; font-size: 9.5px; line-height: 1.15; font-weight: 600; padding-right: 4px; padding-bottom: 4px; }
+    .co-badge { color: var(--accent-co); background: var(--accent-co-bg); border: 1px solid var(--accent-co-border); border-radius: 3px; padding: 0 3px; margin-top: 1px; font-weight: 700; font-size: 9px; }
+    .equiv-note { font-size: 8.5px; font-weight: 400; color: #6b7280; display: none; }
+    body.show-equiv .equiv-note { display: block; }
+    .elbow-arrow { width: 14px; height: 18px; flex-shrink: 0; margin-bottom: -2px; }
+    .course-pill { width: 100%; min-height: 68px; border: 1.8px solid var(--border-course); border-radius: 34px; background: #fff; padding: 7px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; transition: .12s; }
+    .course-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,.1); }
+    .course-code { font-size: 10.5px; font-weight: 800; margin-bottom: 2px; }
+    .course-name { font-size: 10px; line-height: 1.15; color: #1f2937; }
+    .course-cred { font-size: 10px; font-weight: 700; margin-top: 2px; }
+    .course-pill.is-selected { background: var(--hl-selected-bg); border-color: var(--hl-selected-bg); color: #fff; }
+    .course-pill.is-selected .course-name { color: #e2e8f0; }
+    .course-pill.is-req { background: var(--hl-req-bg); border-color: var(--hl-req-border); border-width: 2.2px; }
+    .course-pill.is-co { background: var(--hl-co-bg); border-color: var(--hl-co-border); border-width: 2.2px; }
+    .course-pill.is-unlock { background: var(--hl-unlock-bg); border-color: var(--hl-unlock-border); border-width: 2.2px; }
+    .course-pill.is-passed { background: var(--hl-passed-bg); border-color: var(--hl-passed-border); border-width: 2.2px; }
+    .course-pill.is-dimmed { opacity: 0.32; }
+    .passed-check { position: absolute; top: 4px; right: 10px; font-size: 11px; font-weight: 800; color: #059669; }
+    .dashed-line-wrap { grid-column: 1 / 3; display: flex; align-items: center; gap: 10px; }
+    .dashed-line { flex: 1; border-top: 1.8px dashed #374151; }
+    .milestone-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; background: #f8fafc; border: 1px solid #cbd5e1; padding: 2px 8px; border-radius: 999px; }
+    .diamond-cell { display: flex; justify-content: center; }
+    .diamond-box { width: 56px; height: 56px; position: relative; display: flex; align-items: center; justify-content: center; }
+    .diamond-box::before { content: ""; position: absolute; width: 40px; height: 40px; border: 1.6px solid #111827; background: #fff; transform: rotate(45deg); }
+    .diamond-label { position: relative; z-index: 1; font-size: 8.5px; font-weight: 800; text-align: center; }
+    .section-banner { display: flex; justify-content: space-between; border-bottom: 2px solid #111827; padding-bottom: 6px; margin-bottom: 12px; }
+    .section-banner h2 { font-size: 14px; font-weight: 800; text-transform: uppercase; }
+    .optativos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; font-size: 11.5px; }
+    .opt-item { padding: 4px 0; border-bottom: 1px dotted #e2e8f0; }
+    .footnotes { margin-top: 14px; padding-top: 10px; border-top: 1px solid #e5e7eb; font-size: 11px; color: #374151; line-height: 1.45; }
+    .legal-footer { max-width: 1220px; margin: 18px auto 0; text-align: center; font-size: 11px; color: #64748b; line-height: 1.4; }
+    @media print { @page { size: letter landscape; margin: 0.7cm; } body { background: #fff; padding: 0; } .no-print { display: none !important; } .sheet { border: none; box-shadow: none; margin: 0; padding: 0; page-break-after: always; } .sheet:last-of-type { page-break-after: auto; } .co-badge, .course-pill.is-passed { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+  <div class="toolbar no-print">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+      <button id="mDeps" class="btn active">Ver Requisitos</button>
+      <button id="mProg" class="btn">Marcar Aprobados</button>
+      <select id="enfSel" class="select" style="display:none;"></select>
+      <button id="eqBtn" class="btn" style="display:none;">Ver equivalencias</button>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12px;">
+      <span id="progLbl" style="display:none;font-weight:700;color:#059669;"></span>
+      <button class="btn active" onclick="window.print()">Imprimir / PDF</button>
+    </div>
+  </div>
+  <div id="selBanner" class="banner no-print"><div id="selInfo"></div><button class="btn" id="clrSel">Limpiar</button></div>
+  <div id="app"></div>
+  <footer class="legal-footer no-print">
+    <strong>© 2026 Troms · Licencia CC BY-NC-SA 4.0</strong> (Uso libre no comercial con crédito).<br/>
+    Herramienta independiente creada para la comunidad estudiantil. Los planes de estudio oficiales pertenecen a la Universidad de Costa Rica (UCR).
+  </footer>
+  <script>
+    const PLAN = ${safeJson};
+    const PROG_KEY = "malla_prog_" + (PLAN.id || "local");
+    let mode = "deps", activeCode = null;
+    let passed = new Set(JSON.parse(localStorage.getItem(PROG_KEY) || "[]"));
+    const sum = arr => (arr||[]).reduce((a,c)=>a+(Number(c.cred)||0),0);
+    const fmt = (arr,n=2) => { const r=[]; for(let i=0;i<arr.length;i+=n) r.push(arr.slice(i,i+n).join(", ")); return r; };
+    const arrow = '<svg class="elbow-arrow" viewBox="0 0 14 18"><path d="M 0 3 L 8 3 L 8 13" fill="none" stroke="#111827" stroke-width="1.5"/><polygon points="4.5,11 11.5,11 8,17.5" fill="#111827"/></svg>';
+    function courseHTML(c){
+      const r=c.req||[], co=c.co||[], has=r.length||co.length;
+      const reqBlk = has ? '<div class="req-block"><div class="req-inner"><div class="req-text-stack">' +
+        fmt(r).map(l=>'<span>'+l+'</span>').join("") +
+        fmt(co).map(l=>'<span class="co-badge">CO: '+l+'</span>').join("") +
+        (c.equiv ? '<span class="equiv-note">'+c.equiv+'</span>' : '') + '</div>'+arrow+'</div></div>' : '<div class="req-block"></div>';
+      const isP = passed.has(c.code);
+      return '<div class="course-slot">'+reqBlk+'<div class="course-pill '+(isP?'is-passed':'')+'" data-code="'+c.code+'" data-name="'+c.name+'" data-req="'+r.join(",")+'" data-co="'+co.join(",")+'">'+(isP?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+c.code+'</div><div class="course-name">'+c.name+'</div><div class="course-cred">('+c.cred+')</div></div></div>';
+    }
+    function cycHTML(cyc){
+      const cols = Math.max((cyc.courses||[]).length, 5);
+      let h = '<div class="cycle-row"><div class="cycle-roman">'+cyc.roman+'</div><div class="cycle-courses" style="grid-template-columns:repeat('+cols+',minmax(0,1fr))">'+(cyc.courses||[]).map(courseHTML).join("")+'</div><div class="cycle-credits">'+sum(cyc.courses)+'</div></div>';
+      if(cyc.milestoneAfter) h += '<div class="milestone-divider"><div class="dashed-line-wrap"><div class="dashed-line"></div><span class="milestone-tag">'+cyc.milestoneAfter.tag+'</span><div class="dashed-line"></div></div><div class="diamond-cell"><div class="diamond-box"><span class="diamond-label">'+cyc.milestoneAfter.diamond+'</span></div></div></div>';
+      return h;
+    }
+    function render(){
+      const tot = (PLAN.cycles||[]).reduce((a,c)=>a+sum(c.courses),0);
+      let out = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||'')+'</div><h1>'+PLAN.title+'</h1><div class="meta"><span>'+(PLAN.subtitle||'')+'</span><span><strong>Créditos:</strong> '+tot+'</span></div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map(cycHTML).join("")+'<footer class="footnotes">'+(PLAN.footnotes||[]).map(f=>'<p>'+f+'</p>').join("")+'</footer></section>';
+      if(PLAN.emphases && PLAN.emphases.length){
+        const val = document.getElementById("enfSel").value || "all";
+        out += '<section class="sheet"><header class="doc-header"><h1>Énfasis / Licenciatura</h1></header>'+PLAN.emphases.map(e=>'<div style="margin-bottom:20px;display:'+(val==="all"||val===e.id?"block":"none")+'"><div class="section-banner"><h2>'+e.title+'</h2><span>'+e.cycles.reduce((a,c)=>a+sum(c.courses),0)+' créditos</span></div>'+(e.cycles||[]).map(cycHTML).join("")+'</div>').join("")+'</section>';
+      }
+      if(PLAN.optatives && PLAN.optatives.length){
+        out += '<section class="sheet"><header class="doc-header"><h1>'+(PLAN.optativesTitle||'Cursos Optativos')+'</h1></header><div class="optativos-grid">'+PLAN.optatives.map(o=>'<div class="opt-item"><strong>'+o.code+'</strong> '+o.name+' <em>('+(o.req?'req. '+o.req:'sin req.')+')</em></div>').join("")+'</div></section>';
+      }
+      document.getElementById("app").innerHTML = out;
+      let pCred = 0; (PLAN.cycles||[]).forEach(cy=>cy.courses.forEach(c=>{ if(passed.has(c.code)) pCred+=(Number(c.cred)||0); }));
+      document.getElementById("progLbl").textContent = "Avance: "+pCred+" / "+tot+" créditos ("+(tot?Math.round(pCred/tot*100):0)+"%)";
+      document.querySelectorAll(".course-pill").forEach(el=>el.onclick=()=>onPillClick(el));
+    }
+    function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed")); document.getElementById("selBanner").classList.remove("visible"); }
+    function onPillClick(el){
+      const code = el.dataset.code;
+      if(mode==="progress"){ if(passed.has(code)) passed.delete(code); else passed.add(code); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); render(); return; }
+      if(activeCode===code){ clearHL(); return; }
+      clearHL(); activeCode=code;
+      const r=el.dataset.req?el.dataset.req.split(",").filter(Boolean):[], co=el.dataset.co?el.dataset.co.split(",").filter(Boolean):[], un=new Set();
+      document.querySelectorAll(".course-pill").forEach(p=>{
+        const pc=p.dataset.code, pr=p.dataset.req?p.dataset.req.split(",").filter(Boolean):[], pco=p.dataset.co?p.dataset.co.split(",").filter(Boolean):[];
+        if(pc===code) p.classList.add("is-selected");
+        else if(r.includes(pc)) p.classList.add("is-req");
+        else if(co.includes(pc)) p.classList.add("is-co");
+        else if(pr.includes(code)||pco.includes(code)){ p.classList.add("is-unlock"); un.add(pc); }
+        else p.classList.add("is-dimmed");
+      });
+      document.getElementById("selInfo").innerHTML = "<strong>"+code+" · "+el.dataset.name+"</strong> | Req: <strong>"+(r.join(", ")||"Ninguno")+"</strong> | CO: <strong>"+(co.join(", ")||"Ninguno")+"</strong> | Desbloquea: <strong>"+([...un].join(", ")||"Ninguno")+"</strong>";
+      document.getElementById("selBanner").classList.add("visible");
+    }
+    if(JSON.stringify(PLAN).includes('"equiv":')){ const b=document.getElementById("eqBtn"); b.style.display="inline-block"; b.onclick=()=>document.body.classList.toggle("show-equiv"); }
+    if(PLAN.emphases && PLAN.emphases.length){ const s=document.getElementById("enfSel"); s.style.display="inline-block"; s.innerHTML='<option value="all">Todos los énfasis</option>'+PLAN.emphases.map(e=>'<option value="'+e.id+'">'+e.title+'</option>').join(""); s.onchange=render; }
+    document.getElementById("mDeps").onclick=()=>{ mode="deps"; document.getElementById("mDeps").classList.add("active"); document.getElementById("mProg").classList.remove("active"); document.getElementById("progLbl").style.display="none"; clearHL(); };
+    document.getElementById("mProg").onclick=()=>{ mode="progress"; document.getElementById("mProg").classList.add("active"); document.getElementById("mDeps").classList.remove("active"); document.getElementById("progLbl").style.display="inline"; clearHL(); };
+    document.getElementById("clrSel").onclick=clearHL;
+    render();
+  <\/script>
+</body>
+</html>`;
+    }
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function slugify(str) {
+      return (str || "plan").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40);
+    }
+
+    /* =========================================================================
+       7. EVENTOS DE LA INTERFAZ PRINCIPAL
+       ========================================================================= */
+    function initEvents() {
+      const openSearch = () => {
+        document.getElementById("planSearchInput").value = "";
+        renderSearchResults();
+        openModal("modalSearchPlans");
+        setTimeout(() => document.getElementById("planSearchInput").focus(), 40);
+      };
+
+      document.getElementById("btnOpenSearch").addEventListener("click", openSearch);
+      document.getElementById("planSearchInput").addEventListener("input", renderSearchResults);
+
+      document.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === "Escape") {
+          ["modalSearchPlans", "modalNewPlan", "modalCourse", "modalPlanMeta", "modalConfirm", "modalAddHistoryCourse"].forEach(closeModal);
+        }
+      });
+
+      document.querySelectorAll(".status-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          searchStatusFilter = btn.dataset.status;
+          document.querySelectorAll(".status-chip").forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? "status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white"
+              : "status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
+          });
+          renderSearchResults();
+        });
+      });
+
+      // Exportar el archivo .json individual de la carrera actual (para carpeta planes/)
+      const exportCurrentCareerJSON = () => {
+        const plan = structuredClone(getActivePlan());
+        const fileName = getPlanFileName(plan);
+        delete plan._isLocalCustom;
+        plan.fileName = fileName;
+        downloadFile(fileName, JSON.stringify(plan, null, 2), "application/json");
+        showToast(`Descargado "${fileName}". Súbelo dentro de la carpeta planes/ en GitHub.`);
+      };
+
+      document.getElementById("btnExportCurrentPlanFile").addEventListener("click", exportCurrentCareerJSON);
+      document.getElementById("btnExportJSON").addEventListener("click", exportCurrentCareerJSON);
+
+      // Exportar el archivo liviano indice.json con la lista de todos los archivos .json
+      document.getElementById("btnExportIndex").addEventListener("click", () => {
+        const fileList = plans.map(p => getPlanFileName(p));
+        const uniqueList = Array.from(new Set(fileList));
+        downloadFile("indice.json", JSON.stringify(uniqueList, null, 2), "application/json");
+        showToast(`indice.json descargado (${uniqueList.length} carreras). Súbelo dentro de planes/ en GitHub.`);
+      });
+
+      // Clonar el plan actual como una nueva versión
+      document.getElementById("btnCloneVersion").addEventListener("click", () => {
+        const current = getActivePlan();
+        const cloned = structuredClone(current);
+        cloned.id = "plan_" + Date.now();
+        cloned.version = `Plan ${new Date().getFullYear()} (Nuevo)`;
+        cloned.status = "vigente";
+        cloned.updatedAt = new Date().toISOString().slice(0, 10);
+        cloned._isLocalCustom = true;
+        if (current.status === "vigente") {
+          current.status = "transicion";
+        }
+        plans.unshift(cloned);
+        activePlanId = cloned.id;
+        savePlans();
+        renderActivePlan();
+        showToast("Nueva versión creada. La versión anterior pasó a 'En transición'.");
+      });
+
+      // Modo de clic: Dependencias vs Progreso vs Historial
+      const setViewMode = (mode) => {
+        clickMode = mode;
+        const btns = {
+          deps: document.getElementById("modeDepsBtn"),
+          progress: document.getElementById("modeProgressBtn"),
+          history: document.getElementById("modeHistoryBtn")
+        };
+        Object.entries(btns).forEach(([k, btn]) => {
+          if (k === mode) {
+            btn.classList.add("bg-white", "text-slate-900", "shadow-sm");
+            btn.classList.remove("text-slate-600");
+          } else {
+            btn.classList.remove("bg-white", "text-slate-900", "shadow-sm");
+            btn.classList.add("text-slate-600");
+          }
+        });
+
+        const isHist = mode === "history";
+        document.getElementById("planContainer").classList.toggle("hidden", isHist);
+        document.getElementById("historyContainer").classList.toggle("hidden", !isHist);
+        document.getElementById("depsLegend").classList.toggle("hidden", mode !== "deps");
+        document.getElementById("progressStats").classList.toggle("hidden", mode !== "progress");
+        if (mode === "progress") document.getElementById("progressStats").classList.add("flex");
+
+        clearHighlights();
+        if (isHist) {
+          renderHistoryView();
+        } else {
+          renderActivePlan();
+        }
+      };
+
+      document.getElementById("modeDepsBtn").addEventListener("click", () => setViewMode("deps"));
+      document.getElementById("modeProgressBtn").addEventListener("click", () => setViewMode("progress"));
+      document.getElementById("modeHistoryBtn").addEventListener("click", () => setViewMode("history"));
+
+      document.getElementById("btnSaveHistoryCourse").addEventListener("click", () => {
+        const code = document.getElementById("hcCode").value.trim().toUpperCase();
+        const name = document.getElementById("hcName").value.trim();
+        if (!code || !name) {
+          showToast("Escribe la sigla y el nombre del curso.");
+          return;
+        }
+        const plan = getActivePlan();
+        const cyc = (historyMap[plan.id] || []).find(c => c.id === activeHistoryCycleId);
+        if (!cyc) return;
+
+        const gradeRaw = document.getElementById("hcGrade").value.trim();
+        let status = document.getElementById("hcStatus").value;
+        const gradeVal = gradeRaw === "" ? "" : Number(gradeRaw);
+        if (gradeVal !== "" && !isNaN(gradeVal) && status === "matriculado") {
+          status = gradeVal >= 7.0 ? "aprobado" : "reprobado";
+        }
+
+        cyc.courses.push({
+          code,
+          name,
+          cred: parseInt(document.getElementById("hcCred").value, 10) || 0,
+          status,
+          grade: gradeVal,
+          noPondObas: document.getElementById("hcNoObas").checked,
+          noPondMatricula: document.getElementById("hcNoMat").checked
+        });
+
+        saveHistory();
+        closeModal("modalAddHistoryCourse");
+        renderHistoryView();
+        updateProgressUI();
+        showToast(`Curso ${code} agregado al ${cyc.term} Ciclo ${cyc.year}.`);
+      });
+
+      document.getElementById("btnClearProgress").addEventListener("click", () => {
+        const plan = getActivePlan();
+        passedMap[plan.id] = [];
+        saveProgress();
+        renderActivePlan();
+        showToast("Progreso reiniciado para este plan.");
+      });
+
+      document.getElementById("clearSelectionBtn").addEventListener("click", clearHighlights);
+
+      document.getElementById("enfasisFilter").addEventListener("change", renderActivePlan);
+      document.getElementById("btnToggleEquiv").addEventListener("click", (e) => {
+        const on = document.body.classList.toggle("show-equiv");
+        e.target.textContent = on ? "Ocultar equivalencias" : "Ver equivalencias";
+      });
+
+      document.getElementById("btnToggleEdit").addEventListener("click", (e) => {
+        isEditMode = !isEditMode;
+        document.body.classList.toggle("edit-mode", isEditMode);
+        document.getElementById("editModeBanner").classList.toggle("hidden", !isEditMode);
+        e.target.textContent = isEditMode ? "Terminar Edición" : "Editar Malla";
+        e.target.classList.toggle("bg-amber-500", isEditMode);
+        e.target.classList.toggle("text-slate-950", isEditMode);
+        renderActivePlan();
+      });
+
+      document.getElementById("btnDownloadHTML").addEventListener("click", () => {
+        const plan = getActivePlan();
+        const htmlContent = generateStandaloneHTML(plan);
+        downloadFile(`malla_interactiva_${slugify(plan.title)}.html`, htmlContent, "text/html;charset=utf-8");
+        showToast("¡HTML interactivo descargado! Puedes abrirlo sin internet y compartirlo.");
+      });
+
+      // Importar JSON (acepta tanto 1 plan individual como un catálogo completo planes.json)
+      document.getElementById("importJsonInput").addEventListener("change", (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed)) {
+              const validList = parsed.filter(item => item && item.title && Array.isArray(item.cycles));
+              if (validList.length === 0) {
+                showToast("El archivo JSON no contiene planes válidos.");
+                return;
+              }
+              validList.forEach(item => {
+                item.id = item.id || ("plan_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6));
+                item._isLocalCustom = true;
+                normalizePlanMeta(item);
+                const idx = plans.findIndex(p => p.id === item.id);
+                if (idx >= 0) plans[idx] = item;
+                else plans.push(item);
+              });
+              activePlanId = validList[0].id;
+              savePlans();
+              renderActivePlan();
+              showToast(`Catálogo importado (${validList.length} planes).`);
+              return;
+            }
+
+            if (!parsed.title || !Array.isArray(parsed.cycles)) {
+              showToast("El archivo JSON no tiene el formato válido de un plan.");
+              return;
+            }
+            parsed.id = parsed.id || ("plan_" + Date.now());
+            parsed._isLocalCustom = true;
+            normalizePlanMeta(parsed);
+            const existingIdx = plans.findIndex(p => p.id === parsed.id);
+            if (existingIdx >= 0) plans[existingIdx] = parsed;
+            else plans.push(parsed);
+            activePlanId = parsed.id;
+            savePlans();
+            renderActivePlan();
+            showToast(`Plan "${parsed.title}" importado con éxito.`);
+          } catch (err) {
+            showToast("Error al leer el archivo JSON.");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btnNewPlan").addEventListener("click", () => {
+        document.getElementById("newPlanInst").value = "Universidad de Costa Rica";
+        document.getElementById("newPlanCareerCode").value = "";
+        document.getElementById("newPlanVersion").value = `Plan ${new Date().getFullYear()}`;
+        document.getElementById("newPlanStatus").value = "vigente";
+        document.getElementById("newPlanCode").value = "";
+        document.getElementById("newPlanTitle").value = "";
+        document.getElementById("newPlanQuickPaste").value = "";
+        openModal("modalNewPlan");
+      });
+
+      document.getElementById("btnCreatePlanConfirm").addEventListener("click", () => {
+        const title = document.getElementById("newPlanTitle").value.trim();
+        if (!title) {
+          showToast("Por favor escribe un nombre para la carrera o plan.");
+          return;
+        }
+        const inst = document.getElementById("newPlanInst").value.trim();
+        const careerCode = document.getElementById("newPlanCareerCode").value.trim();
+        const version = document.getElementById("newPlanVersion").value.trim() || "Plan 1";
+        const status = document.getElementById("newPlanStatus").value || "vigente";
+        const subtitle = document.getElementById("newPlanCode").value.trim();
+        const paste = document.getElementById("newPlanQuickPaste").value.trim();
+
+        const cycleMap = new Map();
+        if (paste) {
+          paste.split(/\r?\n/).forEach(line => {
+            if (!line.trim()) return;
+            const parts = line.includes("|") ? line.split("|") : line.split("\t");
+            if (parts.length < 3) return;
+            const cycNum = parseInt(parts[0].trim(), 10);
+            const cycKey = !isNaN(cycNum) && cycNum >= 1 ? (ROMAN_NUMERALS[cycNum - 1] || String(cycNum)) : parts[0].trim().toUpperCase();
+            if (!cycleMap.has(cycKey)) cycleMap.set(cycKey, []);
+            cycleMap.get(cycKey).push({
+              code: (parts[1] || "CURSO").trim().toUpperCase(),
+              name: (parts[2] || "Sin nombre").trim(),
+              cred: parseInt((parts[3] || "3").trim(), 10) || 0,
+              req: parts[4] ? parseCodeList(parts[4]) : [],
+              co: parts[5] ? parseCodeList(parts[5]) : []
+            });
+          });
+        }
+
+        const cycles = cycleMap.size > 0
+          ? Array.from(cycleMap.entries()).map(([roman, courses]) => ({ roman, courses }))
+          : [{ roman: "I", courses: [] }, { roman: "II", courses: [] }];
+
+        const newPlan = {
+          id: "plan_" + Date.now(),
+          careerCode,
+          version,
+          status,
+          updatedAt: new Date().toISOString().slice(0, 10),
+          _isLocalCustom: true,
+          institution: inst,
+          title,
+          subtitle,
+          footnotes: [],
+          cycles,
+          emphases: [],
+          optatives: []
+        };
+
+        plans.push(newPlan);
+        activePlanId = newPlan.id;
+        savePlans();
+        closeModal("modalNewPlan");
+
+        if (cycleMap.size === 0 && !isEditMode) {
+          document.getElementById("btnToggleEdit").click();
+        } else {
+          renderActivePlan();
+        }
+        showToast("¡Nuevo plan creado!");
+      });
+
+      document.getElementById("btnSaveCourse").addEventListener("click", () => {
+        const code = document.getElementById("cCode").value.trim().toUpperCase();
+        const name = document.getElementById("cName").value.trim();
+        if (!code || !name) {
+          showToast("La sigla y el nombre del curso son obligatorios.");
+          return;
+        }
+        const courseObj = {
+          code,
+          name,
+          cred: parseInt(document.getElementById("cCred").value, 10) || 0,
+          req: parseCodeList(document.getElementById("cReq").value),
+          co: parseCodeList(document.getElementById("cCo").value),
+          equiv: document.getElementById("cEquiv").value.trim() || undefined
+        };
+
+        const plan = getActivePlan();
+        const cycles = getCycleArray(plan, editingCourseTarget.scope, editingCourseTarget.enfIdx);
+        const list = cycles[editingCourseTarget.cycIdx].courses;
+
+        if (editingCourseTarget.courseIdx === -1) list.push(courseObj);
+        else list[editingCourseTarget.courseIdx] = courseObj;
+
+        savePlans();
+        closeModal("modalCourse");
+        renderActivePlan();
+        showToast("Curso guardado.");
+      });
+
+      document.getElementById("btnDeleteCourse").addEventListener("click", () => {
+        const plan = getActivePlan();
+        const cycles = getCycleArray(plan, editingCourseTarget.scope, editingCourseTarget.enfIdx);
+        cycles[editingCourseTarget.cycIdx].courses.splice(editingCourseTarget.courseIdx, 1);
+        savePlans();
+        closeModal("modalCourse");
+        renderActivePlan();
+        showToast("Curso eliminado.");
+      });
+
+      document.getElementById("btnMoveCourseLeft").addEventListener("click", () => {
+        const { scope, enfIdx, cycIdx, courseIdx } = editingCourseTarget;
+        if (courseIdx <= 0) return;
+        const list = getCycleArray(getActivePlan(), scope, enfIdx)[cycIdx].courses;
+        [list[courseIdx - 1], list[courseIdx]] = [list[courseIdx], list[courseIdx - 1]];
+        editingCourseTarget.courseIdx--;
+        savePlans();
+        renderActivePlan();
+      });
+
+      document.getElementById("btnMoveCourseRight").addEventListener("click", () => {
+        const { scope, enfIdx, cycIdx, courseIdx } = editingCourseTarget;
+        const list = getCycleArray(getActivePlan(), scope, enfIdx)[cycIdx].courses;
+        if (courseIdx >= list.length - 1) return;
+        [list[courseIdx + 1], list[courseIdx]] = [list[courseIdx], list[courseIdx + 1]];
+        editingCourseTarget.courseIdx++;
+        savePlans();
+        renderActivePlan();
+      });
+
+      document.getElementById("btnEditPlanMeta").addEventListener("click", () => {
+        const p = getActivePlan();
+        document.getElementById("metaInst").value = p.institution || "";
+        document.getElementById("metaTitle").value = p.title || "";
+        document.getElementById("metaCareerCode").value = p.careerCode || "";
+        document.getElementById("metaVersion").value = p.version || "";
+        document.getElementById("metaStatus").value = p.status || "vigente";
+        document.getElementById("metaSubtitle").value = p.subtitle || "";
+        document.getElementById("metaFootnotes").value = (p.footnotes || []).join("\n");
+        openModal("modalPlanMeta");
+      });
+
+      document.getElementById("btnSavePlanMeta").addEventListener("click", () => {
+        const p = getActivePlan();
+        p.institution = document.getElementById("metaInst").value.trim();
+        p.title = document.getElementById("metaTitle").value.trim() || p.title;
+        p.careerCode = document.getElementById("metaCareerCode").value.trim();
+        p.version = document.getElementById("metaVersion").value.trim();
+        p.status = document.getElementById("metaStatus").value;
+        p.subtitle = document.getElementById("metaSubtitle").value.trim();
+        p.updatedAt = new Date().toISOString().slice(0, 10);
+        p.footnotes = document.getElementById("metaFootnotes").value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        savePlans();
+        closeModal("modalPlanMeta");
+        renderActivePlan();
+        showToast("Encabezado y versión actualizados.");
+      });
+
+      document.getElementById("btnDeletePlan").addEventListener("click", () => {
+        if (plans.length <= 1) {
+          showToast("Debe quedar al menos un plan en el repositorio.");
+          return;
+        }
+        const p = getActivePlan();
+        askConfirm("Eliminar plan de estudios", `¿Deseas eliminar "${p.title}" de tu biblioteca local?`, () => {
+          plans = plans.filter(item => item.id !== p.id);
+          activePlanId = plans[0].id;
+          savePlans();
+          renderActivePlan();
+          showToast("Plan eliminado.");
+        });
+      });
+    }
+
+    // Inicialización al cargar la página
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      initEvents();
+      renderActivePlan();
+      loadRemoteCatalog();
+    });
+  </script>
+</body>
+</html>
