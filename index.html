@@ -2043,7 +2043,8 @@
     }
 
     /**
-     * Renderiza la pantalla de inicio con buscador, filtros y tarjetas de carreras.
+     * Renderiza la pantalla de inicio con buscador, filtros, tarjetas activas
+     * y una sección separada para Archivo / Planes Históricos.
      */
     function renderHomeView() {
       const container = document.getElementById("homeContainer");
@@ -2052,17 +2053,29 @@
       const normQuery = (homeSearchQuery || "").trim().toLowerCase()
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-      const filtered = plans.filter(p => {
-        const st = p.status || "vigente";
-        if (homeStatusFilter !== "all" && st !== homeStatusFilter) return false;
+      const matchesQuery = (p) => {
         if (!normQuery) return true;
         const haystack = `${p.title} ${p.careerCode || ""} ${p.version || ""} ${p.institution || ""} ${p.subtitle || ""}`
           .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
         return haystack.includes(normQuery);
+      };
+
+      const mainFiltered = plans.filter(p => {
+        const st = p.status || "vigente";
+        if (homeStatusFilter === "all") {
+          if (st === "historico") return false; // En la vista principal solo se muestran planes activos
+        } else if (st !== homeStatusFilter) {
+          return false;
+        }
+        return matchesQuery(p);
       });
 
+      const archivedFiltered = homeStatusFilter === "all"
+        ? plans.filter(p => p.status === "historico" && matchesQuery(p))
+        : [];
+
       const counts = {
-        all: plans.length,
+        active: plans.filter(p => (p.status || "vigente") !== "historico").length,
         vigente: plans.filter(p => (p.status || "vigente") === "vigente").length,
         transicion: plans.filter(p => p.status === "transicion").length,
         historico: plans.filter(p => p.status === "historico").length
@@ -2072,76 +2085,104 @@
         ? "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-xs transition"
         : "px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition";
 
-      const cardsHTML = filtered.length === 0
+      const buildPlanCardHTML = (p, isArchived = false) => {
+        const stInfo = getStatusInfo(p.status);
+        const totalCreds = (p.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+        const numCycles = (p.cycles || []).length;
+        const numEmphases = (p.emphases || []).length;
+
+        // Calcular si el estudiante ya tiene avance guardado en esta carrera
+        const statusSets = getCourseStatusSets(p.id);
+        let passedCreds = 0;
+        (p.cycles || []).forEach(cyc => (cyc.courses || []).forEach(c => {
+          if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
+        }));
+        const pct = totalCreds > 0 ? Math.round((passedCreds / totalCreds) * 100) : 0;
+        const hasProgress = passedCreds > 0 || statusSets.enrolled.size > 0;
+
+        const cardTone = isArchived
+          ? "bg-slate-50/80 hover:bg-white border-slate-200/90 hover:border-slate-400 opacity-90 hover:opacity-100"
+          : "bg-white hover:bg-slate-50/70 border-slate-200 hover:border-slate-400";
+
+        return `
+          <button type="button" onclick="openPlanView('${p.id}')"
+            class="group text-left ${cardTone} border rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  ${p.careerCode ? `<span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">${p.careerCode}</span>` : ""}
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.badgeClass}">${stInfo.label}</span>
+                </div>
+                ${p.version ? `<span class="text-[11px] font-semibold text-slate-500">${p.version}</span>` : ""}
+              </div>
+
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition leading-snug">
+                ${p.title}
+              </h3>
+              <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                ${p.institution || "Universidad de Costa Rica"}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              ${hasProgress ? `
+                <div>
+                  <div class="flex items-center justify-between text-[11px] mb-1">
+                    <span class="font-semibold text-emerald-700">Tu avance guardado</span>
+                    <span class="font-bold text-emerald-800">${passedCreds}/${totalCreds} créd. (${pct}%)</span>
+                  </div>
+                  <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+                  </div>
+                </div>
+              ` : ""}
+
+              <div class="flex items-center justify-between text-xs text-slate-600">
+                <div class="flex flex-wrap items-center gap-2 font-medium">
+                  <span><strong>${totalCreds}</strong> créd.</span>
+                  <span class="text-slate-300">•</span>
+                  <span>${numCycles} ciclos</span>
+                  ${numEmphases > 0 ? `<span class="text-slate-300">•</span><span>${numEmphases} ${numEmphases === 1 ? "bloque lic." : "énfasis"}</span>` : ""}
+                </div>
+                <span class="text-xs font-bold ${isArchived ? "text-slate-600" : "text-blue-600"} group-hover:translate-x-0.5 transition-transform">
+                  ${isArchived ? "Consultar →" : "Abrir →"}
+                </span>
+              </div>
+            </div>
+          </button>
+        `;
+      };
+
+      const cardsHTML = mainFiltered.length === 0
         ? `
           <div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
             <div class="text-sm font-bold text-slate-800 mb-1">No se encontraron planes de estudio</div>
-            <p class="text-xs text-slate-500">Prueba buscando con otro nombre, código de carrera o cambiando el filtro de estado.</p>
+            <p class="text-xs text-slate-500">Prueba buscando con otro nombre, código de carrera o revisa el Archivo de planes históricos.</p>
           </div>
         `
-        : filtered.map(p => {
-            const stInfo = getStatusInfo(p.status);
-            const totalCreds = (p.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
-            const numCycles = (p.cycles || []).length;
-            const numEmphases = (p.emphases || []).length;
+        : mainFiltered.map(p => buildPlanCardHTML(p, p.status === "historico")).join("");
 
-            // Calcular si el estudiante ya tiene avance guardado en esta carrera
-            const statusSets = getCourseStatusSets(p.id);
-            let passedCreds = 0;
-            (p.cycles || []).forEach(cyc => (cyc.courses || []).forEach(c => {
-              if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
-            }));
-            const pct = totalCreds > 0 ? Math.round((passedCreds / totalCreds) * 100) : 0;
-            const hasProgress = passedCreds > 0 || statusSets.enrolled.size > 0;
-
-            return `
-              <button type="button" onclick="openPlanView('${p.id}')"
-                class="group text-left bg-white hover:bg-slate-50/70 border border-slate-200 hover:border-slate-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+      const archiveSectionHTML = archivedFiltered.length > 0
+        ? `
+          <details ${normQuery ? "open" : ""} class="group/arch bg-slate-200/50 border border-slate-300/80 rounded-2xl p-4 sm:p-5 mb-8">
+            <summary class="flex flex-wrap items-center justify-between gap-2 cursor-pointer list-none select-none">
+              <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-slate-300/80 text-slate-700 text-xs font-bold">📁</span>
                 <div>
-                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                    <div class="flex flex-wrap items-center gap-1.5">
-                      ${p.careerCode ? `<span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">${p.careerCode}</span>` : ""}
-                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.badgeClass}">${stInfo.label}</span>
-                    </div>
-                    ${p.version ? `<span class="text-[11px] font-semibold text-slate-500">${p.version}</span>` : ""}
-                  </div>
-
-                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition leading-snug">
-                    ${p.title}
-                  </h3>
-                  <p class="text-xs text-slate-500 mt-1 line-clamp-2">
-                    ${p.institution || "Universidad de Costa Rica"}
-                  </p>
+                  <h2 class="text-sm font-extrabold text-slate-800">Archivo · Planes Históricos (Ya no vigentes)</h2>
+                  <p class="text-[11px] text-slate-500">Planes anteriores conservados únicamente como referencia académica.</p>
                 </div>
-
-                <div class="pt-3 border-t border-slate-100 space-y-2.5">
-                  ${hasProgress ? `
-                    <div>
-                      <div class="flex items-center justify-between text-[11px] mb-1">
-                        <span class="font-semibold text-emerald-700">Tu avance guardado</span>
-                        <span class="font-bold text-emerald-800">${passedCreds}/${totalCreds} créd. (${pct}%)</span>
-                      </div>
-                      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-                        <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
-                      </div>
-                    </div>
-                  ` : ""}
-
-                  <div class="flex items-center justify-between text-xs text-slate-600">
-                    <div class="flex flex-wrap items-center gap-2 font-medium">
-                      <span><strong>${totalCreds}</strong> créd.</span>
-                      <span class="text-slate-300">•</span>
-                      <span>${numCycles} ciclos</span>
-                      ${numEmphases > 0 ? `<span class="text-slate-300">•</span><span>${numEmphases} ${numEmphases === 1 ? "bloque lic." : "énfasis"}</span>` : ""}
-                    </div>
-                    <span class="text-xs font-bold text-blue-600 group-hover:translate-x-0.5 transition-transform">
-                      Abrir →
-                    </span>
-                  </div>
-                </div>
-              </button>
-            `;
-          }).join("");
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-white border border-slate-300 text-[11px] font-bold text-slate-700">
+                ${archivedFiltered.length} ${archivedFiltered.length === 1 ? "plan archivado" : "planes archivados"} ▾
+              </span>
+            </summary>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-4 pt-4 border-t border-slate-300/70">
+              ${archivedFiltered.map(p => buildPlanCardHTML(p, true)).join("")}
+            </div>
+          </details>
+        `
+        : "";
 
       container.innerHTML = `
         <!-- Encabezado principal del menú de inicio -->
@@ -2175,7 +2216,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="setHomeStatusFilter('all')" class="${filterBtnClass('all')}">
-              Todos (${counts.all})
+              Activos (${counts.active})
             </button>
             <button type="button" onclick="setHomeStatusFilter('vigente')" class="${filterBtnClass('vigente')}">
               Vigentes (${counts.vigente})
@@ -2188,14 +2229,17 @@
             </button>
           </div>
           <span class="text-xs font-semibold text-slate-500">
-            Mostrando ${filtered.length} de ${plans.length} ${plans.length === 1 ? "plan" : "planes"}
+            Mostrando ${mainFiltered.length} ${homeStatusFilter === "historico" ? "históricos" : "activos"} de ${plans.length} en catálogo
           </span>
         </div>
 
         <!-- Cuadrícula de tarjetas de carreras -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
           ${cardsHTML}
         </div>
+
+        <!-- Apartado independiente para planes que ya no están vigentes -->
+        ${archiveSectionHTML}
 
         <!-- Resumen rápido de funciones -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
@@ -2353,6 +2397,21 @@
         enfWrap.classList.remove("flex");
       }
 
+      // Calcular créditos dinámicos según el énfasis seleccionado
+      const selectedEnfId = (plan.emphases && plan.emphases.length > 0) ? (enfSel.value || "all") : "all";
+      const selectedEnfObj = selectedEnfId !== "all"
+        ? (plan.emphases || []).find(e => e.id === selectedEnfId)
+        : null;
+      const selectedEnfCredits = selectedEnfObj
+        ? (selectedEnfObj.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0)
+        : 0;
+      const totalDisplayedCredits = totalCommonCredits + selectedEnfCredits;
+      const creditsMetaHTML = selectedEnfObj
+        ? `<span><strong>Créditos totales:</strong> ${totalDisplayedCredits} <span class="text-slate-500">(${totalCommonCredits} común + ${selectedEnfCredits} énfasis)</span></span>`
+        : ((plan.emphases && plan.emphases.length > 0)
+            ? `<span><strong>Créditos bloque común:</strong> ${totalCommonCredits}</span>`
+            : `<span><strong>Créditos totales:</strong> ${totalCommonCredits}</span>`);
+
       let html = `
         <section class="sheet">
           <header class="doc-header">
@@ -2363,7 +2422,7 @@
               ${plan.version ? `<span><strong>Versión:</strong> ${plan.version}</span>` : ""}
               <span class="px-2 py-0.5 rounded-full border text-[11px] font-bold ${stInfo.badgeClass}">${stInfo.label}</span>
               ${plan.subtitle ? `<span>${plan.subtitle}</span>` : ""}
-              <span><strong>Créditos bloque principal:</strong> ${totalCommonCredits}</span>
+              ${creditsMetaHTML}
             </div>
           </header>
 
@@ -2636,9 +2695,18 @@
       });
 
       const statusSets = getCourseStatusSets(plan.id);
-      const totalPlanCreds = (plan.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+      const enfSel = document.getElementById("enfasisFilter");
+      const selectedEnfId = (plan.emphases && plan.emphases.length > 0 && enfSel) ? (enfSel.value || "all") : "all";
+      const selectedEnfObj = selectedEnfId !== "all"
+        ? (plan.emphases || []).find(e => e.id === selectedEnfId)
+        : null;
+      const activeCyclesForProgress = [
+        ...(plan.cycles || []),
+        ...(selectedEnfObj ? (selectedEnfObj.cycles || []) : [])
+      ];
+      const totalPlanCreds = activeCyclesForProgress.reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
       let passedCreds = 0;
-      (plan.cycles || []).forEach(cyc => cyc.courses.forEach(c => {
+      activeCyclesForProgress.forEach(cyc => (cyc.courses || []).forEach(c => {
         if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
       }));
 
@@ -2933,10 +3001,19 @@
     function updateProgressUI() {
       const plan = getActivePlan();
       const statusSets = getCourseStatusSets(plan.id);
+      const enfSel = document.getElementById("enfasisFilter");
+      const selectedEnfId = (plan.emphases && plan.emphases.length > 0 && enfSel) ? (enfSel.value || "all") : "all";
+      const selectedEnfObj = selectedEnfId !== "all"
+        ? (plan.emphases || []).find(e => e.id === selectedEnfId)
+        : null;
+      const activeCycles = [
+        ...(plan.cycles || []),
+        ...(selectedEnfObj ? (selectedEnfObj.cycles || []) : [])
+      ];
       let totalCred = 0;
       let passedCred = 0;
-      (plan.cycles || []).forEach(cyc => {
-        cyc.courses.forEach(c => {
+      activeCycles.forEach(cyc => {
+        (cyc.courses || []).forEach(c => {
           const cr = Number(c.cred) || 0;
           totalCred += cr;
           if (statusSets.passed.has(c.code)) passedCred += cr;
@@ -3187,17 +3264,26 @@
     }
     function render(){
       const tot = (PLAN.cycles||[]).reduce((a,c)=>a+sum(c.courses),0);
-      let out = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||'')+'</div><h1>'+PLAN.title+'</h1><div class="meta"><span>'+(PLAN.subtitle||'')+'</span><span><strong>Créditos:</strong> '+tot+'</span></div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map(cycHTML).join("")+'<footer class="footnotes">'+(PLAN.footnotes||[]).map(f=>'<p>'+f+'</p>').join("")+'</footer></section>';
+      const val = (PLAN.emphases && PLAN.emphases.length) ? (document.getElementById("enfSel").value || "all") : "all";
+      const selEnf = val !== "all" ? (PLAN.emphases||[]).find(e=>e.id===val) : null;
+      const enfTot = selEnf ? (selEnf.cycles||[]).reduce((a,c)=>a+sum(c.courses),0) : 0;
+      const dispTot = tot + enfTot;
+      const credMeta = selEnf
+        ? '<span><strong>Créditos totales:</strong> '+dispTot+' ('+tot+' común + '+enfTot+' énfasis)</span>'
+        : ((PLAN.emphases && PLAN.emphases.length)
+            ? '<span><strong>Créditos bloque común:</strong> '+tot+'</span>'
+            : '<span><strong>Créditos totales:</strong> '+tot+'</span>');
+      let out = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||'')+'</div><h1>'+PLAN.title+'</h1><div class="meta"><span>'+(PLAN.subtitle||'')+'</span>'+credMeta+'</div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map(cycHTML).join("")+'<footer class="footnotes">'+(PLAN.footnotes||[]).map(f=>'<p>'+f+'</p>').join("")+'</footer></section>';
       if(PLAN.emphases && PLAN.emphases.length){
-        const val = document.getElementById("enfSel").value || "all";
         out += '<section class="sheet"><header class="doc-header"><h1>Énfasis / Licenciatura</h1></header>'+PLAN.emphases.map(e=>'<div style="margin-bottom:20px;display:'+(val==="all"||val===e.id?"block":"none")+'"><div class="section-banner"><h2>'+e.title+'</h2><span>'+e.cycles.reduce((a,c)=>a+sum(c.courses),0)+' créditos</span></div>'+(e.cycles||[]).map(cycHTML).join("")+'</div>').join("")+'</section>';
       }
       if(PLAN.optatives && PLAN.optatives.length){
         out += '<section class="sheet"><header class="doc-header"><h1>'+(PLAN.optativesTitle||'Cursos Optativos')+'</h1></header><div class="optativos-grid">'+PLAN.optatives.map(o=>'<div class="opt-item"><strong>'+o.code+'</strong> '+o.name+' <em>('+(o.req?'req. '+o.req:'sin req.')+')</em></div>').join("")+'</div></section>';
       }
       document.getElementById("app").innerHTML = out;
-      let pCred = 0; (PLAN.cycles||[]).forEach(cy=>cy.courses.forEach(c=>{ if(passed.has(c.code)) pCred+=(Number(c.cred)||0); }));
-      document.getElementById("progLbl").textContent = "Avance: "+pCred+" / "+tot+" créditos ("+(tot?Math.round(pCred/tot*100):0)+"%)";
+      const activeCycles = [...(PLAN.cycles||[]), ...(selEnf ? (selEnf.cycles||[]) : [])];
+      let pCred = 0; activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ if(passed.has(c.code)) pCred+=(Number(c.cred)||0); }));
+      document.getElementById("progLbl").textContent = "Avance: "+pCred+" / "+dispTot+" créditos ("+(dispTot?Math.round(pCred/dispTot*100):0)+"%)";
       document.querySelectorAll(".course-pill").forEach(el=>el.onclick=()=>onPillClick(el));
     }
     function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed")); document.getElementById("selBanner").classList.remove("visible"); }
