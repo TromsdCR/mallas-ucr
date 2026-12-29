@@ -1,508 +1,355 @@
 {
-  "id": "ie-energia-2026",
-  "careerCode": "420201",
-  "version": "Plan 2026",
-  "status": "vigente",
-  "updatedAt": "2025-11-06",
-  "institution": "Escuela de Ingeniería Eléctrica · Universidad de Costa Rica",
-  "title": "Bachillerato en Ingeniería Eléctrica - Énfasis en Sistemas de Energía",
-  "subtitle": "Resolución VD-13502-2025, del 06 de noviembre de 2025",
-  "footnotes": [
-    "* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
-    "** Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso)."
-  ],
-  "cycles": [
-    {
-      "roman": "I",
-      "courses": [
-        {
-          "code": "EG-I",
-          "name": "Curso Integrado de Humanidades I",
-          "cred": 6,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "QU-0100",
-          "name": "Química General I + Lab. QU-0101",
-          "cred": 4,
-          "req": [],
-          "co": [
-            "QU-0101"
-          ]
-        },
-        {
-          "code": "MA-1101",
-          "name": "Cálculo I",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "MA-1004",
-          "name": "Álgebra Lineal",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "EF-",
-          "name": "Actividad Deportiva",
-          "cred": 0,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "EG-",
-          "name": "Curso de Arte",
-          "cred": 2,
-          "req": [],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "II",
-      "courses": [
-        {
-          "code": "EG-II",
-          "name": "Curso Integrado de Humanidades II",
-          "cred": 6,
-          "req": [
-            "EG-I"
-          ],
-          "co": []
-        },
-        {
-          "code": "CI-0202",
-          "name": "Principios de Informática",
-          "cred": 4,
-          "req": [
-            "MA-1101"
-          ],
-          "co": []
-        },
-        {
-          "code": "MA-1002",
-          "name": "Cálculo II",
-          "cred": 4,
-          "req": [
-            "MA-1101"
-          ],
-          "co": []
-        },
-        {
-          "code": "FS-0210",
-          "name": "Física General I + Lab. FS-0211",
-          "cred": 4,
-          "req": [
-            "MA-1101"
-          ],
-          "co": [
-            "FS-0211"
-          ]
-        }
-      ]
-    },
-    {
-      "roman": "III",
-      "courses": [
-        {
-          "code": "IM-0101",
-          "name": "Gráfica",
-          "cred": 3,
-          "req": [],
-          "co": [
-            "MA-1002"
-          ]
-        },
-        {
-          "code": "IE-0209",
-          "name": "Circuitos Lineales I",
-          "cred": 3,
-          "req": [
-            "MA-1002",
-            "MA-1004",
-            "FS-0210"
-          ],
-          "co": [
-            "FS-0310",
-            "MA-1005"
-          ]
-        },
-        {
-          "code": "MA-1003",
-          "name": "Cálculo III",
-          "cred": 4,
-          "req": [
-            "MA-1002"
-          ],
-          "co": [
-            "MA-1004"
-          ]
-        },
-        {
-          "code": "FS-0310",
-          "name": "Física General II + Lab. FS-0311",
-          "cred": 4,
-          "req": [
-            "MA-1002",
-            "FS-0210"
-          ],
-          "co": [
-            "FS-0311"
-          ]
-        },
-        {
-          "code": "MA-1005",
-          "name": "Ecuaciones Diferenciales",
-          "cred": 4,
-          "req": [
-            "MA-1002",
-            "MA-1004"
-          ],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "IV",
-      "milestoneAfter": {
-        "tag": "50% de créditos + SR-I para TCU",
-        "diamond": "TCU*"
-      },
-      "courses": [
-        {
-          "code": "IM-0207",
-          "name": "Mecánica I",
-          "cred": 3,
-          "req": [
-            "FS-0210",
-            "MA-1002",
-            "IM-0101"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0309",
-          "name": "Circuitos Lineales II",
-          "cred": 3,
-          "req": [
-            "IE-0209",
-            "MA-1005",
-            "FS-0310"
-          ],
-          "co": [
-            "FS-0410"
-          ]
-        },
-        {
-          "code": "IE-0247",
-          "name": "Señales y Sistemas I",
-          "cred": 3,
-          "req": [
-            "MA-1005",
-            "IE-0209",
-            "CI-0202"
-          ],
-          "co": []
-        },
-        {
-          "code": "FS-0410",
-          "name": "Física General III + Lab. FS-0411",
-          "cred": 4,
-          "req": [
-            "MA-1003",
-            "FS-0310"
-          ],
-          "co": [
-            "FS-0411"
-          ]
-        },
-        {
-          "code": "IE-0313",
-          "name": "Electrónica I",
-          "cred": 3,
-          "req": [
-            "IE-0209"
-          ],
-          "co": []
-        },
-        {
-          "code": "SR-I",
-          "name": "Seminario de Realidad Nacional I",
-          "cred": 2,
-          "req": [
-            "EG-II"
-          ],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "V",
-      "courses": [
-        {
-          "code": "IM-0307",
-          "name": "Mecánica II",
-          "cred": 3,
-          "req": [
-            "IM-0207"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0323",
-          "name": "Sistemas Digitales I",
-          "cred": 4,
-          "req": [
-            "IE-0313"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0347",
-          "name": "Señales y Sistemas II",
-          "cred": 3,
-          "req": [
-            "IE-0247"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0307",
-          "name": "Electromagnetismo I",
-          "cred": 3,
-          "req": [
-            "FS-0410",
-            "IE-0247",
-            "IE-0313",
-            "MA-1003"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0413",
-          "name": "Electrónica II",
-          "cred": 3,
-          "req": [
-            "IE-0247",
-            "IE-0313"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0308",
-          "name": "Laboratorio de Electrónica I",
-          "cred": 3,
-          "req": [
-            "IE-0309",
-            "IE-0313"
-          ],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "VI",
-      "milestoneAfter": {
-        "tag": "107 créditos aprobados para Práctica Profesional",
-        "diamond": "Práctica**"
-      },
-      "courses": [
-        {
-          "code": "RP-",
-          "name": "Repertorio",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "IE-0281",
-          "name": "Termofluidos",
-          "cred": 3,
-          "req": [
-            "FS-0310",
-            "QU-0100"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0405",
-          "name": "Modelos Probabilísticos de Señales",
-          "cred": 3,
-          "req": [
-            "IE-0347"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0315",
-          "name": "Máquinas Eléctricas I + Lab. IE-0316",
-          "cred": 4,
-          "req": [
-            "IE-0307",
-            "IE-0309"
-          ],
-          "co": [
-            "IE-0316"
-          ]
-        },
-        {
-          "code": "IE-0408",
-          "name": "Laboratorio de Electrónica II",
-          "cred": 3,
-          "req": [
-            "IE-0308",
-            "IE-0413"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0501",
-          "name": "Responsabilidad en el Ejercicio Prof.",
-          "cred": 1,
-          "req": [
-            "IE-0307"
-          ],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "VII",
-      "courses": [
-        {
-          "code": "IE-OPT1",
-          "name": "Optativa I",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "IE-0365",
-          "name": "Transmisión de Potencia",
-          "cred": 3,
-          "req": [
-            "IE-0315"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0431",
-          "name": "Sistemas de Control",
-          "cred": 3,
-          "req": [
-            "IE-0347"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0615",
-          "name": "Máquinas Eléctricas II + Lab. IE-0616",
-          "cred": 4,
-          "req": [
-            "IE-0315",
-            "IE-0347"
-          ],
-          "co": [
-            "IE-0616"
-          ]
-        },
-        {
-          "code": "IE-0381",
-          "name": "Ciencia de los Materiales",
-          "cred": 3,
-          "req": [
-            "FS-0410",
-            "QU-0100"
-          ],
-          "co": []
-        },
-        {
-          "code": "SR-II",
-          "name": "Seminario de Realidad Nacional II",
-          "cred": 2,
-          "req": [
-            "SR-I"
-          ],
-          "co": []
-        }
-      ]
-    },
-    {
-      "roman": "VIII",
-      "courses": [
-        {
-          "code": "IE-OPT2",
-          "name": "Optativa II",
-          "cred": 3,
-          "req": [],
-          "co": []
-        },
-        {
-          "code": "IE-0469",
-          "name": "Sistemas de Potencia I",
-          "cred": 3,
-          "req": [
-            "IE-0365",
-            "IE-0615"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0499",
-          "name": "Proyecto Eléctrico",
-          "cred": 3,
-          "req": [
-            "IE-0431"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0471",
-          "name": "Diseño Eléctrico Industrial I",
-          "cred": 3,
-          "req": [
-            "IE-0315"
-          ],
-          "co": []
-        },
-        {
-          "code": "IE-0479",
-          "name": "Ingeniería Económica",
-          "cred": 3,
-          "req": [
-            "IE-0501"
-          ],
-          "co": []
-        }
-      ]
-    }
-  ],
-  "emphases": [],
-  "optativesTitle": "Cursos Optativos (Ejemplos destacados)",
-  "optatives": [
-    {
-      "code": "IE-0117",
-      "name": "Programación bajo plataformas abiertas",
-      "req": "CI-0202"
-    },
-    {
-      "code": "IE-0435",
-      "name": "Inteligencia artificial aplicada a la ingeniería eléctrica",
-      "req": "IE-0347, CI-0202"
-    },
-    {
-      "code": "IE-0457",
-      "name": "Conservación de la energía eléctrica",
-      "req": "IE-0315, IE-0316"
-    },
-    {
-      "code": "IE-0559",
-      "name": "Energía solar fotovoltaica",
-      "req": "IE-0315, IE-0316"
-    }
-  ],
-  "fileName": "ie-energia-2026.json"
+"id": "ie-plan-2026",
+"fileName": "ie-plan-2026.json",
+"careerCode": "420201",
+"version": "Plan 2026 (Transición)",
+"status": "transicion",
+"updatedAt": "2026-10-13",
+"institution": "Escuela de Ingeniería Eléctrica · Universidad de Costa Rica",
+"title": "Bachillerato (3 Énfasis) y Licenciatura en Ingeniería Eléctrica",
+"subtitle": "Resolución VD-13502-2025 · Bloque Común (I–II) + 3 Énfasis de Bachillerato + Licenciatura · En transición al Plan 2027",
+"footnotes": [
+"Estructura del plan: Los Ciclos I y II (36 créditos) son comunes para los tres énfasis. Usa el selector de énfasis arriba para ver los Ciclos III–VIII de tu énfasis o los Ciclos IX–X de Licenciatura.",
+"* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
+" Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso).",
+"Calendario de cierre (Cuadro 9.8): Activa el botón 'Ver equivalencias' arriba para consultar el último ciclo en que se impartirá cada curso antes de su cierre definitivo.",
+"Optativas de cierre: Las optativas de Bachillerato se imparten por última vez en II-2029 (IE-0447 en I-2029) y las optativas de Licenciatura en II-2030.",
+"TFG (Licenciatura): Tesis, Proyecto de graduación, Seminario o Práctica dirigida (requiere propuesta aprobada por Dirección antes de matricular Investigación Dirigida)."
+],
+"cycles": [
+{
+"roman": "I",
+"courses": [
+{ "code": "EG-I", "name": "Curso Integrado de Humanidades I", "cred": 6, "req": [], "co": [] },
+{ "code": "QU-0100", "name": "Química General I + Lab. QU-0101", "cred": 4, "req": [], "co": ["QU-0101"] },
+{ "code": "MA-1101", "name": "Cálculo I", "cred": 3, "req": [], "co": [] },
+{ "code": "MA-1004", "name": "Álgebra Lineal", "cred": 3, "req": [], "co": [] },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
+{ "code": "EG-", "name": "Curso de Arte", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "II",
+"courses": [
+{ "code": "EG-II", "name": "Curso Integrado de Humanidades II", "cred": 6, "req": ["EG-I"], "co": [] },
+{ "code": "CI-0202", "name": "Principios de Informática", "cred": 4, "req": ["MA-1101"], "co": [] },
+{ "code": "MA-1002", "name": "Cálculo II", "cred": 4, "req": ["MA-1101"], "co": [] },
+{ "code": "FS-0210", "name": "Física General I + Lab. FS-0211", "cred": 4, "req": ["MA-1101"], "co": ["FS-0211"] }
+]
+}
+],
+"emphases": [
+{
+"id": "energia",
+"title": "Énfasis 1: Sistemas de Energía (Ciclos III–VIII · Total Bachillerato: 141 créditos)",
+"cycles": [
+{
+"roman": "III",
+"courses": [
+{ "code": "IM-0101", "name": "Gráfica", "cred": 3, "req": [], "co": ["MA-1002"] },
+{ "code": "IE-0209", "name": "Circuitos Lineales I", "cred": 3, "req": ["MA-1002", "MA-1004", "FS-0210"], "co": ["FS-0310", "MA-1005"], "equiv": "Cierra: II-2027" },
+{ "code": "MA-1003", "name": "Cálculo III", "cred": 4, "req": ["MA-1002"], "co": ["MA-1004"] },
+{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": ["MA-1002", "FS-0210"], "co": ["FS-0311"] },
+{ "code": "MA-1005", "name": "Ecuaciones Diferenciales", "cred": 4, "req": ["MA-1002", "MA-1004"], "co": [] }
+]
+},
+{
+"roman": "IV",
+"milestoneAfter": { "tag": "50% de créditos + SR-I para TCU", "diamond": "TCU*" },
+"courses": [
+{ "code": "IM-0207", "name": "Mecánica I", "cred": 3, "req": ["FS-0210", "MA-1002", "IM-0101"], "co": [] },
+{ "code": "IE-0309", "name": "Circuitos Lineales II", "cred": 3, "req": ["IE-0209", "MA-1005", "FS-0310"], "co": ["FS-0410"], "equiv": "Cierra: I-2028" },
+{ "code": "IE-0247", "name": "Señales y Sistemas I", "cred": 3, "req": ["MA-1005", "IE-0209", "CI-0202"], "co": [], "equiv": "Cierra: I-2028" },
+{ "code": "FS-0410", "name": "Física General III + Lab. FS-0411", "cred": 4, "req": ["MA-1003", "FS-0310"], "co": ["FS-0411"] },
+{ "code": "IE-0313", "name": "Electrónica I", "cred": 3, "req": ["IE-0209"], "co": [], "equiv": "Cierra: I-2028" },
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] }
+]
+},
+{
+"roman": "V",
+"courses": [
+{ "code": "IM-0307", "name": "Mecánica II", "cred": 3, "req": ["IM-0207"], "co": [] },
+{ "code": "IE-0323", "name": "Sistemas Digitales I", "cred": 4, "req": ["IE-0313"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0347", "name": "Señales y Sistemas II", "cred": 3, "req": ["IE-0247"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0307", "name": "Electromagnetismo I", "cred": 3, "req": ["FS-0410", "IE-0247", "IE-0313", "MA-1003"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0413", "name": "Electrónica II", "cred": 3, "req": ["IE-0247", "IE-0313"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0308", "name": "Laboratorio de Electrónica I", "cred": 3, "req": ["IE-0309", "IE-0313"], "co": [], "equiv": "Cierra: II-2028" }
+]
+},
+{
+"roman": "VI",
+"milestoneAfter": { "tag": "107 créditos aprobados para Práctica Profesional", "diamond": "Práctica" },
+"courses": [
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
+{ "code": "IE-0281", "name": "Termofluidos", "cred": 3, "req": ["FS-0310", "QU-0100"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0405", "name": "Modelos Probabilísticos de Señales", "cred": 3, "req": ["IE-0347"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0315", "name": "Máquinas Eléctricas I + Lab. IE-0316", "cred": 4, "req": ["IE-0307", "IE-0309"], "co": ["IE-0316"], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0408", "name": "Laboratorio de Electrónica II", "cred": 3, "req": ["IE-0308", "IE-0413"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0501", "name": "Responsabilidad en el Ejercicio Prof.", "cred": 1, "req": ["IE-0307"], "co": [], "equiv": "Cierra: II-2029" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "IE-OPT1", "name": "Optativa I (Bachillerato)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0365", "name": "Transmisión de Potencia", "cred": 3, "req": ["IE-0315"], "co": [], "equiv": "Cierra: I-2030" },
+{ "code": "IE-0431", "name": "Sistemas de Control", "cred": 3, "req": ["IE-0347"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0615", "name": "Máquinas Eléctricas II + Lab. IE-0616", "cred": 4, "req": ["IE-0315", "IE-0347"], "co": ["IE-0616"], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0381", "name": "Ciencia de los Materiales", "cred": 3, "req": ["FS-0410", "QU-0100"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] }
+]
+},
+{
+"roman": "VIII",
+"milestoneAfter": { "tag": "Conclusión de Grado: Bachillerato (Sistemas de Energía · 141 créditos)", "diamond": "Bach." },
+"courses": [
+{ "code": "IE-OPT2", "name": "Optativa II (Bachillerato)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0469", "name": "Sistemas de Potencia I", "cred": 3, "req": ["IE-0365", "IE-0615"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0499", "name": "Proyecto Eléctrico", "cred": 3, "req": ["IE-0431"], "co": [], "equiv": "Cierra: I-2030" },
+{ "code": "IE-0471", "name": "Diseño Eléctrico Industrial I", "cred": 3, "req": ["IE-0315"], "co": [], "equiv": "Cierra: I-2030" },
+{ "code": "IE-0479", "name": "Ingeniería Económica", "cred": 3, "req": ["IE-0501"], "co": [], "equiv": "Cierra: II-2030" }
+]
+}
+]
+},
+{
+"id": "electronica",
+"title": "Énfasis 2: Electrónica y Telecomunicaciones (Ciclos III–VIII · Total Bachillerato: 141 créditos)",
+"cycles": [
+{
+"roman": "III",
+"courses": [
+{ "code": "IM-0101", "name": "Gráfica", "cred": 3, "req": [], "co": ["MA-1002"] },
+{ "code": "IE-0209", "name": "Circuitos Lineales I", "cred": 3, "req": ["MA-1002", "MA-1004", "FS-0210"], "co": ["FS-0310", "MA-1005"], "equiv": "Cierra: II-2027" },
+{ "code": "MA-1003", "name": "Cálculo III", "cred": 4, "req": ["MA-1002"], "co": ["MA-1004"] },
+{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": ["MA-1002", "FS-0210"], "co": ["FS-0311"] },
+{ "code": "MA-1005", "name": "Ecuaciones Diferenciales", "cred": 4, "req": ["MA-1002", "MA-1004"], "co": [] }
+]
+},
+{
+"roman": "IV",
+"milestoneAfter": { "tag": "50% de créditos + SR-I para TCU", "diamond": "TCU*" },
+"courses": [
+{ "code": "IM-0207", "name": "Mecánica I", "cred": 3, "req": ["FS-0210", "MA-1002", "IM-0101"], "co": [] },
+{ "code": "IE-0309", "name": "Circuitos Lineales II", "cred": 3, "req": ["IE-0209", "MA-1005", "FS-0310"], "co": ["FS-0410"], "equiv": "Cierra: I-2028" },
+{ "code": "IE-0247", "name": "Señales y Sistemas I", "cred": 3, "req": ["MA-1005", "IE-0209", "CI-0202"], "co": [], "equiv": "Cierra: I-2028" },
+{ "code": "FS-0410", "name": "Física General III + Lab. FS-0411", "cred": 4, "req": ["MA-1003", "FS-0310"], "co": ["FS-0411"] },
+{ "code": "IE-0313", "name": "Electrónica I", "cred": 3, "req": ["IE-0209"], "co": [], "equiv": "Cierra: I-2028" },
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] }
+]
+},
+{
+"roman": "V",
+"courses": [
+{ "code": "IM-0307", "name": "Mecánica II", "cred": 3, "req": ["IM-0207"], "co": [] },
+{ "code": "IE-0323", "name": "Sistemas Digitales I", "cred": 4, "req": ["IE-0313"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0347", "name": "Señales y Sistemas II", "cred": 3, "req": ["IE-0247"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0307", "name": "Electromagnetismo I", "cred": 3, "req": ["FS-0410", "IE-0247", "IE-0313", "MA-1003"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0413", "name": "Electrónica II", "cred": 3, "req": ["IE-0247", "IE-0313"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0308", "name": "Laboratorio de Electrónica I", "cred": 3, "req": ["IE-0309", "IE-0313"], "co": [], "equiv": "Cierra: II-2028" }
+]
+},
+{
+"roman": "VI",
+"milestoneAfter": { "tag": "107 créditos aprobados para Práctica Profesional", "diamond": "Práctica" },
+"courses": [
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
+{ "code": "IE-0321", "name": "Estructura de Computadoras Digitales I", "cred": 3, "req": ["IE-0323"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0405", "name": "Modelos Probabilísticos de Señales", "cred": 3, "req": ["IE-0347"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0315", "name": "Máquinas Eléctricas I + Lab. IE-0316", "cred": 4, "req": ["IE-0307", "IE-0309"], "co": ["IE-0316"], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0408", "name": "Laboratorio de Electrónica II", "cred": 3, "req": ["IE-0308", "IE-0413"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0501", "name": "Responsabilidad en el Ejercicio Prof.", "cred": 1, "req": ["IE-0307"], "co": [], "equiv": "Cierra: II-2029" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "IE-OPT1", "name": "Optativa I (Bachillerato)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0527", "name": "Ingeniería de Comunicaciones", "cred": 3, "req": ["IE-0307", "IE-0405"], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0431", "name": "Sistemas de Control", "cred": 3, "req": ["IE-0347"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0615", "name": "Máquinas Eléctricas II + Lab. IE-0616", "cred": 4, "req": ["IE-0315", "IE-0347"], "co": ["IE-0616"], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0513", "name": "Electrónica III", "cred": 3, "req": ["IE-0413"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] }
+]
+},
+{
+"roman": "VIII",
+"milestoneAfter": { "tag": "Conclusión de Grado: Bachillerato (Electrónica y Telecomunicaciones · 141 créditos)", "diamond": "Bach." },
+"courses": [
+{ "code": "IE-OPT2", "name": "Optativa II (Bachillerato)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0425", "name": "Redes de Computadoras", "cred": 3, "req": ["IE-0321", "IE-0527"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0499", "name": "Proyecto Eléctrico", "cred": 3, "req": ["IE-0431"], "co": [], "equiv": "Cierra: I-2030" },
+{ "code": "IE-0471", "name": "Diseño Eléctrico Industrial I", "cred": 3, "req": ["IE-0315"], "co": [], "equiv": "Cierra: I-2030" },
+{ "code": "IE-0479", "name": "Ingeniería Económica", "cred": 3, "req": ["IE-0501"], "co": [], "equiv": "Cierra: II-2030" }
+]
+}
+]
+},
+{
+"id": "computadoras",
+"title": "Énfasis 3: Computadoras y Redes (Ciclos III–VIII · Total Bachillerato: 140 créditos)",
+"cycles": [
+{
+"roman": "III",
+"courses": [
+{ "code": "IE-0117", "name": "Programación bajo Plataformas Abiertas", "cred": 3, "req": ["CI-0202"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0209", "name": "Circuitos Lineales I", "cred": 3, "req": ["MA-1002", "MA-1004", "FS-0210"], "co": ["FS-0310", "MA-1005"], "equiv": "Cierra: II-2027" },
+{ "code": "MA-1003", "name": "Cálculo III", "cred": 4, "req": ["MA-1002"], "co": ["MA-1004"] },
+{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": ["MA-1002", "FS-0210"], "co": ["FS-0311"] },
+{ "code": "MA-1005", "name": "Ecuaciones Diferenciales", "cred": 4, "req": ["MA-1002", "MA-1004"], "co": [] }
+]
+},
+{
+"roman": "IV",
+"milestoneAfter": { "tag": "50% de créditos + SR-I para TCU", "diamond": "TCU*" },
+"courses": [
+{ "code": "IE-0217", "name": "Estructuras Abstractas de Datos y Algoritmos", "cred": 3, "req": ["IE-0117"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0309", "name": "Circuitos Lineales II", "cred": 3, "req": ["IE-0209", "MA-1005", "FS-0310"], "co": ["FS-0410"], "equiv": "Cierra: I-2028" },
+{ "code": "IE-0247", "name": "Señales y Sistemas I", "cred": 3, "req": ["MA-1005", "IE-0209", "CI-0202"], "co": [], "equiv": "Cierra: I-2028" },
+{ "code": "FS-0410", "name": "Física General III + Lab. FS-0411", "cred": 4, "req": ["MA-1003", "FS-0310"], "co": ["FS-0411"] },
+{ "code": "IE-0313", "name": "Electrónica I", "cred": 3, "req": ["IE-0209"], "co": [], "equiv": "Cierra: I-2028" },
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] }
+]
+},
+{
+"roman": "V",
+"courses": [
+{ "code": "IM-0101", "name": "Gráfica", "cred": 3, "req": [], "co": ["MA-1002"] },
+{ "code": "IE-0323", "name": "Sistemas Digitales I", "cred": 4, "req": ["IE-0313"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0347", "name": "Señales y Sistemas II", "cred": 3, "req": ["IE-0247"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0307", "name": "Electromagnetismo I", "cred": 3, "req": ["FS-0410", "IE-0247", "IE-0313", "MA-1003"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0413", "name": "Electrónica II", "cred": 3, "req": ["IE-0247", "IE-0313"], "co": [], "equiv": "Cierra: II-2028" },
+{ "code": "IE-0308", "name": "Laboratorio de Electrónica I", "cred": 3, "req": ["IE-0309", "IE-0313"], "co": [], "equiv": "Cierra: II-2028" }
+]
+},
+{
+"roman": "VI",
+"milestoneAfter": { "tag": "107 créditos aprobados para Práctica Profesional", "diamond": "Práctica" },
+"courses": [
+{ "code": "IE-0321", "name": "Estructura de Computadoras Digitales I", "cred": 3, "req": ["IE-0323"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0523", "name": "Sistemas Digitales II", "cred": 3, "req": ["IE-0323", "IE-0117"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0405", "name": "Modelos Probabilísticos de Señales", "cred": 3, "req": ["IE-0347"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0315", "name": "Máquinas Eléctricas I + Lab. IE-0316", "cred": 4, "req": ["IE-0309", "IE-0307"], "co": ["IE-0316"], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0311", "name": "Circuitos Integrados Digitales", "cred": 3, "req": ["FS-0410", "IE-0323"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0501", "name": "Responsabilidad en el Ejercicio Prof.", "cred": 1, "req": ["IE-0307"], "co": [], "equiv": "Cierra: II-2029" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "IE-OPT-C1", "name": "Optativa I Bloque Ing. en Computadoras", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-OPT-C2", "name": "Optativa II Bloque Ing. en Computadoras", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0424", "name": "Laboratorio de Diseño Digital", "cred": 3, "req": ["IE-0308", "IE-0321", "IE-0523"], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0431", "name": "Sistemas de Control", "cred": 3, "req": ["IE-0347"], "co": [], "equiv": "Cierra: I-2029" },
+{ "code": "IE-0527", "name": "Ingeniería de Comunicaciones", "cred": 3, "req": ["IE-0307", "IE-0405"], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] }
+]
+},
+{
+"roman": "VIII",
+"milestoneAfter": { "tag": "Conclusión de Grado: Bachillerato (Computadoras y Redes · 140 créditos)", "diamond": "Bach." },
+"courses": [
+{ "code": "IE-OPT-M", "name": "Optativa Bloque de Microprocesadores", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2029" },
+{ "code": "IE-0499", "name": "Proyecto Eléctrico", "cred": 3, "req": ["IE-0431"], "co": [], "equiv": "Cierra: I-2030" },
+{ "code": "IE-0425", "name": "Redes de Computadoras", "cred": 3, "req": ["IE-0321", "IE-0527"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0479", "name": "Ingeniería Económica", "cred": 3, "req": ["IE-0501"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] }
+]
+}
+]
+},
+{
+"id": "licenciatura",
+"title": "Licenciatura en Ingeniería Eléctrica (Ciclos IX–X · 30 créditos + TFG)",
+"cycles": [
+{
+"roman": "IX",
+"courses": [
+{ "code": "IE-0579", "name": "Administración de Sistemas", "cred": 4, "req": ["IE-0479"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0613", "name": "Electrónica Industrial", "cred": 4, "req": ["IE-0413", "IE-0315"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-0599", "name": "Anteproyecto de TFG", "cred": 4, "req": ["IE-0499"], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-OPT-L1", "name": "Optativa I (Licenciatura)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-OPT-L2", "name": "Optativa II (Licenciatura)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2030" }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "IE-0679", "name": "Ciencia de Datos para la Est. y Pron. de Eventos", "cred": 3, "req": ["IE-0405", "IE-0579"], "co": [], "equiv": "Cierra: I-2031" },
+{ "code": "IE-0541", "name": "Seguridad Ocupacional", "cred": 3, "req": ["IE-0501"], "co": [], "equiv": "Cierra: I-2031" },
+{ "code": "IE-OPT-L3", "name": "Optativa III (Licenciatura)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "IE-OPT-L4", "name": "Optativa IV (Licenciatura)", "cred": 3, "req": [], "co": [], "equiv": "Cierra: II-2030" },
+{ "code": "TFG", "name": "Trabajo Final de Graduación", "cred": 0, "req": [], "co": [] }
+]
+}
+]
+}
+],
+"optativesTitle": "Cursos Optativos (Bachillerato cierre II-2029 · Licenciatura cierre II-2030)",
+"optatives": [
+{ "code": "IE-0117", "name": "[Bach.] Programación bajo plataformas abiertas (Cierra II-2028)", "req": "CI-0202" },
+{ "code": "IE-0118", "name": "[Bach. Comp./Elec.] Arquitecturas paralelas y compiladores", "req": "IE-0321" },
+{ "code": "IE-0301", "name": "[Bach. Comp.] Laboratorio de sistemas incrustados", "req": "IE-0321, IE-0117" },
+{ "code": "IE-0311", "name": "[Bach. Ener./Elec.] Circuitos Integrados Digitales (Cierra I-2029)", "req": "FS-0410, IE-0323" },
+{ "code": "IE-0321", "name": "[Bach. Ener.] Estructura de computadoras digitales I (Cierra II-2030)", "req": "IE-0323" },
+{ "code": "IE-0407", "name": "[Bach.] Electromagnetismo II", "req": "IE-0307" },
+{ "code": "IE-0411", "name": "[Bach. Comp.] Diseño VLSI", "req": "IE-0311" },
+{ "code": "IE-0417", "name": "[Bach. Comp.] Diseño de software para ingeniería", "req": "IE-0217" },
+{ "code": "IE-0435", "name": "[Bach.] Inteligencia artificial aplicada a la ingeniería eléctrica", "req": "IE-0347, CI-0202" },
+{ "code": "IE-0437", "name": "[Bach.] Fotónica", "req": "IE-0307, IE-0308" },
+{ "code": "IE-0439", "name": "[Bach.] Optoelectrónica", "req": "IE-0307, IE-0308" },
+{ "code": "IE-0445", "name": "[Bach.] Metrología en la ingeniería eléctrica", "req": "IE-0307, IE-0308" },
+{ "code": "IE-0447", "name": "[Bach.] Procesamiento digital de señales I (Cierra I-2029)", "req": "IE-0347, IE-0413" },
+{ "code": "IE-0449", "name": "[Bach.] Visión por computador", "req": "IE-0247" },
+{ "code": "IE-0457", "name": "[Bach.] Conservación de la energía eléctrica", "req": "IE-0315, IE-0316" },
+{ "code": "IE-0467", "name": "[Bach.] Distribución eléctrica subterránea", "req": "IE-0307, IE-0315, IE-0316" },
+{ "code": "IE-0505", "name": "[Bach.] Técnicas de optimización", "req": "IE-0347" },
+{ "code": "IE-0514", "name": "[Bach.] Electrónica de potencia y control de máquinas", "req": "IE-0315, IE-0316, IE-0431" },
+{ "code": "IE-0521", "name": "[Bach. Comp./Elec.] Estructura de computadoras digitales II", "req": "IE-0321" },
+{ "code": "IE-0559", "name": "[Bach.] Energía solar fotovoltaica", "req": "IE-0315, IE-0316" },
+{ "code": "IE-0619", "name": "[Bach.] Control eléctrico industrial", "req": "IE-0615, IE-0616, IE-0323" },
+{ "code": "IE-0621", "name": "[Bach. Comp.] Verificación funcional del diseño de circuitos integrados", "req": "IE-0523" },
+{ "code": "IE-0623", "name": "[Bach. Microproc.] Microprocesadores", "req": "IE-0321" },
+{ "code": "IE-0624", "name": "[Bach. Microproc.] Laboratorio de microcontroladores", "req": "IE-0308, IE-0323, IE-0413" },
+{ "code": "IE-0628", "name": "[Bach.] Laboratorio de microondas", "req": "IE-0307, IE-0408" },
+{ "code": "IE-0639", "name": "[Bach.] Circuitos integrados fotónicos", "req": "IE-0307, IE-0308" },
+{ "code": "IE-0724", "name": "[Bach. Comp./Elec.] Laboratorio de programación y microcomputadoras", "req": "IE-0321" },
+{ "code": "IE-0739", "name": "[Bach.] Redes ópticas en telecomunicaciones", "req": "IE-0307, IE-0308" },
+{ "code": "IE-0414", "name": "[Lic. Pot./Ctrl.] Control y Simulación de Convertidores Electrónicos de Potencia", "req": "IE-0431" },
+{ "code": "IE-0432", "name": "[Lic. Pot./Ctrl.] Laboratorio de Control Automático", "req": "IE-0431" },
+{ "code": "IE-0433", "name": "[Lic. Pot./Ctrl.] Instrumentación Industrial", "req": "IE-0431" },
+{ "code": "IE-0461", "name": "[Lic. Pot.] Centrales y Subestaciones", "req": "IE-0615, IE-0616" },
+{ "code": "IE-0465", "name": "[Lic. Pot.] Redes de Distribución y Transmisión", "req": "IE-0365" },
+{ "code": "IE-0509", "name": "[Lic. Todas] Sistemas no Lineales", "req": "IE-0431" },
+{ "code": "IE-0528", "name": "[Lic. Com.] Laboratorio de Transmisión de Datos", "req": "IE-0527" },
+{ "code": "IE-0529", "name": "[Lic. Com.] Sistemas Móviles en Comunicaciones", "req": "IE-0527" },
+{ "code": "IE-0530", "name": "[Lic. Com.] Laboratorio de Telecomunicaciones", "req": "IE-0527" },
+{ "code": "IE-0563", "name": "[Lic. Pot./Ctrl.] Diseño de Sistemas de Iluminación", "req": "IE-0471" },
+{ "code": "IE-0565", "name": "[Lic. Pot.] Ingeniería de Alta Tensión", "req": "IE-0469" },
+{ "code": "IE-0569", "name": "[Lic. Pot.] Sistemas de Potencia II", "req": "IE-0469" },
+{ "code": "IE-0571", "name": "[Lic. Pot./Ctrl.] Diseño Eléctrico Industrial II", "req": "IE-0471" },
+{ "code": "IE-0573", "name": "[Lic. Todas] Diseño de Sistemas de Señales en Edificaciones", "req": "IE-0471" },
+{ "code": "IE-0614", "name": "[Lic. Pot./Ctrl.] Control e Integración a la Red de Generación Eólica", "req": "IE-0431, IE-0615, IE-0616" },
+{ "code": "IE-0627", "name": "[Lic. Com.] Conmutación Telefónica", "req": "IE-0527" },
+{ "code": "IE-0629", "name": "[Lic. Com.] Sistemas de Comunicación", "req": "IE-0527" },
+{ "code": "IE-0633", "name": "[Lic. Todas] Automatización Industrial", "req": "IE-0323, IE-0431" },
+{ "code": "IE-0659", "name": "[Lic. Pot./Ctrl.] Calidad de la Energía Eléctrica", "req": "IE-0615" },
+{ "code": "IE-0715", "name": "[Lic. Pot./Ctrl.] Máquinas Eléctricas III", "req": "IE-0615, IE-0616" },
+{ "code": "IE-0727", "name": "[Lic. Com.] Ingeniería de Radio", "req": "IE-0527" },
+{ "code": "IE-0729", "name": "[Lic. Com.] Redes Telefónicas", "req": "IE-0527" },
+{ "code": "IE-0731", "name": "[Lic. Todas] Sistemas en Tiempo Discreto", "req": "IE-0431" },
+{ "code": "IE-0733", "name": "[Lic. Pot./Ctrl.] Control Distribuido", "req": "IE-0431" },
+{ "code": "IE-0769", "name": "[Lic. Pot.] Protección del Sistema de Potencia", "req": "IE-0365" },
+{ "code": "IE-0827", "name": "[Lic. Com.] Sistemas de Transmisión en Telecomunicaciones", "req": "IE-0527" },
+{ "code": "IE-0829", "name": "[Lic. Com.] Teoría de Tráfico", "req": "IE-0527" },
+{ "code": "IE-0869", "name": "[Lic. Pot.] Subestaciones", "req": "IE-0365" },
+{ "code": "IE-1103", "name": "[Lic. Todas] Temas Especiales II en Ingeniería", "req": "IE-0499" },
+{ "code": "IE-1114", "name": "[Lic. Pot./Ctrl.] Temas Especiales II en Control", "req": "IE-0431" },
+{ "code": "IE-1115", "name": "[Lic. Ctrl./Com.] Temas Especiales II en Telecomunicaciones", "req": "IE-0527" },
+{ "code": "IE-1116", "name": "[Lic. Ctrl./Com.] Temas Especiales II en Electrónica", "req": "IE-0413" },
+{ "code": "IE-1117", "name": "[Lic. Pot./Ctrl.] Temas Especiales II en Máquinas Eléctricas", "req": "IE-0615, IE-0616" },
+{ "code": "IE-1118", "name": "[Lic. Pot.] Temas Especiales II en Sistemas de Potencia", "req": "IE-0365" },
+{ "code": "IE-1119", "name": "[Lic. Ctrl./Com.] Temas Especiales II en Sistemas Digitales", "req": "IE-0321" },
+{ "code": "IE-1169", "name": "[Lic. Pot.] Sobrevoltajes y Coordinación de Aislamiento", "req": "IE-0365" }
+]
 }
