@@ -282,6 +282,12 @@
       background: #fef2f2;
     }
 
+    .course-split-top.is-missing-req,
+    .course-split-bottom.is-missing-req {
+      background: #fee2e2;
+      box-shadow: inset 0 0 0 2px #dc2626;
+    }
+
     .course-pill.is-selected .course-split-top,
     .course-pill.is-selected .course-split-bottom {
       background: transparent;
@@ -401,6 +407,19 @@
       background: #fef2f2;
       border-color: #ef4444;
       border-width: 2.2px;
+    }
+
+    .course-pill.is-missing-req {
+      background: #fee2e2;
+      border-color: #dc2626;
+      border-width: 2.4px;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+    }
+
+    .course-pill.is-blocked-target {
+      border-color: #f59e0b;
+      border-width: 2.4px;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
     }
 
     .passed-check {
@@ -1646,7 +1665,7 @@
     let plans = [];
     let activePlanId = null;
     let currentView = "home"; // "home" | "plan"
-    let homeStatusFilter = "all"; // "all" | "vigente" | "transicion" | "historico"
+    let homeStatusFilter = "vigente"; // "all" | "vigente" | "transicion" | "historico" (inicia en vigentes)
     let homeSearchQuery = "";
     let isAdminMode = false;
     let isEditMode = false;
@@ -2240,23 +2259,26 @@
 
       const mainFiltered = plans.filter(p => {
         const st = p.status || "vigente";
-        if (homeStatusFilter === "all") {
-          if (st === "historico") return false; // En la vista principal solo se muestran planes activos
-        } else if (st !== homeStatusFilter) {
-          return false;
-        }
+        if (homeStatusFilter !== "all" && st !== homeStatusFilter) return false;
         return matchesQuery(p);
       });
 
-      const archivedFiltered = homeStatusFilter === "all"
+      const archivedFiltered = (homeStatusFilter !== "historico" && homeStatusFilter !== "all")
         ? plans.filter(p => p.status === "historico" && matchesQuery(p))
         : [];
 
       const counts = {
-        active: plans.filter(p => (p.status || "vigente") !== "historico").length,
+        all: plans.length,
         vigente: plans.filter(p => (p.status || "vigente") === "vigente").length,
         transicion: plans.filter(p => p.status === "transicion").length,
         historico: plans.filter(p => p.status === "historico").length
+      };
+
+      const statusLabelMap = {
+        all: "en total",
+        vigente: "vigentes",
+        transicion: "en transición",
+        historico: "históricos"
       };
 
       const filterBtnClass = (key) => homeStatusFilter === key
@@ -2394,7 +2416,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" onclick="setHomeStatusFilter('all')" class="${filterBtnClass('all')}">
-              Activos (${counts.active})
+              Todos (${counts.all})
             </button>
             <button type="button" onclick="setHomeStatusFilter('vigente')" class="${filterBtnClass('vigente')}">
               Vigentes (${counts.vigente})
@@ -2407,7 +2429,7 @@
             </button>
           </div>
           <span class="text-xs font-semibold text-slate-500">
-            Mostrando ${mainFiltered.length} ${homeStatusFilter === "historico" ? "históricos" : "activos"} de ${plans.length} en catálogo
+            Mostrando ${mainFiltered.length} ${statusLabelMap[homeStatusFilter] || "vigentes"} de ${plans.length} en catálogo
           </span>
         </div>
 
@@ -3128,49 +3150,122 @@
     function clearHighlights() {
       activeSelectedCode = null;
       document.querySelectorAll(".course-pill").forEach(el => {
-        el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed");
+        el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed", "is-missing-req", "is-blocked-target");
+      });
+      document.querySelectorAll(".course-split-top, .course-split-bottom").forEach(el => {
+        el.classList.remove("is-missing-req");
       });
       document.getElementById("selectionBanner").classList.add("hidden");
     }
 
-    function highlightCourse(pillEl) {
-      const code = pillEl.dataset.code;
-      if (activeSelectedCode === code) {
-        clearHighlights();
-        return;
-      }
-      clearHighlights();
-      activeSelectedCode = code;
+    /**
+     * Construye un mapa con los cursos del plan actual (separando teoría y laboratorio
+     * cuando una cápsula está dividida) para verificar requisitos faltantes con precisión.
+     */
+    function buildCourseLookupMap() {
+      const plan = getActivePlan();
+      const map = new Map();
+      const addFromCycles = (cycles) => {
+        (cycles || []).forEach(cyc => {
+          (cyc.courses || []).forEach(c => {
+            const splitInfo = parseSplitCourse(c);
+            if (splitInfo) {
+              map.set(splitInfo.mainCode, {
+                isSplit: true,
+                mainCode: splitInfo.mainCode,
+                mainName: splitInfo.mainName,
+                labCode: splitInfo.labCode,
+                labName: splitInfo.labName
+              });
+              map.set(splitInfo.labCode, {
+                isSplit: false,
+                code: splitInfo.labCode,
+                name: splitInfo.labName
+              });
+            } else {
+              map.set(c.code, {
+                isSplit: false,
+                code: c.code,
+                name: c.name
+              });
+            }
+          });
+        });
+      };
+      addFromCycles(plan.cycles);
+      (plan.emphases || []).forEach(e => addFromCycles(e.cycles));
+      return map;
+    }
 
+    /**
+     * Devuelve la lista de requisitos que aún faltan por aprobar para llevar un curso.
+     * Si un requisito corresponde a un curso dividido (Teoría + Laboratorio), revisa
+     * individualmente tanto la teoría como el laboratorio.
+     */
+    function getMissingPrereqs(pillEl, statusSets) {
       const reqs = pillEl.dataset.req ? pillEl.dataset.req.split(",").filter(Boolean) : [];
-      const cos = pillEl.dataset.co ? pillEl.dataset.co.split(",").filter(Boolean) : [];
-      const unlocked = new Set();
+      if (reqs.length === 0) return [];
+      const lookup = buildCourseLookupMap();
+      const missing = [];
+      const seen = new Set();
 
-      document.querySelectorAll(".course-pill").forEach(p => {
-        const pCode = p.dataset.code;
-        const pReqs = p.dataset.req ? p.dataset.req.split(",").filter(Boolean) : [];
-        const pCos = p.dataset.co ? p.dataset.co.split(",").filter(Boolean) : [];
+      const addMissing = (code, name) => {
+        if (!seen.has(code)) {
+          seen.add(code);
+          missing.push({ code, name });
+        }
+      };
 
-        if (pCode === code) p.classList.add("is-selected");
-        else if (reqs.includes(pCode)) p.classList.add("is-req");
-        else if (cos.includes(pCode)) p.classList.add("is-co");
-        else if (pReqs.includes(code) || pCos.includes(code)) {
-          p.classList.add("is-unlock");
-          unlocked.add(pCode);
-        } else {
-          p.classList.add("is-dimmed");
+      reqs.forEach(reqCode => {
+        const entry = lookup.get(reqCode);
+        if (entry && entry.isSplit) {
+          if (!statusSets.passed.has(entry.mainCode)) {
+            addMissing(entry.mainCode, entry.mainName);
+          }
+          if (!statusSets.passed.has(entry.labCode)) {
+            addMissing(entry.labCode, entry.labName);
+          }
+        } else if (!statusSets.passed.has(reqCode)) {
+          addMissing(reqCode, entry ? entry.name : reqCode);
         }
       });
 
+      return missing;
+    }
+
+    /**
+     * Resalta en rojo los cursos (o mitades de teoría/laboratorio) que faltan por aprobar
+     * y muestra el detalle en la barra inferior/superior con opción de aprobar igual.
+     */
+    function showMissingPrereqs(pillEl, targetCode, targetName, missing) {
+      clearHighlights();
+      pillEl.classList.add("is-blocked-target");
+
+      missing.forEach(m => {
+        const partNodes = document.querySelectorAll(`[data-part-code="${m.code}"]`);
+        if (partNodes.length > 0) {
+          partNodes.forEach(node => node.classList.add("is-missing-req"));
+        } else {
+          document.querySelectorAll(`.course-pill[data-code="${m.code}"]`).forEach(node => {
+            node.classList.add("is-missing-req");
+          });
+        }
+      });
+
+      const missingListHTML = missing
+        .map(m => `<span class="inline-block bg-red-500/20 border border-red-400/50 text-red-200 px-1.5 py-0.5 rounded font-semibold">${m.code} · ${m.name}</span>`)
+        .join(" ");
+
       const banner = document.getElementById("selectionBanner");
-      const equivTxt = pillEl.dataset.equiv
-        ? ` &nbsp;|&nbsp; <span class="text-amber-300">Equiv. / Transición: <strong>${pillEl.dataset.equiv}</strong></span>`
-        : "";
       document.getElementById("selectionInfo").innerHTML = `
-        <strong>${code} · ${pillEl.dataset.name}</strong> &nbsp;|&nbsp;
-        Requisitos: <strong>${reqs.length ? reqs.join(", ") : "Ninguno"}</strong> &nbsp;|&nbsp;
-        Correquisitos: <strong>${cos.length ? cos.join(", ") : "Ninguno"}</strong> &nbsp;|&nbsp;
-        Desbloquea: <strong>${unlocked.size ? Array.from(unlocked).join(", ") : "Ninguno directo"}</strong>${equivTxt}
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-amber-300 font-bold">Faltan requisitos para ${targetCode} (${targetName}):</span>
+          ${missingListHTML}
+          <button type="button" onclick="togglePassedCourse('${targetCode}')"
+            class="ml-1 px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-semibold transition">
+            Marcar aprobado igual
+          </button>
+        </div>
       `;
       banner.classList.remove("hidden");
     }
@@ -3210,6 +3305,54 @@
       document.getElementById("progressBarFill").style.width = `${pct}%`;
     }
 
+    /**
+     * Resalta en la malla los requisitos, correquisitos y cursos desbloqueados
+     * al seleccionar un curso en el modo de dependencias.
+     */
+    function highlightCourse(pillEl) {
+      const code = pillEl.dataset.code;
+      if (activeSelectedCode === code) {
+        clearHighlights();
+        return;
+      }
+
+      clearHighlights();
+      activeSelectedCode = code;
+
+      const reqs = pillEl.dataset.req ? pillEl.dataset.req.split(",").filter(Boolean) : [];
+      const cos = pillEl.dataset.co ? pillEl.dataset.co.split(",").filter(Boolean) : [];
+      const unlockedCodes = new Set();
+
+      document.querySelectorAll(".course-pill").forEach(p => {
+        const pCode = p.dataset.code;
+        const pReqs = p.dataset.req ? p.dataset.req.split(",").filter(Boolean) : [];
+        const pCos = p.dataset.co ? p.dataset.co.split(",").filter(Boolean) : [];
+
+        if (pCode === code) {
+          p.classList.add("is-selected");
+        } else if (reqs.includes(pCode)) {
+          p.classList.add("is-req");
+        } else if (cos.includes(pCode)) {
+          p.classList.add("is-co");
+        } else if (pReqs.includes(code) || pCos.includes(code)) {
+          p.classList.add("is-unlock");
+          unlockedCodes.add(pCode);
+        } else {
+          p.classList.add("is-dimmed");
+        }
+      });
+
+      const equivText = pillEl.dataset.equiv ? ` &nbsp;|&nbsp; <span class="text-amber-300 font-semibold">${pillEl.dataset.equiv}</span>` : "";
+      const banner = document.getElementById("selectionBanner");
+      document.getElementById("selectionInfo").innerHTML = `
+        <strong>${code} · ${pillEl.dataset.name}</strong> &nbsp;|&nbsp;
+        <span>Requisitos: <strong>${reqs.length ? reqs.join(", ") : "Ninguno"}</strong></span> &nbsp;|&nbsp;
+        <span>Correquisitos: <strong>${cos.length ? cos.join(", ") : "Ninguno"}</strong></span> &nbsp;|&nbsp;
+        <span>Desbloquea: <strong>${unlockedCodes.size ? Array.from(unlockedCodes).join(", ") : "Ninguno directo"}</strong></span>${equivText}
+      `;
+      banner.classList.remove("hidden");
+    }
+
     function attachCourseClickHandlers() {
       document.querySelectorAll(".course-pill").forEach(pill => {
         pill.addEventListener("click", (e) => {
@@ -3222,7 +3365,23 @@
             );
           } else if (clickMode === "progress") {
             const partEl = e.target.closest("[data-part-code]");
-            togglePassedCourse(partEl ? partEl.dataset.partCode : pill.dataset.code);
+            const targetCode = partEl ? partEl.dataset.partCode : pill.dataset.code;
+            const targetName = partEl
+              ? (partEl.querySelector(".course-name")?.textContent || targetCode)
+              : pill.dataset.name;
+            const statusSets = getCourseStatusSets(getActivePlan().id);
+
+            // Si ya está aprobado, se desmarca directamente; si no, se verifican requisitos faltantes
+            if (statusSets.passed.has(targetCode)) {
+              togglePassedCourse(targetCode);
+            } else {
+              const missing = getMissingPrereqs(pill, statusSets);
+              if (missing.length > 0) {
+                showMissingPrereqs(pill, targetCode, targetName, missing);
+              } else {
+                togglePassedCourse(targetCode);
+              }
+            }
           } else {
             highlightCourse(pill);
           }
@@ -3365,6 +3524,7 @@
     .course-split-top, .course-split-bottom { width: 100%; padding: 5px 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
     .course-split-bottom { border-top: 1.6px solid var(--border-course); }
     .course-split-top.is-passed, .course-split-bottom.is-passed { background: var(--hl-passed-bg); }
+    .course-split-top.is-missing-req, .course-split-bottom.is-missing-req { background: #fee2e2; box-shadow: inset 0 0 0 2px #dc2626; }
     .course-pill.is-selected .course-split-top, .course-pill.is-selected .course-split-bottom, .course-pill.is-req .course-split-top, .course-pill.is-req .course-split-bottom, .course-pill.is-co .course-split-top, .course-pill.is-co .course-split-bottom, .course-pill.is-unlock .course-split-top, .course-pill.is-unlock .course-split-bottom { background: transparent; }
     .course-pill.is-selected .course-split-bottom { border-top-color: rgba(255,255,255,.4); }
     .course-pill.is-req .course-split-bottom { border-top-color: var(--hl-req-border); }
@@ -3381,6 +3541,8 @@
     .course-pill.is-co { background: var(--hl-co-bg); border-color: var(--hl-co-border); border-width: 2.2px; }
     .course-pill.is-unlock { background: var(--hl-unlock-bg); border-color: var(--hl-unlock-border); border-width: 2.2px; }
     .course-pill.is-passed { background: var(--hl-passed-bg); border-color: var(--hl-passed-border); border-width: 2.2px; }
+    .course-pill.is-missing-req { background: #fee2e2; border-color: #dc2626; border-width: 2.4px; box-shadow: 0 0 0 3px rgba(220,38,38,.22); }
+    .course-pill.is-blocked-target { border-color: #f59e0b; border-width: 2.4px; box-shadow: 0 0 0 3px rgba(245,158,11,.25); }
     .course-pill.is-dimmed { opacity: 0.32; }
     .passed-check { position: absolute; top: 4px; right: 10px; font-size: 11px; font-weight: 800; color: #059669; }
     .dashed-line-wrap { grid-column: 1 / 3; display: flex; align-items: center; gap: 10px; }
@@ -3481,32 +3643,32 @@
     }
     function render(){
       const tot = (PLAN.cycles||[]).reduce((a,c)=>a+sum(c.courses),0);
-      const val = (PLAN.emphases && PLAN.emphases.length) ? (document.getElementById("enfSel").value || "all") : "all";
-      const selEnf = val !== "all" ? (PLAN.emphases||[]).find(e=>e.id===val) : null;
-      const enfTot = selEnf ? (selEnf.cycles||[]).reduce((a,c)=>a+sum(c.courses),0) : 0;
-      const dispTot = tot + enfTot;
-      const credMeta = selEnf
-        ? '<span><strong>Créditos totales:</strong> '+dispTot+' ('+tot+' común + '+enfTot+' énfasis)</span>'
-        : ((PLAN.emphases && PLAN.emphases.length)
-            ? '<span><strong>Créditos bloque común:</strong> '+tot+'</span>'
-            : '<span><strong>Créditos totales:</strong> '+tot+'</span>');
-      let out = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||'')+'</div><h1>'+PLAN.title+'</h1><div class="meta"><span>'+(PLAN.subtitle||'')+'</span>'+credMeta+'</div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map(cycHTML).join("")+'<footer class="footnotes">'+(PLAN.footnotes||[]).map(f=>'<p>'+f+'</p>').join("")+'</footer></section>';
-      if(PLAN.emphases && PLAN.emphases.length){
-        out += '<section class="sheet"><header class="doc-header"><h1>Énfasis / Licenciatura</h1></header>'+PLAN.emphases.map(e=>'<div style="margin-bottom:20px;display:'+(val==="all"||val===e.id?"block":"none")+'"><div class="section-banner"><h2>'+e.title+'</h2><span>'+e.cycles.reduce((a,c)=>a+sum(c.courses),0)+' créditos</span></div>'+(e.cycles||[]).map(cycHTML).join("")+'</div>').join("")+'</section>';
-      }
-      if(PLAN.optatives && PLAN.optatives.length){
-        out += '<section class="sheet"><header class="doc-header"><h1>'+(PLAN.optativesTitle||'Cursos Optativos')+'</h1></header><div class="optativos-grid">'+PLAN.optatives.map(o=>'<div class="opt-item"><strong>'+o.code+'</strong> '+o.name+' <em>('+(o.req?'req. '+o.req:'sin req.')+')</em></div>').join("")+'</div></section>';
-      }
-      document.getElementById("app").innerHTML = out;
-      const activeCycles = [...(PLAN.cycles||[]), ...(selEnf ? (selEnf.cycles||[]) : [])];
-      let pCred = 0; activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ if(passed.has(sp.mc)) pCred+=sp.mcr; if(passed.has(sp.lc)) pCred+=sp.lcr; } else if(passed.has(c.code)) pCred+=(Number(c.cred)||0); }));
-      document.getElementById("progLbl").textContent = "Avance: "+pCred+" / "+dispTot+" créditos ("+(dispTot?Math.round(pCred/dispTot*100):0)+"%)";
-      document.querySelectorAll(".course-pill").forEach(el=>el.onclick=(e)=>onPillClick(el,e));
+    function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed","is-missing-req","is-blocked-target")); document.querySelectorAll(".course-split-top,.course-split-bottom").forEach(e=>e.classList.remove("is-missing-req")); document.getElementById("selBanner").classList.remove("visible"); }
+    function getLookup(){
+      const m=new Map(), add=cycs=>(cycs||[]).forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ m.set(sp.mc,{isSplit:true,mc:sp.mc,mn:sp.mn,lc:sp.lc,ln:sp.ln}); m.set(sp.lc,{isSplit:false,code:sp.lc,name:sp.ln}); } else { m.set(c.code,{isSplit:false,code:c.code,name:c.name}); } }));
+      add(PLAN.cycles); (PLAN.emphases||[]).forEach(e=>add(e.cycles)); return m;
     }
-    function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed")); document.getElementById("selBanner").classList.remove("visible"); }
+    function forcePass(tCode){ passed.add(tCode); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); clearHL(); render(); }
     function onPillClick(el, e){
       const code = el.dataset.code;
-      if(mode==="progress"){ const part=e && e.target.closest("[data-part-code]"); const tCode=part?part.dataset.partCode:code; if(passed.has(tCode)) passed.delete(tCode); else passed.add(tCode); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); render(); return; }
+      if(mode==="progress"){
+        const part=e && e.target.closest("[data-part-code]");
+        const tCode=part?part.dataset.partCode:code;
+        const tName=part?(part.querySelector(".course-name")?.textContent||tCode):el.dataset.name;
+        if(passed.has(tCode)){ passed.delete(tCode); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); clearHL(); render(); return; }
+        const reqs=el.dataset.req?el.dataset.req.split(",").filter(Boolean):[];
+        const lkp=getLookup(), miss=[], seen=new Set();
+        const pushM=(c,n)=>{ if(!seen.has(c)){ seen.add(c); miss.push({c,n}); } };
+        reqs.forEach(rc=>{ const en=lkp.get(rc); if(en && en.isSplit){ if(!passed.has(en.mc)) pushM(en.mc,en.mn); if(!passed.has(en.lc)) pushM(en.lc,en.ln); } else if(!passed.has(rc)) pushM(rc,en?en.name:rc); });
+        if(miss.length){
+          clearHL(); el.classList.add("is-blocked-target");
+          miss.forEach(m=>{ const pns=document.querySelectorAll('[data-part-code="'+m.c+'"]'); if(pns.length) pns.forEach(n=>n.classList.add("is-missing-req")); else document.querySelectorAll('.course-pill[data-code="'+m.c+'"]').forEach(n=>n.classList.add("is-missing-req")); });
+          document.getElementById("selInfo").innerHTML = '<strong style="color:#fcd34d;">Faltan requisitos para '+tCode+' ('+tName+'):</strong> '+miss.map(m=>'<span style="background:rgba(239,68,68,.25);border:1px solid rgba(248,113,113,.5);padding:1px 5px;border-radius:4px;margin-right:4px;">'+m.c+' · '+m.n+'</span>').join("")+' <button class="btn" style="background:#059669;color:#fff;border-color:#059669;padding:2px 8px;margin-left:4px;" onclick="forcePass(\\''+tCode+'\\')">Marcar aprobado igual</button>';
+          document.getElementById("selBanner").classList.add("visible");
+          return;
+        }
+        passed.add(tCode); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); clearHL(); render(); return;
+      }
       if(activeCode===code){ clearHL(); return; }
       clearHL(); activeCode=code;
       const r=el.dataset.req?el.dataset.req.split(",").filter(Boolean):[], co=el.dataset.co?el.dataset.co.split(",").filter(Boolean):[], un=new Set();
