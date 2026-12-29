@@ -462,6 +462,11 @@
       border-bottom: 1px dotted #e2e8f0;
     }
 
+    /* Controles exclusivos de Modo Admin (?admin=1) */
+    body:not(.is-admin) .admin-only {
+      display: none !important;
+    }
+
     /* Controles exclusivos de modo edición */
     .edit-only {
       display: none;
@@ -562,8 +567,9 @@
   <nav class="no-print sticky top-0 z-40 bg-slate-900 text-white border-b border-slate-800 shadow-md">
     <div class="max-w-[1240px] mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <div class="flex flex-wrap items-center gap-2.5 min-w-0">
-        <span class="font-extrabold tracking-tight text-sm text-white whitespace-nowrap">
+        <span id="brandSignature" class="font-extrabold tracking-tight text-sm text-white whitespace-nowrap select-none cursor-default">
           Mallas Curriculares <span class="text-slate-400 font-semibold text-xs">· Troms</span>
+          <span class="admin-only ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-bold align-middle">ADMIN</span>
         </span>
 
         <!-- Botón de búsqueda rápida de carreras (Ctrl + K) -->
@@ -580,24 +586,27 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btnNewPlan" type="button" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">
+        <button id="btnNewPlan" type="button" class="admin-only px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">
           + Subir / Nuevo Plan
         </button>
-        <button id="btnToggleEdit" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">
+        <button id="btnToggleEdit" type="button" class="admin-only px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">
           Editar Malla
         </button>
         <button id="btnDownloadHTML" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">
           Descargar HTML Interactivo
         </button>
-        <button id="btnExportJSON" type="button" class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition" title="Exportar solo el plan actual en JSON">
+        <button id="btnExportJSON" type="button" class="admin-only px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition" title="Exportar solo el plan actual en JSON">
           JSON ↓
         </button>
-        <label class="px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold cursor-pointer transition" title="Importar un plan o catálogo completo en JSON">
+        <label class="admin-only px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold cursor-pointer transition" title="Importar un plan o catálogo completo en JSON">
           JSON ↑
           <input id="importJsonInput" type="file" accept=".json" class="hidden" />
         </label>
         <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold transition">
           PDF
+        </button>
+        <button id="btnExitAdmin" type="button" class="admin-only px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold transition" title="Salir del Modo Admin y volver a la vista pública">
+          Salir Admin
         </button>
       </div>
     </div>
@@ -1381,6 +1390,7 @@
 
     let plans = [];
     let activePlanId = null;
+    let isAdminMode = false;
     let isEditMode = false;
     let clickMode = "deps"; // "deps" | "progress" | "history"
     let activeSelectedCode = null;
@@ -1395,6 +1405,48 @@
       transicion: { label: "En transición", badgeClass: "bg-amber-100 text-amber-800 border-amber-200" },
       historico: { label: "Histórico", badgeClass: "bg-slate-200 text-slate-700 border-slate-300" }
     };
+
+    /**
+     * Activa o desactiva el Modo Admin (oculta/muestra botones de edición, creación y JSON).
+     * Si se sale del Modo Admin mientras el Modo Edición está activo, lo cierra limpiamente.
+     */
+    function setAdminMode(enabled, notify = false) {
+      isAdminMode = Boolean(enabled);
+      document.body.classList.toggle("is-admin", isAdminMode);
+
+      if (!isAdminMode && isEditMode) {
+        isEditMode = false;
+        document.body.classList.remove("edit-mode");
+        document.getElementById("editModeBanner").classList.add("hidden");
+        const editBtn = document.getElementById("btnToggleEdit");
+        if (editBtn) {
+          editBtn.textContent = "Editar Malla";
+          editBtn.classList.remove("bg-amber-500", "text-slate-950");
+        }
+        renderActivePlan();
+      }
+
+      if (notify) {
+        showToast(
+          isAdminMode
+            ? "Modo Admin activado. Ahora ves las herramientas de edición y exportación JSON."
+            : "Modo Admin desactivado. Estás viendo la interfaz pública."
+        );
+      }
+    }
+
+    /**
+     * Revisa si la URL incluye ?admin=1 o ?admin=true al cargar la página.
+     */
+    function detectInitialAdminMode() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const val = (params.get("admin") || "").toLowerCase();
+        if (val === "1" || val === "true") {
+          setAdminMode(true, false);
+        }
+      } catch (e) {}
+    }
 
     function getStatusInfo(status) {
       return STATUS_META[status] || STATUS_META.vigente;
@@ -2761,8 +2813,37 @@
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
           e.preventDefault();
           openSearch();
+        } else if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+          e.preventDefault();
+          setAdminMode(!isAdminMode, true);
         } else if (e.key === "Escape") {
           ["modalSearchPlans", "modalNewPlan", "modalCourse", "modalPlanMeta", "modalConfirm", "modalAddHistoryCourse"].forEach(closeModal);
+        }
+      });
+
+      // Salir de Modo Admin y limpiar ?admin=1 de la barra de direcciones
+      document.getElementById("btnExitAdmin").addEventListener("click", () => {
+        setAdminMode(false, true);
+        try {
+          const url = new URL(window.location.href);
+          if (url.searchParams.has("admin")) {
+            url.searchParams.delete("admin");
+            window.history.replaceState({}, "", url.toString());
+          }
+        } catch (e) {}
+      });
+
+      // Acceso discreto para celular o archivo local: 5 clics rápidos sobre el título
+      let brandClicks = 0;
+      let brandClickTimer = null;
+      document.getElementById("brandSignature").addEventListener("click", () => {
+        brandClicks++;
+        clearTimeout(brandClickTimer);
+        if (brandClicks >= 5) {
+          brandClicks = 0;
+          setAdminMode(!isAdminMode, true);
+        } else {
+          brandClickTimer = setTimeout(() => { brandClicks = 0; }, 1600);
         }
       });
 
@@ -3157,6 +3238,7 @@
     // Inicialización al cargar la página
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
+      detectInitialAdminMode();
       initEvents();
       renderActivePlan();
       loadRemoteCatalog();
