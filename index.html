@@ -244,6 +244,86 @@
       user-select: none;
     }
 
+    /* Píldora dividida horizontalmente (Teoría + Laboratorio, estilo oficial UCR) */
+    .course-pill.is-split {
+      padding: 0;
+      overflow: hidden;
+      min-height: 82px;
+    }
+
+    .course-split-top,
+    .course-split-bottom {
+      width: 100%;
+      padding: 5px 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: background-color 0.15s ease;
+    }
+
+    .course-split-bottom {
+      border-top: 1.6px solid var(--border-course);
+    }
+
+    .course-split-top.is-passed,
+    .course-split-bottom.is-passed {
+      background: var(--hl-passed-bg);
+    }
+
+    .course-split-top.is-enrolled,
+    .course-split-bottom.is-enrolled {
+      background: #eff6ff;
+    }
+
+    .course-split-top.is-failed,
+    .course-split-bottom.is-failed {
+      background: #fef2f2;
+    }
+
+    .course-pill.is-selected .course-split-top,
+    .course-pill.is-selected .course-split-bottom {
+      background: transparent;
+    }
+
+    .course-pill.is-req .course-split-top,
+    .course-pill.is-req .course-split-bottom,
+    .course-pill.is-co .course-split-top,
+    .course-pill.is-co .course-split-bottom,
+    .course-pill.is-unlock .course-split-top,
+    .course-pill.is-unlock .course-split-bottom {
+      background: transparent;
+    }
+
+    .course-pill.is-selected .course-split-bottom {
+      border-top-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .course-pill.is-req .course-split-bottom {
+      border-top-color: var(--hl-req-border);
+    }
+
+    .course-pill.is-co .course-split-bottom {
+      border-top-color: var(--hl-co-border);
+    }
+
+    .course-pill.is-unlock .course-split-bottom {
+      border-top-color: var(--hl-unlock-border);
+    }
+
+    .course-pill.is-passed .course-split-bottom {
+      border-top-color: var(--hl-passed-border);
+    }
+
+    .course-pill.is-enrolled .course-split-bottom {
+      border-top-color: #3b82f6;
+    }
+
+    .course-pill.is-failed .course-split-bottom {
+      border-top-color: #ef4444;
+    }
+
     .course-pill:hover {
       transform: translateY(-1px);
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
@@ -621,6 +701,10 @@
         min-height: 66px;
         padding: 8px 6px;
       }
+      .course-pill.is-split {
+        padding: 0;
+        min-height: 78px;
+      }
       .course-code {
         font-size: 10px;
       }
@@ -702,7 +786,13 @@
       .co-badge,
       .course-pill.is-passed,
       .course-pill.is-enrolled,
-      .course-pill.is-failed {
+      .course-pill.is-failed,
+      .course-split-top.is-passed,
+      .course-split-bottom.is-passed,
+      .course-split-top.is-enrolled,
+      .course-split-bottom.is-enrolled,
+      .course-split-top.is-failed,
+      .course-split-bottom.is-failed {
         -webkit-print-color-adjust: exact;
         print-color-adjust: exact;
       }
@@ -1856,6 +1946,56 @@
       return (courses || []).reduce((acc, c) => acc + (Number(c.cred) || 0), 0);
     }
 
+    /**
+     * Calcula los créditos aprobados de un curso, contabilizando por separado
+     * la teoría y el laboratorio cuando se trata de una cápsula dividida.
+     */
+    function getPassedCreditsForCourse(course, passedSet) {
+      const splitInfo = parseSplitCourse(course);
+      if (!splitInfo) {
+        return passedSet.has(course.code) ? (Number(course.cred) || 0) : 0;
+      }
+      let earned = 0;
+      if (passedSet.has(splitInfo.mainCode)) earned += splitInfo.mainCred;
+      if (passedSet.has(splitInfo.labCode)) earned += splitInfo.labCred;
+      return earned;
+    }
+
+    /**
+     * Detecta si un curso combina teoría + laboratorio (ej. "Química General I + Lab. QU-0101"
+     * o mediante la propiedad explícita course.lab) para renderizar la cápsula dividida
+     * en dos mitades con sus créditos separados (ej. 3 y 1).
+     */
+    function parseSplitCourse(course) {
+      if (course.lab && course.lab.code) {
+        const labCred = Number(course.lab.cred) || 1;
+        const mainCred = Math.max(0, (Number(course.cred) || 0) - labCred);
+        return {
+          mainCode: course.code,
+          mainName: course.name,
+          mainCred,
+          labCode: course.lab.code,
+          labName: course.lab.name || `Lab. ${course.name}`,
+          labCred
+        };
+      }
+      const match = (course.name || "").match(/^(.+?)\s*\+\s*Lab\.?\s+([A-Z]{1,4}-?\d{3,4})$/i);
+      if (!match) return null;
+      const baseName = match[1].trim();
+      const labCode = match[2].trim().toUpperCase();
+      const totalCred = Number(course.cred) || 0;
+      const labCred = totalCred > 1 ? 1 : 0;
+      const mainCred = Math.max(0, totalCred - labCred);
+      return {
+        mainCode: course.code,
+        mainName: baseName,
+        mainCred,
+        labCode,
+        labName: `Lab. ${baseName}`,
+        labCred
+      };
+    }
+
     function buildCourseSlotHTML(course, scope, enfIdx, cycIdx, courseIdx, statusSets) {
       const hasReq = course.req && course.req.length > 0;
       const hasCo = course.co && course.co.length > 0;
@@ -1893,23 +2033,63 @@
         `;
       }
 
-      const isPassed = statusSets.passed.has(course.code);
-      const isEnrolled = !isPassed && statusSets.enrolled.has(course.code);
-      const isFailed = !isPassed && !isEnrolled && statusSets.failed.has(course.code);
-      const statusClass = isPassed ? "is-passed" : (isEnrolled ? "is-enrolled" : (isFailed ? "is-failed" : ""));
-      const badgeHTML = isPassed
-        ? '<span class="passed-check">✓</span>'
-        : (isEnrolled
-            ? '<span class="status-pill-tag enrolled">En curso</span>'
-            : (isFailed ? '<span class="status-pill-tag failed">Perdido</span>' : ''));
       const reqAttr = (course.req || []).join(",");
       const coAttr = (course.co || []).join(",");
+      const splitInfo = parseSplitCourse(course);
+
+      const getStatusMeta = (code) => {
+        const isP = statusSets.passed.has(code);
+        const isE = !isP && statusSets.enrolled.has(code);
+        const isF = !isP && !isE && statusSets.failed.has(code);
+        const cls = isP ? "is-passed" : (isE ? "is-enrolled" : (isF ? "is-failed" : ""));
+        const badge = isP
+          ? '<span class="passed-check">✓</span>'
+          : (isE
+              ? '<span class="status-pill-tag enrolled">En curso</span>'
+              : (isF ? '<span class="status-pill-tag failed">Perdido</span>' : ''));
+        return { isP, isE, isF, cls, badge };
+      };
+
+      let outerStatusClass = "";
+      let outerBadgeHTML = "";
+      let pillBodyHTML = "";
+
+      if (splitInfo) {
+        const mainSt = getStatusMeta(splitInfo.mainCode);
+        const labSt = getStatusMeta(splitInfo.labCode);
+        // Si ambas mitades están aprobadas, el borde exterior también se ilumina en verde
+        if (mainSt.isP && labSt.isP) outerStatusClass = "is-passed";
+        pillBodyHTML = `
+          <div class="course-split-top ${mainSt.cls}" data-part-code="${splitInfo.mainCode}" title="Clic en modo Aprobados para marcar solo ${splitInfo.mainCode}">
+            ${mainSt.badge}
+            <div class="course-code">${splitInfo.mainCode}</div>
+            <div class="course-name">${splitInfo.mainName}</div>
+            <div class="course-cred">(${splitInfo.mainCred})</div>
+          </div>
+          <div class="course-split-bottom ${labSt.cls}" data-part-code="${splitInfo.labCode}" title="Clic en modo Aprobados para marcar solo ${splitInfo.labCode}">
+            ${labSt.badge}
+            <div class="course-code">${splitInfo.labCode}</div>
+            <div class="course-name">${splitInfo.labName}</div>
+            <div class="course-cred">(${splitInfo.labCred})</div>
+          </div>
+        `;
+      } else {
+        const st = getStatusMeta(course.code);
+        outerStatusClass = st.cls;
+        outerBadgeHTML = st.badge;
+        pillBodyHTML = `
+          <div class="course-code">${course.code}</div>
+          <div class="course-name">${course.name}</div>
+          <div class="course-cred">(${course.cred})</div>
+        `;
+      }
 
       return `
         <div class="course-slot">
           ${reqBlockHTML}
-          <div class="course-pill ${statusClass}"
+          <div class="course-pill ${outerStatusClass} ${splitInfo ? "is-split" : ""}"
                data-code="${course.code}"
+               data-lab-code="${splitInfo ? splitInfo.labCode : ""}"
                data-name="${course.name}"
                data-cred="${course.cred}"
                data-req="${reqAttr}"
@@ -1919,10 +2099,8 @@
                data-enf="${enfIdx}"
                data-cyc="${cycIdx}"
                data-idx="${courseIdx}">
-            ${badgeHTML}
-            <div class="course-code">${course.code}</div>
-            <div class="course-name">${course.name}</div>
-            <div class="course-cred">(${course.cred})</div>
+            ${outerBadgeHTML}
+            ${pillBodyHTML}
           </div>
         </div>
       `;
@@ -2095,7 +2273,7 @@
         const statusSets = getCourseStatusSets(p.id);
         let passedCreds = 0;
         (p.cycles || []).forEach(cyc => (cyc.courses || []).forEach(c => {
-          if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
+          passedCreds += getPassedCreditsForCourse(c, statusSets.passed);
         }));
         const pct = totalCreds > 0 ? Math.round((passedCreds / totalCreds) * 100) : 0;
         const hasProgress = passedCreds > 0 || statusSets.enrolled.size > 0;
@@ -2576,12 +2754,21 @@
 
     function getAllCoursesOfPlan(plan) {
       const list = [];
+      const pushCourse = (group, c) => {
+        const splitInfo = parseSplitCourse(c);
+        if (splitInfo) {
+          list.push({ group, code: splitInfo.mainCode, name: splitInfo.mainName, cred: splitInfo.mainCred });
+          list.push({ group, code: splitInfo.labCode, name: splitInfo.labName, cred: splitInfo.labCred });
+        } else {
+          list.push({ group, ...c });
+        }
+      };
       (plan.cycles || []).forEach(cyc => {
-        (cyc.courses || []).forEach(c => list.push({ group: `Bloque Común · Ciclo ${cyc.roman}`, ...c }));
+        (cyc.courses || []).forEach(c => pushCourse(`Bloque Común · Ciclo ${cyc.roman}`, c));
       });
       (plan.emphases || []).forEach(enf => {
         (enf.cycles || []).forEach(cyc => {
-          (cyc.courses || []).forEach(c => list.push({ group: `${enf.title} · Ciclo ${cyc.roman}`, ...c }));
+          (cyc.courses || []).forEach(c => pushCourse(`${enf.title} · Ciclo ${cyc.roman}`, c));
         });
       });
       return list;
@@ -2707,7 +2894,7 @@
       const totalPlanCreds = activeCyclesForProgress.reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
       let passedCreds = 0;
       activeCyclesForProgress.forEach(cyc => (cyc.courses || []).forEach(c => {
-        if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
+        passedCreds += getPassedCreditsForCourse(c, statusSets.passed);
       }));
 
       const allHistCourses = rawCycles.flatMap(c => c.courses || []);
@@ -3014,9 +3201,8 @@
       let passedCred = 0;
       activeCycles.forEach(cyc => {
         (cyc.courses || []).forEach(c => {
-          const cr = Number(c.cred) || 0;
-          totalCred += cr;
-          if (statusSets.passed.has(c.code)) passedCred += cr;
+          totalCred += (Number(c.cred) || 0);
+          passedCred += getPassedCreditsForCourse(c, statusSets.passed);
         });
       });
       const pct = totalCred > 0 ? Math.round((passedCred / totalCred) * 100) : 0;
@@ -3026,7 +3212,7 @@
 
     function attachCourseClickHandlers() {
       document.querySelectorAll(".course-pill").forEach(pill => {
-        pill.addEventListener("click", () => {
+        pill.addEventListener("click", (e) => {
           if (isEditMode) {
             openCourseModal(
               pill.dataset.scope,
@@ -3035,7 +3221,8 @@
               Number(pill.dataset.idx)
             );
           } else if (clickMode === "progress") {
-            togglePassedCourse(pill.dataset.code);
+            const partEl = e.target.closest("[data-part-code]");
+            togglePassedCourse(partEl ? partEl.dataset.partCode : pill.dataset.code);
           } else {
             highlightCourse(pill);
           }
@@ -3174,6 +3361,16 @@
     body.show-equiv .equiv-note { display: inline-block; }
     .elbow-arrow { width: 14px; height: 18px; flex-shrink: 0; margin-bottom: -2px; }
     .course-pill { width: 100%; min-height: 68px; border: 1.8px solid var(--border-course); border-radius: 34px; background: #fff; padding: 7px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; cursor: pointer; position: relative; transition: .12s; }
+    .course-pill.is-split { padding: 0; overflow: hidden; min-height: 80px; }
+    .course-split-top, .course-split-bottom { width: 100%; padding: 5px 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+    .course-split-bottom { border-top: 1.6px solid var(--border-course); }
+    .course-split-top.is-passed, .course-split-bottom.is-passed { background: var(--hl-passed-bg); }
+    .course-pill.is-selected .course-split-top, .course-pill.is-selected .course-split-bottom, .course-pill.is-req .course-split-top, .course-pill.is-req .course-split-bottom, .course-pill.is-co .course-split-top, .course-pill.is-co .course-split-bottom, .course-pill.is-unlock .course-split-top, .course-pill.is-unlock .course-split-bottom { background: transparent; }
+    .course-pill.is-selected .course-split-bottom { border-top-color: rgba(255,255,255,.4); }
+    .course-pill.is-req .course-split-bottom { border-top-color: var(--hl-req-border); }
+    .course-pill.is-co .course-split-bottom { border-top-color: var(--hl-co-border); }
+    .course-pill.is-unlock .course-split-bottom { border-top-color: var(--hl-unlock-border); }
+    .course-pill.is-passed .course-split-bottom { border-top-color: var(--hl-passed-border); }
     .course-pill:hover { transform: translateY(-1px); box-shadow: 0 4px 10px rgba(15,23,42,.1); }
     .course-code { font-size: 10.5px; font-weight: 800; margin-bottom: 2px; }
     .course-name { font-size: 10px; line-height: 1.15; color: #1f2937; }
@@ -3211,6 +3408,7 @@
       .cycle-credits::after { content: " créd."; }
       .cycle-courses { order: 3; width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .course-pill { border-radius: 20px; min-height: 64px; padding: 8px 6px; }
+      .course-pill.is-split { padding: 0; min-height: 76px; }
       .milestone-divider { display: flex; flex-direction: column; min-width: 0; margin: 10px 0; }
       .dashed-line-wrap { width: 100%; }
       .diamond-cell { display: none; }
@@ -3247,6 +3445,13 @@
     const sum = arr => (arr||[]).reduce((a,c)=>a+(Number(c.cred)||0),0);
     const fmt = (arr,n=2) => { const r=[]; for(let i=0;i<arr.length;i+=n) r.push(arr.slice(i,i+n).join(", ")); return r; };
     const arrow = '<svg class="elbow-arrow" viewBox="0 0 14 18"><path d="M 0 3 L 8 3 L 8 13" fill="none" stroke="#111827" stroke-width="1.5"/><polygon points="4.5,11 11.5,11 8,17.5" fill="#111827"/></svg>';
+    function splitLab(c){
+      if(c.lab && c.lab.code){ const lc=Number(c.lab.cred)||1; return {mc:c.code,mn:c.name,mcr:Math.max(0,(Number(c.cred)||0)-lc),lc:c.lab.code,ln:c.lab.name||('Lab. '+c.name),lcr:lc}; }
+      const m=(c.name||'').match(/^(.+?)\\s*\\+\\s*Lab\\.?\\s+([A-Z]{1,4}-?\\d{3,4})$/i);
+      if(!m) return null;
+      const tot=Number(c.cred)||0, lcr=tot>1?1:0;
+      return {mc:c.code,mn:m[1].trim(),mcr:Math.max(0,tot-lcr),lc:m[2].trim().toUpperCase(),ln:'Lab. '+m[1].trim(),lcr:lcr};
+    }
     function courseHTML(c){
       const r=c.req||[], co=c.co||[], has=r.length||co.length;
       const reqBlk = has ? '<div class="req-block"><div class="req-inner"><div class="req-text-stack">' +
@@ -3254,7 +3459,19 @@
         fmt(co).map(l=>'<span class="co-badge">CO: '+l+'</span>').join("") +
         (c.equiv ? '<span class="equiv-note">'+c.equiv+'</span>' : '') + '</div>'+arrow+'</div></div>' : (c.equiv ? '<div class="req-block"><span class="equiv-note">'+c.equiv+'</span></div>' : '<div class="req-block"></div>');
       const isP = passed.has(c.code);
-      return '<div class="course-slot">'+reqBlk+'<div class="course-pill '+(isP?'is-passed':'')+'" data-code="'+c.code+'" data-name="'+c.name+'" data-req="'+r.join(",")+'" data-co="'+co.join(",")+'">'+(isP?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+c.code+'</div><div class="course-name">'+c.name+'</div><div class="course-cred">('+c.cred+')</div></div></div>';
+      const sp = splitLab(c);
+      let outerCls = '', outerChk = '', body = '';
+      if (sp) {
+        const mp = passed.has(sp.mc), lp = passed.has(sp.lc);
+        if (mp && lp) outerCls = 'is-passed';
+        body = '<div class="course-split-top '+(mp?'is-passed':'')+'" data-part-code="'+sp.mc+'">'+(mp?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+sp.mc+'</div><div class="course-name">'+sp.mn+'</div><div class="course-cred">('+sp.mcr+')</div></div><div class="course-split-bottom '+(lp?'is-passed':'')+'" data-part-code="'+sp.lc+'">'+(lp?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+sp.lc+'</div><div class="course-name">'+sp.ln+'</div><div class="course-cred">('+sp.lcr+')</div></div>';
+      } else {
+        const isP = passed.has(c.code);
+        outerCls = isP ? 'is-passed' : '';
+        outerChk = isP ? '<span class="passed-check">✓</span>' : '';
+        body = '<div class="course-code">'+c.code+'</div><div class="course-name">'+c.name+'</div><div class="course-cred">('+c.cred+')</div>';
+      }
+      return '<div class="course-slot">'+reqBlk+'<div class="course-pill '+outerCls+' '+(sp?'is-split':'')+'" data-code="'+c.code+'" data-name="'+c.name+'" data-req="'+r.join(",")+'" data-co="'+co.join(",")+'">'+outerChk+body+'</div></div>';
     }
     function cycHTML(cyc){
       const cols = Math.max((cyc.courses||[]).length, 5);
@@ -3282,14 +3499,14 @@
       }
       document.getElementById("app").innerHTML = out;
       const activeCycles = [...(PLAN.cycles||[]), ...(selEnf ? (selEnf.cycles||[]) : [])];
-      let pCred = 0; activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ if(passed.has(c.code)) pCred+=(Number(c.cred)||0); }));
+      let pCred = 0; activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ if(passed.has(sp.mc)) pCred+=sp.mcr; if(passed.has(sp.lc)) pCred+=sp.lcr; } else if(passed.has(c.code)) pCred+=(Number(c.cred)||0); }));
       document.getElementById("progLbl").textContent = "Avance: "+pCred+" / "+dispTot+" créditos ("+(dispTot?Math.round(pCred/dispTot*100):0)+"%)";
-      document.querySelectorAll(".course-pill").forEach(el=>el.onclick=()=>onPillClick(el));
+      document.querySelectorAll(".course-pill").forEach(el=>el.onclick=(e)=>onPillClick(el,e));
     }
     function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed")); document.getElementById("selBanner").classList.remove("visible"); }
-    function onPillClick(el){
+    function onPillClick(el, e){
       const code = el.dataset.code;
-      if(mode==="progress"){ if(passed.has(code)) passed.delete(code); else passed.add(code); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); render(); return; }
+      if(mode==="progress"){ const part=e && e.target.closest("[data-part-code]"); const tCode=part?part.dataset.partCode:code; if(passed.has(tCode)) passed.delete(tCode); else passed.add(tCode); localStorage.setItem(PROG_KEY, JSON.stringify([...passed])); render(); return; }
       if(activeCode===code){ clearHL(); return; }
       clearHL(); activeCode=code;
       const r=el.dataset.req?el.dataset.req.split(",").filter(Boolean):[], co=el.dataset.co?el.dataset.co.split(",").filter(Boolean):[], un=new Set();
