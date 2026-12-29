@@ -467,6 +467,11 @@
       display: none !important;
     }
 
+    /* Controles visibles únicamente cuando hay una carrera abierta */
+    body.view-home .plan-only {
+      display: none !important;
+    }
+
     /* Controles exclusivos de modo edición */
     .edit-only {
       display: none;
@@ -572,6 +577,15 @@
           <span class="admin-only ml-1.5 px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-bold align-middle">ADMIN</span>
         </span>
 
+        <button id="btnGoHome" type="button"
+          class="plan-only inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 transition"
+          title="Volver al menú de inicio">
+          <svg class="w-3.5 h-3.5 text-slate-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+          Inicio
+        </button>
+
         <!-- Botón de búsqueda rápida de carreras (Ctrl + K) -->
         <button id="btnOpenSearch" type="button"
           class="flex items-center justify-between gap-2 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-slate-100 transition max-w-xs sm:max-w-md min-w-[200px]">
@@ -579,7 +593,7 @@
             <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
             </svg>
-            <span id="currentPlanBtnLabel" class="truncate font-semibold">Seleccionar carrera...</span>
+            <span id="currentPlanBtnLabel" class="truncate font-semibold">Buscar carrera...</span>
           </span>
           <kbd class="hidden sm:inline-block text-[10px] font-mono bg-slate-900 text-slate-400 border border-slate-700 rounded px-1.5 py-0.5 shrink-0">Ctrl K</kbd>
         </button>
@@ -589,20 +603,20 @@
         <button id="btnNewPlan" type="button" class="admin-only px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-semibold transition">
           + Subir / Nuevo Plan
         </button>
-        <button id="btnToggleEdit" type="button" class="admin-only px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">
+        <button id="btnToggleEdit" type="button" class="admin-only plan-only px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition">
           Editar Malla
         </button>
-        <button id="btnDownloadHTML" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">
+        <button id="btnDownloadHTML" type="button" class="plan-only px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold transition">
           Descargar HTML Interactivo
         </button>
-        <button id="btnExportJSON" type="button" class="admin-only px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition" title="Exportar solo el plan actual en JSON">
+        <button id="btnExportJSON" type="button" class="admin-only plan-only px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold transition" title="Exportar solo el plan actual en JSON">
           JSON ↓
         </button>
         <label class="admin-only px-2 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold cursor-pointer transition" title="Importar un plan o catálogo completo en JSON">
           JSON ↑
           <input id="importJsonInput" type="file" accept=".json" class="hidden" />
         </label>
-        <button type="button" onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold transition">
+        <button type="button" onclick="window.print()" class="plan-only px-2.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold transition">
           PDF
         </button>
         <button id="btnExitAdmin" type="button" class="admin-only px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold transition" title="Salir del Modo Admin y volver a la vista pública">
@@ -645,7 +659,7 @@
   <!-- =========================================================================
        BARRA SECUNDARIA DE INTERACCIÓN Y PROGRESO (No se imprime)
        ========================================================================= -->
-  <div class="no-print max-w-[1240px] w-full mx-auto px-4 mt-4 mb-4">
+  <div class="no-print plan-only max-w-[1240px] w-full mx-auto px-4 mt-4 mb-4">
     <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 shadow-sm flex flex-wrap items-center justify-between gap-3">
       <!-- Modo de vista / clic -->
       <div class="flex flex-wrap items-center gap-2">
@@ -737,19 +751,24 @@
   </div>
 
   <!-- =========================================================================
+       PANTALLA DE INICIO / CATÁLOGO DE CARRERAS
+       ========================================================================= -->
+  <section id="homeContainer" class="no-print max-w-[1240px] w-full mx-auto px-4 mt-6 flex-1"></section>
+
+  <!-- =========================================================================
        CONTENEDOR PRINCIPAL DE LA MALLA CURRICULAR
        ========================================================================= -->
-  <main id="planContainer" class="px-4 flex-1"></main>
+  <main id="planContainer" class="plan-only px-4 flex-1"></main>
 
   <!-- =========================================================================
        APARTADO: MI HISTORIAL ACADÉMICO Y CALCULADORA DE PONDERADO (UCR)
        ========================================================================= -->
-  <section id="historyContainer" class="hidden no-print max-w-[1240px] w-full mx-auto px-4 flex-1"></section>
+  <section id="historyContainer" class="hidden no-print plan-only max-w-[1240px] w-full mx-auto px-4 flex-1"></section>
 
   <!-- =========================================================================
-       PIE DE PÁGINA LEGAL Y DERECHOS DE AUTOR (TROMS · CC BY-NC-SA 4.0)
+       PIE DE PÁGINA LEGAL Y CRÉDITOS (No se imprime)
        ========================================================================= -->
-  <footer class="no-print max-w-[1240px] w-full mx-auto px-4 mt-8 pt-5 border-t border-slate-300/80 text-center text-xs text-slate-500 space-y-1">
+  <footer class="no-print max-w-[1240px] w-full mx-auto px-4 mt-8 pt-4 border-t border-slate-200 text-center text-xs text-slate-600 space-y-1">
     <p class="font-semibold text-slate-700">
       © 2026 Troms · Distribuido bajo licencia
       <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" target="_blank" rel="noopener noreferrer" class="underline hover:text-slate-900">
@@ -1390,6 +1409,9 @@
 
     let plans = [];
     let activePlanId = null;
+    let currentView = "home"; // "home" | "plan"
+    let homeStatusFilter = "all"; // "all" | "vigente" | "transicion" | "historico"
+    let homeSearchQuery = "";
     let isAdminMode = false;
     let isEditMode = false;
     let clickMode = "deps"; // "deps" | "progress" | "history"
@@ -1545,7 +1567,8 @@
               plans = [...remotePlans, ...localOnlyPlans];
               if (!plans.some(p => p.id === activePlanId)) activePlanId = plans[0].id;
               savePlans();
-              renderActivePlan();
+              if (currentView === "home") renderHomeView();
+              else renderActivePlan();
               if (badgeEl) {
                 badgeEl.textContent = `Catálogo modular sincronizado desde planes/indice.json (${remotePlans.length} ${remotePlans.length === 1 ? "carrera" : "carreras"}).`;
               }
@@ -1567,7 +1590,8 @@
         plans = [...remotePlans.map(normalizePlanMeta), ...localOnlyPlans];
         if (!plans.some(p => p.id === activePlanId)) activePlanId = plans[0].id;
         savePlans();
-        renderActivePlan();
+        if (currentView === "home") renderHomeView();
+        else renderActivePlan();
         if (badgeEl) {
           badgeEl.textContent = `Catálogo sincronizado desde planes.json (${remotePlans.length} ${remotePlans.length === 1 ? "plan" : "planes"}).`;
         }
@@ -1798,10 +1822,262 @@
     function renderPlanSelector() {
       const plan = getActivePlan();
       const labelEl = document.getElementById("currentPlanBtnLabel");
-      if (labelEl && plan) {
+      if (!labelEl) return;
+      if (currentView === "home") {
+        labelEl.textContent = "Buscar carrera...";
+      } else if (plan) {
         const prefix = plan.careerCode ? `[${plan.careerCode}] ` : "";
         labelEl.textContent = `${prefix}${plan.title}`;
       }
+    }
+
+    /**
+     * Cambia a la pantalla de inicio (menú principal de carreras).
+     */
+    function showHomeView() {
+      currentView = "home";
+      document.body.classList.add("view-home");
+      document.getElementById("homeContainer").classList.remove("hidden");
+
+      // Si estaba activo el modo edición, lo cerramos limpiamente al volver al inicio
+      if (isEditMode) {
+        isEditMode = false;
+        document.body.classList.remove("edit-mode");
+        document.getElementById("editModeBanner").classList.add("hidden");
+        const editBtn = document.getElementById("btnToggleEdit");
+        if (editBtn) {
+          editBtn.textContent = "Editar Malla";
+          editBtn.classList.remove("bg-amber-500", "text-slate-950");
+        }
+      }
+
+      clearHighlights();
+      renderPlanSelector();
+      renderHomeView();
+
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("plan")) {
+          url.searchParams.delete("plan");
+          window.history.replaceState({}, "", url.toString());
+        }
+      } catch (e) {}
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Abre una carrera específica y oculta el menú de inicio.
+     */
+    function openPlanView(planId) {
+      if (planId && plans.some(p => p.id === planId)) {
+        activePlanId = planId;
+      }
+      currentView = "plan";
+      document.body.classList.remove("view-home");
+      document.getElementById("homeContainer").classList.add("hidden");
+      renderActivePlan();
+
+      try {
+        const url = new URL(window.location.href);
+        url.searchParams.set("plan", activePlanId);
+        window.history.replaceState({}, "", url.toString());
+      } catch (e) {}
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * Renderiza la pantalla de inicio con buscador, filtros y tarjetas de carreras.
+     */
+    function renderHomeView() {
+      const container = document.getElementById("homeContainer");
+      if (!container) return;
+
+      const normQuery = (homeSearchQuery || "").trim().toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+      const filtered = plans.filter(p => {
+        const st = p.status || "vigente";
+        if (homeStatusFilter !== "all" && st !== homeStatusFilter) return false;
+        if (!normQuery) return true;
+        const haystack = `${p.title} ${p.careerCode || ""} ${p.version || ""} ${p.institution || ""} ${p.subtitle || ""}`
+          .toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        return haystack.includes(normQuery);
+      });
+
+      const counts = {
+        all: plans.length,
+        vigente: plans.filter(p => (p.status || "vigente") === "vigente").length,
+        transicion: plans.filter(p => p.status === "transicion").length,
+        historico: plans.filter(p => p.status === "historico").length
+      };
+
+      const filterBtnClass = (key) => homeStatusFilter === key
+        ? "px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white shadow-xs transition"
+        : "px-3 py-1.5 rounded-full text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition";
+
+      const cardsHTML = filtered.length === 0
+        ? `
+          <div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center">
+            <div class="text-sm font-bold text-slate-800 mb-1">No se encontraron planes de estudio</div>
+            <p class="text-xs text-slate-500">Prueba buscando con otro nombre, código de carrera o cambiando el filtro de estado.</p>
+          </div>
+        `
+        : filtered.map(p => {
+            const stInfo = getStatusInfo(p.status);
+            const totalCreds = (p.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+            const numCycles = (p.cycles || []).length;
+            const numEmphases = (p.emphases || []).length;
+
+            // Calcular si el estudiante ya tiene avance guardado en esta carrera
+            const statusSets = getCourseStatusSets(p.id);
+            let passedCreds = 0;
+            (p.cycles || []).forEach(cyc => (cyc.courses || []).forEach(c => {
+              if (statusSets.passed.has(c.code)) passedCreds += (Number(c.cred) || 0);
+            }));
+            const pct = totalCreds > 0 ? Math.round((passedCreds / totalCreds) * 100) : 0;
+            const hasProgress = passedCreds > 0 || statusSets.enrolled.size > 0;
+
+            return `
+              <button type="button" onclick="openPlanView('${p.id}')"
+                class="group text-left bg-white hover:bg-slate-50/70 border border-slate-200 hover:border-slate-400 rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      ${p.careerCode ? `<span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">${p.careerCode}</span>` : ""}
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.badgeClass}">${stInfo.label}</span>
+                    </div>
+                    ${p.version ? `<span class="text-[11px] font-semibold text-slate-500">${p.version}</span>` : ""}
+                  </div>
+
+                  <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition leading-snug">
+                    ${p.title}
+                  </h3>
+                  <p class="text-xs text-slate-500 mt-1 line-clamp-2">
+                    ${p.institution || "Universidad de Costa Rica"}
+                  </p>
+                </div>
+
+                <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                  ${hasProgress ? `
+                    <div>
+                      <div class="flex items-center justify-between text-[11px] mb-1">
+                        <span class="font-semibold text-emerald-700">Tu avance guardado</span>
+                        <span class="font-bold text-emerald-800">${passedCreds}/${totalCreds} créd. (${pct}%)</span>
+                      </div>
+                      <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-emerald-500 rounded-full" style="width:${pct}%"></div>
+                      </div>
+                    </div>
+                  ` : ""}
+
+                  <div class="flex items-center justify-between text-xs text-slate-600">
+                    <div class="flex flex-wrap items-center gap-2 font-medium">
+                      <span><strong>${totalCreds}</strong> créd.</span>
+                      <span class="text-slate-300">•</span>
+                      <span>${numCycles} ciclos</span>
+                      ${numEmphases > 0 ? `<span class="text-slate-300">•</span><span>${numEmphases} ${numEmphases === 1 ? "bloque lic." : "énfasis"}</span>` : ""}
+                    </div>
+                    <span class="text-xs font-bold text-blue-600 group-hover:translate-x-0.5 transition-transform">
+                      Abrir →
+                    </span>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join("");
+
+      container.innerHTML = `
+        <!-- Encabezado principal del menú de inicio -->
+        <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl p-6 sm:p-9 shadow-lg border border-slate-700/60 mb-6">
+          <div class="max-w-3xl">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-semibold text-slate-200 mb-3">
+              Catálogo Interactivo · UCR
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight">
+              Selecciona tu carrera y visualiza tu plan de estudios
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-2.5 leading-relaxed">
+              Consulta requisitos y correquisitos con un clic, marca tus materias aprobadas, calcula tu promedio ponderado de matrícula y OBAS, o descarga tu malla interactiva para usarla sin internet.
+            </p>
+          </div>
+
+          <!-- Buscador integrado en el inicio -->
+          <div class="mt-6 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+            <div class="relative flex-1 max-w-2xl">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input id="homeSearchInput" type="text" value="${(homeSearchQuery || "").replace(/"/g, "&quot;")}"
+                placeholder="Buscar por carrera, código (ej. 330212, 420201), escuela o año..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Filtros de estado y contador -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setHomeStatusFilter('all')" class="${filterBtnClass('all')}">
+              Todos (${counts.all})
+            </button>
+            <button type="button" onclick="setHomeStatusFilter('vigente')" class="${filterBtnClass('vigente')}">
+              Vigentes (${counts.vigente})
+            </button>
+            <button type="button" onclick="setHomeStatusFilter('transicion')" class="${filterBtnClass('transicion')}">
+              En transición (${counts.transicion})
+            </button>
+            <button type="button" onclick="setHomeStatusFilter('historico')" class="${filterBtnClass('historico')}">
+              Históricos (${counts.historico})
+            </button>
+          </div>
+          <span class="text-xs font-semibold text-slate-500">
+            Mostrando ${filtered.length} de ${plans.length} ${plans.length === 1 ? "plan" : "planes"}
+          </span>
+        </div>
+
+        <!-- Cuadrícula de tarjetas de carreras -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          ${cardsHTML}
+        </div>
+
+        <!-- Resumen rápido de funciones -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-slate-600">
+          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+            <div class="font-bold text-slate-900 mb-1">Requisitos y Correquisitos</div>
+            <p class="leading-relaxed">Haz clic en cualquier curso dentro de la malla para resaltar qué necesita antes y qué materias te desbloquea.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+            <div class="font-bold text-slate-900 mb-1">Historial y Ponderado UCR</div>
+            <p class="leading-relaxed">Registra tus ciclos reales, notas y cursos perdidos con piso automático de 5.0 y separación para matrícula y OBAS.</p>
+          </div>
+          <div class="bg-white border border-slate-200 rounded-2xl p-4">
+            <div class="font-bold text-slate-900 mb-1">Descarga Interactiva y PDF</div>
+            <p class="leading-relaxed">Guarda cualquier carrera como archivo HTML autónomo que sigue siendo interactivo sin conexión o imprímela a PDF.</p>
+          </div>
+        </div>
+      `;
+
+      // Enlazar evento de búsqueda manteniendo el foco y la posición del cursor
+      const input = document.getElementById("homeSearchInput");
+      if (input) {
+        input.addEventListener("input", (e) => {
+          homeSearchQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          renderHomeView();
+          const nextInput = document.getElementById("homeSearchInput");
+          if (nextInput) {
+            nextInput.focus();
+            nextInput.setSelectionRange(pos, pos);
+          }
+        });
+      }
+    }
+
+    function setHomeStatusFilter(status) {
+      homeStatusFilter = status;
+      renderHomeView();
     }
 
     function renderSearchResults() {
@@ -1855,9 +2131,8 @@
     }
 
     function selectPlanFromSearch(planId) {
-      activePlanId = planId;
       closeModal("modalSearchPlans");
-      renderActivePlan();
+      openPlanView(planId);
     }
 
     function updateVersionBanner(plan) {
@@ -1886,8 +2161,7 @@
       if (newerPlan) {
         goBtn.classList.remove("hidden");
         goBtn.onclick = () => {
-          activePlanId = newerPlan.id;
-          renderActivePlan();
+          openPlanView(newerPlan.id);
           showToast(`Cambiado a la versión vigente (${newerPlan.version}).`);
         };
       } else {
@@ -2807,6 +3081,7 @@
       };
 
       document.getElementById("btnOpenSearch").addEventListener("click", openSearch);
+      document.getElementById("btnGoHome").addEventListener("click", showHomeView);
       document.getElementById("planSearchInput").addEventListener("input", renderSearchResults);
 
       document.addEventListener("keydown", (e) => {
@@ -2894,9 +3169,8 @@
           current.status = "transicion";
         }
         plans.unshift(cloned);
-        activePlanId = cloned.id;
         savePlans();
-        renderActivePlan();
+        openPlanView(cloned.id);
         showToast("Nueva versión creada. La versión anterior pasó a 'En transición'.");
       });
 
@@ -3029,7 +3303,7 @@
               });
               activePlanId = validList[0].id;
               savePlans();
-              renderActivePlan();
+              openPlanView(validList[0].id);
               showToast(`Catálogo importado (${validList.length} planes).`);
               return;
             }
@@ -3044,9 +3318,8 @@
             const existingIdx = plans.findIndex(p => p.id === parsed.id);
             if (existingIdx >= 0) plans[existingIdx] = parsed;
             else plans.push(parsed);
-            activePlanId = parsed.id;
             savePlans();
-            renderActivePlan();
+            openPlanView(parsed.id);
             showToast(`Plan "${parsed.title}" importado con éxito.`);
           } catch (err) {
             showToast("Error al leer el archivo JSON.");
@@ -3120,14 +3393,12 @@
         };
 
         plans.push(newPlan);
-        activePlanId = newPlan.id;
         savePlans();
         closeModal("modalNewPlan");
+        openPlanView(newPlan.id);
 
         if (cycleMap.size === 0 && !isEditMode) {
           document.getElementById("btnToggleEdit").click();
-        } else {
-          renderActivePlan();
         }
         showToast("¡Nuevo plan creado!");
       });
@@ -3229,7 +3500,7 @@
           plans = plans.filter(item => item.id !== p.id);
           activePlanId = plans[0].id;
           savePlans();
-          renderActivePlan();
+          showHomeView();
           showToast("Plan eliminado.");
         });
       });
@@ -3240,7 +3511,19 @@
       loadState();
       detectInitialAdminMode();
       initEvents();
-      renderActivePlan();
+
+      // Si el enlace trae ?plan=id-del-plan, abrir esa carrera directo; si no, mostrar el menú de inicio
+      let requestedPlan = null;
+      try {
+        requestedPlan = new URLSearchParams(window.location.search).get("plan");
+      } catch (e) {}
+
+      if (requestedPlan && plans.some(p => p.id === requestedPlan)) {
+        openPlanView(requestedPlan);
+      } else {
+        showHomeView();
+      }
+
       loadRemoteCatalog();
     });
   </script>
