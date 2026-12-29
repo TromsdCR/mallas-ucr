@@ -1,0 +1,174 @@
+{
+"id": "ie-2027",
+"fileName": "ie-2027.json",
+"careerCode": "420201",
+"version": "Plan 2027",
+"status": "vigente",
+"updatedAt": "2026-10-13",
+"institution": "Escuela de Ingeniería Eléctrica · Universidad de Costa Rica",
+"title": "Bachillerato y Licenciatura en Ingeniería Eléctrica",
+"subtitle": "Resolución VD-13859-2026, del 13 de octubre de 2026 · Plan 2027",
+"footnotes": [
+"* TCU: Para optar por el grado de Bachillerato o Licenciatura se deben aprobar 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
+" Estos cursos incluyen lecciones de laboratorio semanales.",
+"*** Bachillerato: Se puede solicitar el título de Bachillerato en Ingeniería Eléctrica al aprobar el TCU y todos los cursos hasta el VIII ciclo inclusive (142 créditos).",
+"Transición y convalidaciones: Activa el botón 'Ver equivalencias' arriba para ver el ciclo de apertura (Cuadro 9.6) y la convalidación desde el plan anterior (Cuadro 9.7) de cada curso.",
+"Traslado voluntario: Quienes deseen trasladarse desde el plan anterior deben entregar la plantilla firmada en la Dirección durante las 2 semanas previas al inicio de la prematrícula ordinaria y respetar el calendario de apertura de cursos."
+],
+"cycles": [
+{
+"roman": "I",
+"courses": [
+{ "code": "EG-I", "name": "Curso Integrado de Humanidades I", "cred": 6, "req": [], "co": [] },
+{ "code": "QU0100", "name": "Química General I + Lab. QU0101", "cred": 4, "req": [], "co": ["QU0101"] },
+{ "code": "MA1101", "name": "Cálculo I", "cred": 3, "req": [], "co": [] },
+{ "code": "EG-", "name": "Curso de Arte", "cred": 2, "req": [], "co": [] },
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] }
+]
+},
+{
+"roman": "II",
+"courses": [
+{ "code": "EG-II", "name": "Curso Integrado de Humanidades II", "cred": 6, "req": ["EG-I"], "co": [] },
+{ "code": "FS0210", "name": "Física General I + Lab. FS0211", "cred": 4, "req": ["MA1101"], "co": ["FS0211"] },
+{ "code": "MA1002", "name": "Cálculo II", "cred": 4, "req": ["MA1101"], "co": [] },
+{ "code": "MA1004", "name": "Álgebra Lineal", "cred": 3, "req": [], "co": [] },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
+{ "code": "IE2101", "name": "Introducción a la Ingeniería Eléctrica", "cred": 1, "req": [], "co": [], "equiv": "Abre: II-2027 · Conv: IE0313" }
+]
+},
+{
+"roman": "III",
+"courses": [
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] },
+{ "code": "FS0310", "name": "Física General II + Lab. FS0311", "cred": 4, "req": ["MA1002", "FS0210"], "co": ["FS0311"] },
+{ "code": "MA1003", "name": "Cálculo III", "cred": 4, "req": ["MA1002"], "co": ["MA1004"] },
+{ "code": "MA1005", "name": "Ecuaciones Diferenciales", "cred": 4, "req": ["MA1002", "MA1004"], "co": [] },
+{ "code": "IE2102", "name": "Circuitos Lineales I", "cred": 4, "req": ["MA1002", "MA1004", "FS0210", "IE2101"], "co": [], "equiv": "Abre: I-2028 · Conv: IE0209" }
+]
+},
+{
+"roman": "IV",
+"courses": [
+{ "code": "CI0202", "name": "Principios de Informática", "cred": 4, "req": ["MA1101"], "co": [] },
+{ "code": "FS0410", "name": "Física General III + Lab. FS0411", "cred": 4, "req": ["MA1003", "FS0310"], "co": ["FS0411"] },
+{ "code": "IM0101", "name": "Gráfica", "cred": 3, "req": [], "co": ["MA1002"] },
+{ "code": "IE2001", "name": "Ciencia e Ingeniería de Materiales", "cred": 3, "req": ["FS0310", "QU0100"], "co": [], "equiv": "Abre: II-2028 · Conv: IE0381" },
+{ "code": "IE2103", "name": "Circuitos Lineales II", "cred": 4, "req": ["IE2102", "MA1005"], "co": [], "equiv": "Abre: II-2028 · Conv: IE0309" }
+]
+},
+{
+"roman": "V",
+"milestoneAfter": {
+"tag": "50% de créditos + SR-I para matricular TCU (300 horas)",
+"diamond": "TCU*"
+},
+"courses": [
+{ "code": "IE2002", "name": "Estructuras de Datos y Algoritmos", "cred": 3, "req": ["CI0202"], "co": [], "equiv": "Abre: I-2029 · Conv: IE0217" },
+{ "code": "IE2003", "name": "Probabilidad y Estadística", "cred": 3, "req": ["CI0202"], "co": [], "equiv": "Abre: I-2029 · Conv: IE0405" },
+{ "code": "IE2104", "name": "Señales y Sistemas", "cred": 3, "req": ["CI0202", "IE2103"], "co": [], "equiv": "Abre: I-2029 · Conv: IE0347" },
+{ "code": "IE2105", "name": "Circuitos Electrónicos", "cred": 4, "req": ["IE2001", "IE2103"], "co": [], "equiv": "Abre: I-2029 · Conv: IE0308" },
+{ "code": "IE2106", "name": "Sistemas Digitales", "cred": 4, "req": ["CI0202", "IE2001", "IE2103"], "co": [], "equiv": "Abre: I-2029 · Conv: IE0323" }
+]
+},
+{
+"roman": "VI",
+"courses": [
+{ "code": "IE2107", "name": "Electromagnetismo", "cred": 3, "req": ["FS0410", "IE2105"], "co": [], "equiv": "Abre: II-2029 · Conv: IE0307" },
+{ "code": "IE2108", "name": "Procesamiento Digital de Señales e Imágenes", "cred": 3, "req": ["IE2002", "IE2003", "IE2104"], "co": [], "equiv": "Abre: II-2029 · Conv: IE0447" },
+{ "code": "IE2201", "name": "Sistemas de Control y Automatización", "cred": 3, "req": ["IE2003", "IE2104", "IE2106"], "co": [], "equiv": "Abre: II-2029 · Conv: IE0431" },
+{ "code": "IE2202", "name": "Electrónica de Potencia", "cred": 3, "req": ["IE2104", "IE2105", "IE2106"], "co": [], "equiv": "Abre: II-2029 · Conv: IE0513" },
+{ "code": "IE2203", "name": "Circuitos Integrados Digitales", "cred": 3, "req": ["IE2105", "IE2106"], "co": [], "equiv": "Abre: II-2029 · Conv: IE0311" },
+{ "code": "IM0115", "name": "Mecánica Estática y Dinámica", "cred": 3, "req": ["FS0210", "IM0101"], "co": [], "equiv": "Conv: IM0207 + IM0307" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] },
+{ "code": "IE2109", "name": "Ingeniería de Comunicaciones", "cred": 3, "req": ["IE2107", "IE2108"], "co": [], "equiv": "Abre: I-2030 · Conv: IE0527" },
+{ "code": "IE2204", "name": "Inteligencia Artificial Aplicada", "cred": 3, "req": ["IE2108"], "co": [], "equiv": "Abre: I-2030 · Conv: IE0435" },
+{ "code": "IE2205", "name": "Microcontroladores", "cred": 3, "req": ["IE2108", "IE2201", "IE2203"], "co": [], "equiv": "Abre: I-2030 · Conv: IE0623 o IE0624" },
+{ "code": "IE2206", "name": "Máquinas Eléctricas", "cred": 4, "req": ["IE2107", "IE2201", "IE2202", "IM0115"], "co": [], "equiv": "Abre: I-2030 · Conv: IE0315 + IE0316" },
+{ "code": "IE2401", "name": "Responsabilidad Profesional", "cred": 2, "req": ["IE2104"], "co": [], "equiv": "Abre: I-2030 · Conv: IE0501" }
+]
+},
+{
+"roman": "VIII",
+"milestoneAfter": {
+"tag": "Opción a Bachillerato en Ingeniería Eléctrica (142 créditos + TCU aprobado)",
+"diamond": "Bach.***"
+},
+"courses": [
+{ "code": "IE2207", "name": "Energías Renovables y Almacenamiento", "cred": 3, "req": ["IE2206"], "co": [], "equiv": "Abre: II-2030 · No convalidable" },
+{ "code": "IE2208", "name": "Transmisión y Distribución de Potencia", "cred": 3, "req": ["IE2206"], "co": [], "equiv": "Abre: II-2030 · Conv: IE0365" },
+{ "code": "IE2209", "name": "Redes de Telecomunicaciones", "cred": 3, "req": ["IE2109"], "co": [], "equiv": "Abre: II-2030 · No convalidable" },
+{ "code": "IE2210", "name": "Diseño de Instalaciones Eléctricas", "cred": 3, "req": ["IM0101", "IE2206"], "co": [], "equiv": "Abre: II-2030 · Conv: IE0471" },
+{ "code": "IE2211", "name": "Diseño Electrónico", "cred": 3, "req": ["IM0101", "IE2202", "IE2205"], "co": [], "equiv": "Abre: II-2030 · Conv. esp: IE0499" },
+{ "code": "IE2212", "name": "Proyecto de Diseño Integrador", "cred": 3, "req": ["IE2109", "IE2204", "IE2205", "IE2206", "IE2401"], "co": [], "equiv": "Abre: II-2030 · Conv: IE0499" }
+]
+},
+{
+"roman": "IX",
+"courses": [
+{ "code": "IE2402", "name": "Metodologías de Investigación en Ingeniería", "cred": 3, "req": ["IE2401", "IE2210"], "co": [], "equiv": "Abre: I-2031 · Conv: IE0599" },
+{ "code": "IE2403", "name": "Ingeniería Económica y Finanzas", "cred": 3, "req": ["IE2401", "IE2210"], "co": [], "equiv": "Abre: I-2031 · Conv: IE0479" },
+{ "code": "IE-OPT1", "name": "Optativo 1", "cred": 3, "req": [], "co": [], "equiv": "Abre: I-2031" },
+{ "code": "IE-OPT2", "name": "Optativo 2", "cred": 3, "req": [], "co": [], "equiv": "Abre: I-2031" },
+{ "code": "IE-OPT3", "name": "Optativo 3", "cred": 3, "req": [], "co": [], "equiv": "Abre: I-2031" }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "IE2404", "name": "Gestión de Proyectos y Recurso Humano", "cred": 3, "req": ["IE2403"], "co": [], "equiv": "Abre: II-2031 · Conv: IE0541+IE0579" },
+{ "code": "IE2405", "name": "Gestión de la Calidad", "cred": 3, "req": ["IE2403"], "co": [], "equiv": "Abre: II-2031 · No convalidable" },
+{ "code": "IE-OPT4", "name": "Optativo 4", "cred": 3, "req": [], "co": [], "equiv": "Abre: II-2031" },
+{ "code": "IE-OPT5", "name": "Optativo 5", "cred": 3, "req": [], "co": [], "equiv": "Abre: II-2031" },
+{ "code": "IE-OPT6", "name": "Optativo 6", "cred": 3, "req": [], "co": [], "equiv": "Abre: II-2031" },
+{ "code": "TFG", "name": "Trabajo Final de Graduación", "cred": 0, "req": [], "co": [] }
+]
+}
+],
+"emphases": [],
+"optativesTitle": "Cursos Optativos de Licenciatura por Área (Plan 2027)",
+"optatives": [
+{ "code": "IE2301", "name": "[Cibernética] Mecatrónica e Introducción a la Robótica (Abre I-2031 · No conv.)", "req": "IE2204, IE2205, IE2206, IM0115" },
+{ "code": "IE2302", "name": "[Cibernética] Control Industrial Moderno (Abre I-2031 · Conv: IE0633)", "req": "IE2105, IE2108, IE2201" },
+{ "code": "IE2313", "name": "[Cibernética] Robótica Industrial y Comercial Aplicada (Abre II-2031 · No conv.)", "req": "IE2301" },
+{ "code": "IE2314", "name": "[Cibernética] Optimización y Control Óptimo (Abre II-2031 · Conv: IE0505)", "req": "IE2108, IE2201" },
+{ "code": "IE2330", "name": "[Cibernética] Temas Avanzados de Cibernética (Abre I-2031 · Conv: IE1114)", "req": "IE2205" },
+
+{ "code": "IE2303", "name": "[Electrónica] Tecnologías Fotónicas (Abre I-2031 · Conv: IE0437)", "req": "IE2105, IE2107" },
+{ "code": "IE4004", "name": "[Electrónica] Diseño VLSI (Abre I-2031 · Conv: IE0411)", "req": "IE2203" },
+{ "code": "IE2315", "name": "[Electrónica] Prototipado de Dispositivos Electrónicos y Fotónicos Biomédicos (Abre II-2031 · No conv.)", "req": "IE2303" },
+{ "code": "IE2316", "name": "[Electrónica] Electrónica Analógica y Sistemas de Alta Frecuencia (Abre II-2031 · No conv.)", "req": "IE2211" },
+{ "code": "IE2325", "name": "[Electrónica] Temas Avanzados de Electrónica y Fotónica (Abre I-2031 · Conv: IE1116)", "req": "IE2211" },
+
+{ "code": "IE2305", "name": "[Energía y Potencia] Estabilidad y Dinámica de Sistemas de Potencia (Abre I-2031 · Conv: IE0469)", "req": "IE2206" },
+{ "code": "IE2306", "name": "[Energía y Potencia] Microrredes Eléctricas (Abre I-2031 · No conv.)", "req": "IE2207" },
+{ "code": "IE2317", "name": "[Energía y Potencia] Centrales y Subestaciones (Abre II-2031 · Conv: IE0461)", "req": "IE2206" },
+{ "code": "IE2318", "name": "[Energía y Potencia] Protecciones y Aislamiento (Abre II-2031 · Conv: IE0769)", "req": "IE2208, IE2210" },
+{ "code": "IE2327", "name": "[Energía y Potencia] Temas Avanzados de Sistemas de Energía y Potencia (Abre I-2031 · Conv: IE1118)", "req": "IE2208" },
+
+{ "code": "IE4001", "name": "[Sistemas Digitales] Arquitectura de Computadoras (Abre I-2031 · Conv: IE0321)", "req": "IE2106" },
+{ "code": "IE4002", "name": "[Sistemas Digitales] Diseño y Prueba de Sistemas Digitales (Abre I-2031 · Conv: IE0523)", "req": "IE2002, IE2106" },
+{ "code": "IE4005", "name": "[Sistemas Digitales] Verificación de Sistemas Digitales (Abre II-2031 · Conv: IE0621)", "req": "IE4002" },
+{ "code": "IE2320", "name": "[Sistemas Digitales] Diseño de Software (Abre II-2031 · Conv: IE0417)", "req": "IE2002" },
+{ "code": "IE2328", "name": "[Sistemas Digitales] Temas Avanzados de Sistemas Digitales (Abre I-2031 · Conv: IE1119)", "req": "IE2203" },
+
+{ "code": "IE2309", "name": "[Comunicaciones] Redes de Computadoras (Abre I-2031 · Conv: IE0425)", "req": "IE2109" },
+{ "code": "IE2310", "name": "[Comunicaciones] Antenas y Propagación de Ondas (Abre I-2031 · Conv: IE0407)", "req": "IE2109" },
+{ "code": "IE2321", "name": "[Comunicaciones] Sistemas Móviles (Abre II-2031 · Conv: IE0529)", "req": "IE2209" },
+{ "code": "IE2322", "name": "[Comunicaciones] Internet de las Cosas y Ciberseguridad (Abre II-2031 · No conv.)", "req": "IE2208, IE2209" },
+{ "code": "IE2329", "name": "[Comunicaciones] Temas Avanzados de Telecomunicaciones (Abre I-2031 · Conv: IE1115)", "req": "IE2209" },
+
+{ "code": "IE2311", "name": "[Señales y Datos] Visión por Computador (Abre I-2031 · Conv: IE0449)", "req": "IE2108" },
+{ "code": "IE2312", "name": "[Señales y Datos] Reconocimiento de Patrones (Abre I-2031 · No conv.)", "req": "IE2108, IE2204" },
+{ "code": "IE2323", "name": "[Señales y Datos] Procesamiento de Señales de Audio (Abre II-2031 · No conv.)", "req": "IE2108, IE2204" },
+{ "code": "IE2324", "name": "[Señales y Datos] Procesamiento de Señales Biomédicas (Abre II-2031 · No conv.)", "req": "IE2108" },
+{ "code": "IE2326", "name": "[Señales y Datos] Temas Avanzados de Procesamiento Digital de Señales (Abre I-2031 · Conv: IE1103)", "req": "IE2204" }
+
+
+]
+}
