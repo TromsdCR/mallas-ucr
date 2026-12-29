@@ -1,0 +1,145 @@
+{
+"id": "topografia-plan-01",
+"fileName": "topografia-plan-01.json",
+"careerCode": "420904",
+"version": "Plan 01 (Transición)",
+"status": "transicion",
+"updatedAt": "2026-06-08",
+"institution": "Escuela de Ingeniería Topográfica · Universidad de Costa Rica",
+"title": "Bachillerato y Licenciatura en Ingeniería Topográfica",
+"subtitle": "Código 420904 · Plan 01 · Según Informe Curricular CEA-33-2026 (Actualizado 08-06-2026)",
+"footnotes": [
+"Bachillerato: Aprobar 138 créditos hasta el VIII ciclo y cumplir con 300 horas de Trabajo Comunal Universitario (TCU).",
+"Licenciatura: Aprobar 36 créditos adicionales al Bachillerato (total 174 créditos) y concluir satisfactoriamente el Trabajo Final de Graduación (Tesis, Seminario, Proyecto o Práctica Dirigida).",
+"Equivalencias de requisitos: Activa el botón 'Equivalencias / Transición' arriba para ver los cursos equivalentes aceptados como requisito (ej. MA-1101, MA-0230, GM-0301, FS-0099)."
+],
+"cycles": [
+{
+"roman": "I",
+"courses": [
+{ "code": "EG-I", "name": "Curso Integrado de Humanidades I", "cred": 6, "req": [], "co": [] },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
+{ "code": "MA-0001", "name": "Precálculo", "cred": 0, "req": [], "co": [] },
+{ "code": "GF-0215", "name": "Cartografía Básica", "cred": 3, "req": [], "co": [] },
+{ "code": "IT-1000", "name": "Introducción a la Ingeniería Topográfica", "cred": 2, "req": [], "co": [] },
+{ "code": "IT-1002", "name": "Dibujo Básico para Topografía", "cred": 3, "req": [], "co": ["MA-1110"] },
+{ "code": "MA-1110", "name": "Trigonometría Plana y Esférica", "cred": 3, "req": [], "co": [] }
+]
+},
+{
+"roman": "II",
+"courses": [
+{ "code": "EG-II", "name": "Curso Integrado de Humanidades II", "cred": 6, "req": ["EG-I"], "co": [] },
+{ "code": "EG-", "name": "Curso de Arte", "cred": 2, "req": [], "co": [] },
+{ "code": "IT-1003", "name": "Principios de Topografía", "cred": 3, "req": ["IT-1002", "MA-1110", "GF-0215"], "co": ["IT-1004"] },
+{ "code": "IT-1004", "name": "Práctica de Principios de Topografía", "cred": 2, "req": ["IT-1002", "MA-1110", "GF-0215"], "co": ["IT-1003"] },
+{ "code": "IT-2005", "name": "Legislación para Topografía", "cred": 2, "req": ["IT-1000"], "co": [] },
+{ "code": "MA-1001", "name": "Cálculo I", "cred": 3, "req": ["MA-0001"], "co": [] }
+]
+},
+{
+"roman": "III",
+"courses": [
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
+{ "code": "IT-2002", "name": "Dibujo Topográfico", "cred": 3, "req": ["IT-1003", "IT-1004"], "co": [] },
+{ "code": "IT-2003", "name": "Ajustes e Instrumentos Topográficos", "cred": 3, "req": ["IT-1003", "IT-1004", "MA-1001"], "co": ["IT-2002", "IT-2004"] },
+{ "code": "IT-2004", "name": "Práctica de Ajustes e Instrumentos Top.", "cred": 2, "req": ["IT-1003", "IT-1004", "MA-1001"], "co": ["IT-2003"] },
+{ "code": "FS-0210", "name": "Física General I + Lab. FS-0211", "cred": 4, "req": ["MA-1001"], "co": ["FS-0211"], "equiv": "Req eq: MA-0250/MA-1210/MA-1101" },
+{ "code": "G-0114", "name": "Geología para Topógrafos", "cred": 3, "req": ["IT-1003", "IT-1004"], "co": [], "equiv": "Req eq: GM-0301" }
+]
+},
+{
+"roman": "IV",
+"milestoneAfter": {
+"tag": "50% de créditos + SR-I para matricular TCU (300 horas)",
+"diamond": "TCU*"
+},
+"courses": [
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] },
+{ "code": "IT-3005", "name": "Levantamiento Topográfico de Vías", "cred": 3, "req": ["IT-2003", "IT-2004", "FS-0210"], "co": ["IT-3006"] },
+{ "code": "IT-3006", "name": "Práctica de Levantamiento Top. de Vías", "cred": 2, "req": ["IT-2003", "IT-2004", "FS-0210"], "co": ["IT-3005"] },
+{ "code": "IT-4002", "name": "Principios de Geodesia", "cred": 3, "req": ["IT-2003"], "co": ["IT-3005"] },
+{ "code": "IT-4004", "name": "Levantamiento Catastral", "cred": 3, "req": ["IT-2003", "IT-2004"], "co": ["IT-4002"] },
+{ "code": "MA-1002", "name": "Cálculo II", "cred": 4, "req": ["MA-1001"], "co": [], "equiv": "Req eq: MA-1101" }
+]
+},
+{
+"roman": "V",
+"courses": [
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] },
+{ "code": "IT-3002", "name": "Elementos de Hidrología", "cred": 3, "req": ["MA-1001", "IT-2002", "IT-3005", "IT-3006", "IT-4002"], "co": ["FS-0310"] },
+{ "code": "IT-4005", "name": "Replanteo Topográfico y Const. de Vías", "cred": 3, "req": ["IT-3005", "IT-3006", "IT-4004", "MA-1002"], "co": ["IT-4006"] },
+{ "code": "IT-4006", "name": "Práctica de Replanteo Top. y Const. de Vías", "cred": 2, "req": ["IT-3005", "IT-3006", "IT-4004", "MA-1002"], "co": ["IT-4005"] },
+{ "code": "MA-1004", "name": "Álgebra Lineal", "cred": 3, "req": [], "co": [] },
+{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": ["FS-0210", "MA-1002"], "co": ["FS-0311"], "equiv": "Req eq: MA-0350/MA-2210" }
+]
+},
+{
+"roman": "VI",
+"courses": [
+{ "code": "IT-4003", "name": "Hidrometría", "cred": 3, "req": ["IT-3002", "FS-0210"], "co": [] },
+{ "code": "IT-5001", "name": "Fotogrametría y Fotointerpretación Básica", "cred": 3, "req": ["IT-3005", "IT-3006", "IT-4002"], "co": [] },
+{ "code": "IT-5004", "name": "Ingeniería del Terreno", "cred": 3, "req": ["IT-4005", "IT-4006", "IT-3002"], "co": ["IT-5005"] },
+{ "code": "IT-5005", "name": "Práctica de Ingeniería del Terreno", "cred": 2, "req": ["IT-4005", "IT-4006", "IT-3002"], "co": ["IT-5004"] },
+{ "code": "XS-0217", "name": "Probabilidades e Inferencia Estadística", "cred": 4, "req": ["MA-1004"], "co": [], "equiv": "Req eq: MA-0303/MA-0325/MA-1005" },
+{ "code": "MA-2210", "name": "Ecuaciones Diferenciales Aplicadas", "cred": 3, "req": ["MA-1001"], "co": [], "equiv": "Req eq: MA-0230/MA-0225/MA-1210" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "IT-5003", "name": "Errores y Ajustes Geodésicos", "cred": 3, "req": ["IT-3005", "IT-4002", "MA-1004", "XS-0217"], "co": [] },
+{ "code": "IT-5002", "name": "Urbanismo", "cred": 4, "req": ["IT-5004", "IT-4003"], "co": [] },
+{ "code": "IT-5007", "name": "Administración para Ingeniería Topográfica", "cred": 3, "req": ["IT-4003", "MA-2210"], "co": [] },
+{ "code": "IT-6002", "name": "Fotogrametría y Fotointerpretación Aplicada", "cred": 3, "req": ["IT-5001", "IT-5004"], "co": [] },
+{ "code": "CI-0202", "name": "Principios de Informática", "cred": 4, "req": ["MA-1001"], "co": [], "equiv": "Req eq: MA-1101/MA-0225/MA-0230" }
+]
+},
+{
+"roman": "VIII",
+"milestoneAfter": {
+"tag": "Conclusión de Grado: Bachillerato en Ingeniería Topográfica (138 créditos + 300h TCU)",
+"diamond": "Bach."
+},
+"courses": [
+{ "code": "IT-5006", "name": "Control de Obras e Instrumentación", "cred": 3, "req": ["IT-5003", "IT-5004"], "co": [] },
+{ "code": "IT-6001", "name": "Avalúo y Peritaje de Bienes", "cred": 3, "req": ["IT-5007"], "co": [] },
+{ "code": "IT-6003", "name": "Ingeniería Municipal", "cred": 3, "req": ["IT-5002", "XS-0217"], "co": ["IT-5006"] },
+{ "code": "IT-6004", "name": "Diseño Topográfico de Urbanizaciones", "cred": 4, "req": ["IT-5002", "IT-5003"], "co": ["IT-5006"] },
+{ "code": "FS-0312", "name": "Óptica Geométrica", "cred": 3, "req": ["FS-0310"], "co": [], "equiv": "Req eq: FS-0099" }
+]
+},
+{
+"roman": "IX",
+"courses": [
+{ "code": "IT-7006", "name": "Métodos y Técnicas de Com. e Investigación", "cred": 2, "req": ["XS-0217"], "co": [] },
+{ "code": "IT-7001", "name": "Aplicación de Sistemas CAD", "cred": 4, "req": ["IT-6004", "FS-0312", "CI-0202"], "co": [] },
+{ "code": "IT-7002", "name": "Hidrología Subterránea", "cred": 3, "req": ["IT-6004", "XS-0217"], "co": ["IT-7003"] },
+{ "code": "IT-7003", "name": "Sistemas de Inf. Territorial y Geográfica", "cred": 4, "req": ["IT-6003", "XS-0217"], "co": ["IT-7001"] },
+{ "code": "IT-7004", "name": "Legislación Aplicada", "cred": 3, "req": ["IT-6001"], "co": [] },
+{ "code": "IT-7005", "name": "Catastro Municipal", "cred": 3, "req": ["IT-6003"], "co": [] }
+]
+},
+{
+"roman": "X",
+"milestoneAfter": {
+"tag": "Conclusión de Grado: Licenciatura en Ingeniería Topográfica (174 créditos + TFG)",
+"diamond": "Lic."
+},
+"courses": [
+{ "code": "OPT-", "name": "Optativo", "cred": 3, "req": [], "co": [] },
+{ "code": "IT-8001", "name": "Sistemas de Posicionamiento Global (GPS)", "cred": 4, "req": ["IT-7001"], "co": [] },
+{ "code": "IT-8003", "name": "Fotogrametría Digital", "cred": 4, "req": ["IT-7003", "IT-7001"], "co": ["IT-8001"] },
+{ "code": "IT-8004", "name": "Metodologías de Avalúos de Terrenos y Edif.", "cred": 3, "req": ["IT-7005"], "co": ["IT-8005"] },
+{ "code": "IT-8005", "name": "Geodesia Superior", "cred": 3, "req": ["IT-7005"], "co": [] }
+]
+}
+],
+"emphases": [],
+"optativesTitle": "Lista de Cursos Optativos (Plan 01 · Ingeniería Topográfica)",
+"optatives": [
+{ "code": "IT-8006", "name": "Elementos de Ingeniería Ambiental para Topografía (3 créd.)", "req": "IT-7002" },
+{ "code": "IT-8007", "name": "Taller Diagnóstico y Diseño de Procesos de Capacitación en Ingeniería Topográfica (3 créd.)", "req": "IT-7006" },
+{ "code": "LM-1030", "name": "Estrategias de Lectura en Inglés I (para otras carreras) (4 créd.)", "req": "" }
+]
+}
