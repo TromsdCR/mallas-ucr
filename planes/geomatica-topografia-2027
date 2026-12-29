@@ -1,0 +1,142 @@
+{
+"id": "geomatica-topografia-2027",
+"fileName": "geomatica-topografia-2027.json",
+"careerCode": "420904",
+"version": "Plan 2027",
+"status": "vigente",
+"updatedAt": "2026-12-28",
+"institution": "Escuela de Ingeniería Topográfica (EIT) · Universidad de Costa Rica",
+"title": "Licenciatura en Ingeniería en Geomática y Topografía",
+"subtitle": "Plan de Estudio 2027 · Ciclos I–X + Cursos Optativos",
+"footnotes": [
+"Nota de créditos: El documento oficial indica 170 créditos totales (17 en VII Ciclo). La suma directa de los cursos listados en VII Ciclo es de 15 créditos (168 totales), por lo que el contador automático refleja la suma exacta de las materias mostradas.",
+"TCU: El Trabajo Comunal Universitario (300 horas, 0 créditos) se ubica como requisito en el VII Ciclo.",
+"Optativos: El plan incluye 3 cursos optativos (1 en IX Ciclo y 2 en X Ciclo) a elegir de la lista de optativos GM-2001 a GM-2007."
+],
+"cycles": [
+{
+"roman": "I",
+"courses": [
+{ "code": "EG-1", "name": "Humanidades I", "cred": 6, "req": [], "co": [] },
+{ "code": "EG-", "name": "Actividad Artística", "cred": 2, "req": [], "co": [] },
+{ "code": "MA-0001", "name": "Pre-Cálculo", "cred": 0, "req": [], "co": [] },
+{ "code": "GM-0101", "name": "Introducción a la Ing. en Geomática y Topografía", "cred": 2, "req": [], "co": [] },
+{ "code": "GM-0102", "name": "Dibujo I", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0103", "name": "Sistemas de Coordenadas", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "II",
+"courses": [
+{ "code": "EG-2", "name": "Humanidades II", "cred": 6, "req": ["EG-1"], "co": [] },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
+{ "code": "MA-1001", "name": "Cálculo I", "cred": 3, "req": ["MA-0001"], "co": [] },
+{ "code": "GM-0201", "name": "Sistemas de Información Geográfica", "cred": 3, "req": ["GM-0103"], "co": [] },
+{ "code": "GM-0202", "name": "Dibujo II", "cred": 3, "req": ["GM-0101"], "co": [] }
+]
+},
+{
+"roman": "III",
+"courses": [
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-2"], "co": [] },
+{ "code": "FS-0210", "name": "Física General I + Lab. FS-0211", "cred": 4, "req": [], "co": ["FS-0211"] },
+{ "code": "MA-1002", "name": "Cálculo II", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0301", "name": "Mediciones e Instrumentación", "cred": 4, "req": ["MA-1001"], "co": [] },
+{ "code": "GM-0302", "name": "Catastro I", "cred": 2, "req": ["GM-0101"], "co": [] },
+{ "code": "GM-0303", "name": "Comunicación Técnica", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "IV",
+"courses": [
+{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": [], "co": ["FS-0311"] },
+{ "code": "MA-1004", "name": "Álgebra Lineal", "cred": 3, "req": [], "co": [] },
+{ "code": "CI-0202", "name": "Principios de Informática", "cred": 4, "req": [], "co": [] },
+{ "code": "GM-0401", "name": "Métodos de Medición", "cred": 4, "req": ["MA-1001"], "co": [] },
+{ "code": "G-0114", "name": "Geología", "cred": 3, "req": ["GM-0302"], "co": [] }
+]
+},
+{
+"roman": "V",
+"courses": [
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] },
+{ "code": "XS-0217", "name": "Probabilidad e Inferencia Estadística", "cred": 3, "req": [], "co": [] },
+{ "code": "FS-0312", "name": "Óptica Geométrica", "cred": 1, "req": [], "co": [] },
+{ "code": "MA-2210", "name": "Ecuaciones Diferenciales Aplicadas", "cred": 3, "req": ["MA-1004"], "co": [] },
+{ "code": "GM-0501", "name": "Sistemas de Posicionamiento Satelital", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0502", "name": "Procesamiento de Datos Geoespaciales", "cred": 2, "req": ["GM-0201", "CI-0202"], "co": [] },
+{ "code": "GM-0503", "name": "Teledetección", "cred": 3, "req": [], "co": [] }
+]
+},
+{
+"roman": "VI",
+"courses": [
+{ "code": "GM-0601", "name": "Levantamientos para Obra Civil", "cred": 4, "req": ["GM-0501"], "co": [] },
+{ "code": "GM-0602", "name": "Ajuste", "cred": 3, "req": ["XS-0217"], "co": [] },
+{ "code": "GM-0603", "name": "Catastro II", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0604", "name": "Geodatabases", "cred": 3, "req": ["GM-0502"], "co": [] },
+{ "code": "GM-0605", "name": "Geodesia Geométrica", "cred": 3, "req": ["MA-1002", "MA-1004", "GM-0501"], "co": [] },
+{ "code": "GM-0606", "name": "Gestión de Proyectos", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "VII",
+"milestoneAfter": {
+"tag": "Trabajo Comunal Universitario (300 horas)",
+"diamond": "TCU"
+},
+"courses": [
+{ "code": "GM-0701", "name": "Levantamiento Catastral", "cred": 4, "req": [], "co": [] },
+{ "code": "GM-0702", "name": "Catastro III", "cred": 2, "req": ["GM-0603"], "co": [] },
+{ "code": "GM-0703", "name": "Hidrología", "cred": 3, "req": ["XS-0217", "GM-0502"], "co": [] },
+{ "code": "GM-0704", "name": "Fotogrametría", "cred": 3, "req": ["GM-0502", "GM-0503"], "co": [] },
+{ "code": "GM-0705", "name": "Geodesia Física", "cred": 3, "req": ["MA-2210", "GM-0602"], "co": [] },
+{ "code": "TCU", "name": "Trabajo Comunal Universitario", "cred": 0, "req": [], "co": [] }
+]
+},
+{
+"roman": "VIII",
+"courses": [
+{ "code": "GM-0801", "name": "Replanteo y Control de Obra", "cred": 4, "req": [], "co": [] },
+{ "code": "GM-0802", "name": "Diseño de Vías", "cred": 2, "req": [], "co": [] },
+{ "code": "GM-0803", "name": "Hidrometría e Hidráulica", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0804", "name": "Aplicaciones Geoespaciales", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0805", "name": "Valuación de Bienes Inmuebles", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-0806", "name": "Taller de Investigación", "cred": 2, "req": ["GM-0606"], "co": [] }
+]
+},
+{
+"roman": "IX",
+"courses": [
+{ "code": "GM-0901", "name": "Levantamiento y Modelado Estructural", "cred": 4, "req": [], "co": [] },
+{ "code": "GM-0902", "name": "Estrategias para el Ordenamiento Territorial", "cred": 2, "req": [], "co": [] },
+{ "code": "GM-0903", "name": "Hidráulica Urbana", "cred": 3, "req": ["GM-0803"], "co": [] },
+{ "code": "GM-0904", "name": "Auscultación de Obra", "cred": 3, "req": ["GM-0801", "GM-0705"], "co": [] },
+{ "code": "GM-0905", "name": "Optativo I", "cred": 3, "req": [], "co": [] }
+]
+},
+{
+"roman": "X",
+"courses": [
+{ "code": "GM-1001", "name": "Ordenamiento Territorial", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-1002", "name": "Gestión Municipal del Territorio", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-1003", "name": "Diseño de Proyectos de Urbanización", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-1004", "name": "Administración de Empresas", "cred": 2, "req": ["GM-0606", "GM-0901"], "co": [] },
+{ "code": "GM-1005", "name": "Optativo II", "cred": 3, "req": [], "co": [] },
+{ "code": "GM-1006", "name": "Optativo III", "cred": 3, "req": [], "co": [] }
+]
+}
+],
+"emphases": [],
+"optativesTitle": "Cursos Optativos (Licenciatura en Ingeniería en Geomática y Topografía · 3 créditos c/u)",
+"optatives": [
+{ "code": "GM-2001", "name": "Valuación de Bienes Inmuebles II", "req": "GM-0805" },
+{ "code": "GM-2002", "name": "Tecnologías de Observación Aérea Aplicada", "req": "GM-0704" },
+{ "code": "GM-2003", "name": "Captura y Gestión de Datos Geoespaciales en Entornos BIM", "req": "GM-0901" },
+{ "code": "GM-2004", "name": "Tópicos de Ordenamiento Territorial", "req": "GM-0902" },
+{ "code": "GM-2005", "name": "Aprendizaje Automático de Computadoras", "req": "GM-0603" },
+{ "code": "GM-2006", "name": "Catastro IV", "req": "GM-0702" },
+{ "code": "GM-2007", "name": "Fundamentos de Procesos e Infraestructura Costera", "req": "GM-0803" }
+]
+}
