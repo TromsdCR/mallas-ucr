@@ -14,6 +14,8 @@
   <title>Mallas Curriculares Interactivas · por Troms</title>
   <!-- Tailwind CSS para la interfaz del portal y modales -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- PDF.js para leer la Guía de Horarios (PDF) directamente en el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -592,6 +594,42 @@
     body.is-admin.edit-mode .edit-only-block {
       display: block;
     }
+
+    /* Botón de aprobar ciclo completo (solo en modo Aprobados) */
+    body:not(.progress-mode) .progress-only {
+      display: none !important;
+    }
+    .cycle-approve-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      margin-top: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-family: "Inter", sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cycle-approve-btn:hover {
+      border-color: #10b981;
+      color: #047857;
+      background: #ecfdf5;
+    }
+    .cycle-approve-btn.is-complete {
+      background: #10b981;
+      border-color: #059669;
+      color: #ffffff;
+    }
+    .cycle-approve-btn.is-complete:hover {
+      background: #059669;
+    }
+
     .add-course-btn {
       display: none;
       width: 100%;
@@ -687,6 +725,11 @@
         font-size: 11px;
         font-weight: 600;
         opacity: 0.85;
+      }
+      .cycle-approve-btn {
+        margin-top: 0;
+        margin-left: 4px;
+        padding: 1px 7px;
       }
       .cycle-credits {
         order: 2;
@@ -919,7 +962,7 @@
       <!-- Modo de vista / clic -->
       <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto min-w-0">
         <span class="hidden sm:inline text-xs font-bold text-slate-600 uppercase tracking-wide">Vista / Modo:</span>
-        <div class="grid grid-cols-3 sm:inline-flex w-full sm:w-auto rounded-lg bg-slate-100 p-0.5 border border-slate-200">
+        <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg bg-slate-100 p-0.5 border border-slate-200 gap-0.5 sm:gap-0">
           <button id="modeDepsBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold bg-white text-slate-900 shadow-sm transition text-center">
             Requisitos
           </button>
@@ -928,6 +971,9 @@
           </button>
           <button id="modeHistoryBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition text-center">
             Historial / Pond.
+          </button>
+          <button id="modePlannerBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition text-center">
+            Matrícula y Horario
           </button>
         </div>
 
@@ -960,6 +1006,11 @@
         <div class="w-28 h-2 bg-slate-200 rounded-full overflow-hidden">
           <div id="progressBarFill" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%"></div>
         </div>
+        <select id="bulkApproveSelect"
+          class="text-xs border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold rounded-lg px-2.5 py-1 cursor-pointer hover:bg-emerald-100 transition"
+          title="Marca como aprobados todos los cursos desde el Ciclo I hasta el ciclo elegido">
+          <option value="">Aprobar hasta ciclo...</option>
+        </select>
         <button id="btnClearProgress" class="text-slate-500 hover:text-red-600 underline text-xs">Reiniciar</button>
       </div>
     </div>
@@ -1019,6 +1070,11 @@
        APARTADO: MI HISTORIAL ACADÉMICO Y CALCULADORA DE PONDERADO (UCR)
        ========================================================================= -->
   <section id="historyContainer" class="hidden no-print plan-only max-w-[1240px] w-full mx-auto px-4 flex-1"></section>
+
+  <!-- =========================================================================
+       APARTADO: PLANIFICADOR DE MATRÍCULA Y HORARIOS (Sin choques y por grupos)
+       ========================================================================= -->
+  <section id="plannerContainer" class="hidden no-print plan-only max-w-[1240px] w-full mx-auto px-4 flex-1"></section>
 
   <!-- =========================================================================
        PIE DE PÁGINA LEGAL Y CRÉDITOS (No se imprime)
@@ -1098,6 +1154,107 @@
       <div class="flex justify-end gap-2">
         <button onclick="closeModal('modalAddHistoryCourse')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
         <button id="btnSaveHistoryCourse" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Agregar al Ciclo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: AGREGAR / EDITAR GRUPO Y HORARIO DE UN CURSO EN EL PLANIFICADOR
+       ========================================================================= -->
+  <div id="modalAddPlannerGroup" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 id="modalGroupTitle" class="text-base font-bold text-slate-900">Agregar Grupo y Horario</h3>
+        <button onclick="closeModal('modalAddPlannerGroup')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-3 mb-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">N.º de Grupo *</label>
+          <input id="pgNumber" type="text" placeholder="Ej. 01" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm font-bold uppercase" />
+        </div>
+        <div class="col-span-2">
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Docente / Aula (Opcional)</label>
+          <input id="pgProf" type="text" placeholder="Ej. Prof. Ramírez · Aula 204" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm" />
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <label class="text-xs font-bold text-slate-800">Bloques de Horario (Días y Horas) *</label>
+          <button type="button" onclick="addGroupSlotRow()" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold transition">
+            + Otro horario
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-500 mb-2">
+          Marca los días (<strong>L</strong>unes, <strong>K</strong>=Martes, <strong>M</strong>iércoles, <strong>J</strong>ueves, <strong>V</strong>iernes, <strong>S</strong>ábado) y el rango de horas. Si un grupo tiene dos horarios distintos (ej. Lunes 8-10 y Jueves 13-15), usa <em>+ Otro horario</em>.
+        </p>
+        <div id="pgSlotsContainer" class="space-y-2.5"></div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+        <button onclick="closeModal('modalAddPlannerGroup')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cancelar</button>
+        <button id="btnSavePlannerGroup" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Guardar Grupo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: IMPORTAR GUÍA DE HORARIOS (PDF DE LA UCR O TEXTO)
+       ========================================================================= -->
+  <div id="modalImportSchedulePDF" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Importar Guía de Horarios (PDF / eMatrícula)</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Sube el PDF de la Guía de Horarios y detectaremos automáticamente los cursos que puedes matricular con todos sus grupos.</p>
+        </div>
+        <button onclick="closeModal('modalImportSchedulePDF')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <!-- Filtro de cursos a importar -->
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+        <label for="pdfImportScope" class="font-bold text-slate-700">¿Qué cursos cargar?</label>
+        <select id="pdfImportScope" class="border border-slate-300 rounded-lg px-2.5 py-1.5 bg-white font-semibold text-slate-800 text-xs">
+          <option value="eligible">Solo cursos que puedo matricular (y los de mi borrador)</option>
+          <option value="all_plan">Todos los cursos de esta carrera presentes en el PDF</option>
+        </select>
+      </div>
+
+      <!-- Zona de carga de PDF -->
+      <label for="schedulePdfInput"
+        class="block border-2 border-dashed border-blue-300 hover:border-blue-500 bg-blue-50/50 hover:bg-blue-50 rounded-2xl p-5 text-center cursor-pointer transition mb-3">
+        <div class="text-sm font-extrabold text-blue-900">📄 Haz clic aquí para seleccionar el PDF de la Guía de Horarios</div>
+        <div class="text-[11px] text-blue-700 mt-1">Se procesa 100% en tu navegador (ningún archivo se sube a servidores externos).</div>
+        <input id="schedulePdfInput" type="file" accept=".pdf" class="hidden" />
+      </label>
+
+      <div id="pdfParseStatus" class="hidden mb-3 px-3 py-2 rounded-xl text-xs font-semibold"></div>
+
+      <!-- Opción alternativa: pegar texto directo desde eMatrícula o el PDF -->
+      <details class="mb-4 bg-slate-50 border border-slate-200 rounded-xl p-3">
+        <summary class="text-xs font-bold text-slate-700 cursor-pointer select-none">
+          ¿Prefieres copiar y pegar el texto de la Guía de Horarios? (Opcional)
+        </summary>
+        <div class="mt-2.5 space-y-2">
+          <textarea id="scheduleTextInput" rows="4"
+            placeholder="Pega aquí las líneas de cursos, grupos y horarios (ej. IE0209 ... 001 L, J 08:00 a 09:50)..."
+            class="w-full border border-slate-300 rounded-lg p-2.5 text-xs font-mono bg-white"></textarea>
+          <button id="btnParseScheduleText" type="button"
+            class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+            Analizar texto pegado
+          </button>
+        </div>
+      </details>
+
+      <!-- Vista previa de cursos y grupos detectados -->
+      <div id="pdfParsedPreview" class="hidden space-y-2 mb-4"></div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-200">
+        <button onclick="closeModal('modalImportSchedulePDF')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cerrar</button>
+        <button id="btnApplyParsedSchedule" type="button" class="hidden px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+          Cargar cursos y grupos seleccionados
+        </button>
       </div>
     </div>
   </div>
@@ -1658,6 +1815,7 @@
     const STORAGE_KEY = "mallas_ucr_portal_v1";
     const PROGRESS_KEY = "mallas_ucr_progress_v1";
     const HISTORY_KEY = "mallas_ucr_history_v1";
+    const PLANNER_KEY = "mallas_ucr_planner_v1";
     const EXTERNAL_INDEX_URL = "./planes/indice.json";
     const EXTERNAL_PLAN_DIR = "./planes/";
     const LEGACY_CATALOG_URL = "./planes.json";
@@ -1669,10 +1827,16 @@
     let homeSearchQuery = "";
     let isAdminMode = false;
     let isEditMode = false;
-    let clickMode = "deps"; // "deps" | "progress" | "history"
+    let clickMode = "deps"; // "deps" | "progress" | "history" | "planner"
     let activeSelectedCode = null;
     let passedMap = {}; // { planId: [code1, code2] }
     let historyMap = {}; // { planId: [ { id, term: 'I'|'II'|'III', year: 2026, courses: [...] } ] }
+    let plannerMap = {}; // { planId: { assumeEnrolledPassed: true, selectedCourses: [...] } }
+    let plannerValidCombos = [];
+    let plannerComboIndex = 0;
+    let editingGroupTarget = null; // { courseCode, groupId }
+    let lastParsedScheduleLines = [];
+    let lastParsedScheduleCourses = [];
     let activeHistoryCycleId = null;
     let editingCourseTarget = null; // { scope: 'common'|'emphasis', enfIdx, cycIdx, courseIdx }
     let searchStatusFilter = "all"; // "all" | "vigente" | "transicion" | "historico"
@@ -1770,10 +1934,13 @@
         passedMap = rawProg ? JSON.parse(rawProg) : {};
         const rawHist = localStorage.getItem(HISTORY_KEY);
         historyMap = rawHist ? JSON.parse(rawHist) : {};
+        const rawPlan = localStorage.getItem(PLANNER_KEY);
+        plannerMap = rawPlan ? JSON.parse(rawPlan) : {};
       } catch (e) {
         plans = structuredClone(DEFAULT_PLANS);
         passedMap = {};
         historyMap = {};
+        plannerMap = {};
       }
       activePlanId = plans[0].id;
     }
@@ -1877,6 +2044,12 @@
       } catch (e) {}
     }
 
+    function savePlanner() {
+      try {
+        localStorage.setItem(PLANNER_KEY, JSON.stringify(plannerMap));
+      } catch (e) {}
+    }
+
     function getActivePlan() {
       return plans.find(p => p.id === activePlanId) || plans[0];
     }
@@ -1963,6 +2136,23 @@
 
     function sumCredits(courses) {
       return (courses || []).reduce((acc, c) => acc + (Number(c.cred) || 0), 0);
+    }
+
+    /**
+     * Devuelve todas las siglas individuales de un ciclo, separando teoría y
+     * laboratorio en cursos divididos para poder aprobar/desmarcar el bloque completo.
+     */
+    function getCycleCourseCodes(cycle) {
+      const codes = [];
+      (cycle.courses || []).forEach(c => {
+        const splitInfo = parseSplitCourse(c);
+        if (splitInfo) {
+          codes.push(splitInfo.mainCode, splitInfo.labCode);
+        } else if (c.code) {
+          codes.push(c.code);
+        }
+      });
+      return codes;
     }
 
     /**
@@ -2128,11 +2318,18 @@
     function buildCycleRowHTML(cycle, scope, enfIdx, cycIdx, statusSets) {
       const cycleCredits = sumCredits(cycle.courses);
       const cols = Math.max(cycle.courses.length + (isAdminMode && isEditMode ? 1 : 0), 5);
+      const cycleCodes = getCycleCourseCodes(cycle);
+      const isCycleComplete = cycleCodes.length > 0 && cycleCodes.every(code => statusSets.passed.has(code));
 
       let html = `
         <div class="cycle-row">
           <div class="cycle-roman">
             <div>${cycle.roman}</div>
+            <button type="button" onclick="toggleCyclePassed('${scope}', ${enfIdx}, ${cycIdx})"
+              class="progress-only no-print cycle-approve-btn ${isCycleComplete ? "is-complete" : ""}"
+              title="${isCycleComplete ? `Desmarcar todo el Ciclo ${cycle.roman}` : `Marcar todo el Ciclo ${cycle.roman} como aprobado`}">
+              ${isCycleComplete ? "✓ Listo" : "✓ Todo"}
+            </button>
             ${(isAdminMode && isEditMode) ? `
             <button type="button" onclick="deleteCycle('${scope}', ${enfIdx}, ${cycIdx})"
               class="edit-only mx-auto mt-1 text-[10px] text-red-500 hover:text-red-700 font-sans font-bold"
@@ -2705,6 +2902,8 @@
       updateProgressUI();
       if (clickMode === "history") {
         renderHistoryView();
+      } else if (clickMode === "planner") {
+        renderPlannerView();
       }
     }
 
@@ -3145,6 +3344,1071 @@
     }
 
     /* =========================================================================
+       4C. PLANIFICADOR DE MATRÍCULA Y HORARIOS (Por grupos y sin choques)
+       ========================================================================= */
+    const PLANNER_DAYS = [
+      { key: "L", label: "Lunes", short: "L" },
+      { key: "K", label: "Martes", short: "K" },
+      { key: "M", label: "Miércoles", short: "M" },
+      { key: "J", label: "Jueves", short: "J" },
+      { key: "V", label: "Viernes", short: "V" },
+      { key: "S", label: "Sábado", short: "S" }
+    ];
+
+    const PLANNER_COLORS = [
+      { bg: "bg-blue-100", border: "border-blue-400", text: "text-blue-900", dot: "bg-blue-500" },
+      { bg: "bg-emerald-100", border: "border-emerald-400", text: "text-emerald-900", dot: "bg-emerald-500" },
+      { bg: "bg-violet-100", border: "border-violet-400", text: "text-violet-900", dot: "bg-violet-500" },
+      { bg: "bg-amber-100", border: "border-amber-400", text: "text-amber-900", dot: "bg-amber-500" },
+      { bg: "bg-rose-100", border: "border-rose-400", text: "text-rose-900", dot: "bg-rose-500" },
+      { bg: "bg-cyan-100", border: "border-cyan-400", text: "text-cyan-900", dot: "bg-cyan-500" },
+      { bg: "bg-fuchsia-100", border: "border-fuchsia-400", text: "text-fuchsia-900", dot: "bg-fuchsia-500" },
+      { bg: "bg-lime-100", border: "border-lime-400", text: "text-lime-900", dot: "bg-lime-500" }
+    ];
+
+    function getPlannerState(planId) {
+      if (!plannerMap[planId]) {
+        plannerMap[planId] = {
+          assumeEnrolledPassed: true,
+          selectedCourses: []
+        };
+      }
+      return plannerMap[planId];
+    }
+
+    /**
+     * Determina los cursos disponibles para matricular en el próximo semestre
+     * a partir de los aprobados y (opcionalmente) asumiendo aprobados los que están en curso.
+     */
+    function getEligibleCoursesForPlanner(plan, assumeEnrolledPassed) {
+      const statusSets = getCourseStatusSets(plan.id);
+      const effectivePassed = new Set(statusSets.passed);
+      if (assumeEnrolledPassed) {
+        statusSets.enrolled.forEach(c => effectivePassed.add(c));
+      }
+
+      const lookup = buildCourseLookupMap();
+      const enfSel = document.getElementById("enfasisFilter");
+      const selectedEnfId = (plan.emphases && plan.emphases.length > 0 && enfSel) ? (enfSel.value || "all") : "all";
+      const cyclesToScan = [];
+
+      (plan.cycles || []).forEach(cyc => cyclesToScan.push({ label: `Ciclo ${cyc.roman}`, cyc }));
+      if (plan.emphases && plan.emphases.length > 0) {
+        plan.emphases.forEach(enf => {
+          if (selectedEnfId === "all" || selectedEnfId === enf.id) {
+            (enf.cycles || []).forEach(cyc => cyclesToScan.push({ label: `Ciclo ${cyc.roman}`, cyc }));
+          }
+        });
+      }
+
+      const eligible = [];
+      const seen = new Set();
+
+      const evaluateCandidate = (code, name, cred, reqs, cos, cycleLabel) => {
+        if (!code || seen.has(code)) return;
+        seen.add(code);
+        if (effectivePassed.has(code)) return;
+
+        let missingCount = 0;
+        let unlockedByEnrolled = false;
+
+        (reqs || []).forEach(reqCode => {
+          const entry = lookup.get(reqCode);
+          if (entry && entry.isSplit) {
+            if (!effectivePassed.has(entry.mainCode) || !effectivePassed.has(entry.labCode)) {
+              missingCount++;
+            } else if (!statusSets.passed.has(entry.mainCode) || !statusSets.passed.has(entry.labCode)) {
+              unlockedByEnrolled = true;
+            }
+          } else {
+            if (!effectivePassed.has(reqCode)) {
+              missingCount++;
+            } else if (!statusSets.passed.has(reqCode)) {
+              unlockedByEnrolled = true;
+            }
+          }
+        });
+
+        if (missingCount === 0) {
+          eligible.push({
+            code,
+            name,
+            cred: Number(cred) || 0,
+            co: cos || [],
+            cycleLabel,
+            isRetry: statusSets.failed.has(code),
+            isCurrentlyEnrolled: statusSets.enrolled.has(code),
+            unlockedByEnrolled
+          });
+        }
+      };
+
+      cyclesToScan.forEach(({ label, cyc }) => {
+        (cyc.courses || []).forEach(c => {
+          const splitInfo = parseSplitCourse(c);
+          if (splitInfo) {
+            evaluateCandidate(splitInfo.mainCode, splitInfo.mainName, splitInfo.mainCred, c.req, [splitInfo.labCode], label);
+            evaluateCandidate(splitInfo.labCode, splitInfo.labName, splitInfo.labCred, c.req, [splitInfo.mainCode], label);
+          } else {
+            evaluateCandidate(c.code, c.name, c.cred, c.req, c.co, label);
+          }
+        });
+      });
+
+      return eligible;
+    }
+
+    function slotsOverlap(s1, s2) {
+      if (!s1 || !s2) return false;
+      const shareDay = (s1.days || []).some(d => (s2.days || []).includes(d));
+      if (!shareDay) return false;
+      return Number(s1.start) < Number(s2.end) && Number(s2.start) < Number(s1.end);
+    }
+
+    function groupsClash(g1, g2) {
+      if (!g1 || !g2) return false;
+      return (g1.slots || []).some(s1 => (g2.slots || []).some(s2 => slotsOverlap(s1, s2)));
+    }
+
+    function formatSlotSummary(slots) {
+      return (slots || []).map(s => {
+        const dStr = (s.days || []).join("-");
+        const st = String(s.start).padStart(2, "0") + ":00";
+        const en = String(s.end).padStart(2, "0") + ":00";
+        return `${dStr} ${st}-${en}`;
+      }).join(" · ");
+    }
+
+    /**
+     * Evalúa si un grupo candidato choca con alguno de los grupos actualmente activos
+     * en los demás cursos del planificador.
+     */
+    function getGroupClashes(state, courseCode, candidateGroup) {
+      const clashes = [];
+      (state.selectedCourses || []).forEach(sc => {
+        if (sc.code === courseCode || !sc.activeGroupId) return;
+        const activeGrp = (sc.groups || []).find(g => g.id === sc.activeGroupId);
+        if (activeGrp && groupsClash(candidateGroup, activeGrp)) {
+          clashes.push(`${sc.code} (G${activeGrp.number})`);
+        }
+      });
+      return clashes;
+    }
+
+    function toggleAssumeEnrolledPassed(checked) {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      state.assumeEnrolledPassed = checked;
+      savePlanner();
+      renderPlannerView();
+    }
+
+    function addCourseToPlanner(code, name, cred) {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const normCode = (code || "").trim().toUpperCase();
+      if (!normCode) return;
+      if (state.selectedCourses.some(c => c.code === normCode)) {
+        showToast(`${normCode} ya está en tu borrador de matrícula.`);
+        return;
+      }
+      state.selectedCourses.push({
+        code: normCode,
+        name: name || normCode,
+        cred: Number(cred) || 0,
+        activeGroupId: null,
+        groups: []
+      });
+      plannerValidCombos = [];
+      savePlanner();
+      renderPlannerView();
+      showToast(`${normCode} agregado a tu matrícula. Ahora puedes agregarle grupos.`);
+    }
+
+    function addAnyCourseFromSelect() {
+      const sel = document.getElementById("plannerAnyCourseSelect");
+      if (!sel || sel.value === "") return;
+      const plan = getActivePlan();
+      const allCourses = getAllCoursesOfPlan(plan);
+      const picked = allCourses[Number(sel.value)];
+      if (!picked) return;
+      addCourseToPlanner(picked.code, picked.name, picked.cred);
+    }
+
+    function removeCourseFromPlanner(code) {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      state.selectedCourses = state.selectedCourses.filter(c => c.code !== code);
+      plannerValidCombos = [];
+      savePlanner();
+      renderPlannerView();
+    }
+
+    function selectPlannerGroup(courseCode, groupId) {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const course = state.selectedCourses.find(c => c.code === courseCode);
+      if (!course) return;
+      course.activeGroupId = (course.activeGroupId === groupId) ? null : groupId;
+      savePlanner();
+      renderPlannerView();
+    }
+
+    function deletePlannerGroup(courseCode, groupId) {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const course = state.selectedCourses.find(c => c.code === courseCode);
+      if (!course) return;
+      course.groups = course.groups.filter(g => g.id !== groupId);
+      if (course.activeGroupId === groupId) course.activeGroupId = null;
+      plannerValidCombos = [];
+      savePlanner();
+      renderPlannerView();
+      showToast("Grupo eliminado.");
+    }
+
+    function buildHourOptionsHTML(selectedVal, minH, maxH) {
+      let opts = "";
+      for (let h = minH; h <= maxH; h++) {
+        const label = `${String(h).padStart(2, "0")}:00`;
+        opts += `<option value="${h}" ${Number(selectedVal) === h ? "selected" : ""}>${label}</option>`;
+      }
+      return opts;
+    }
+
+    function addGroupSlotRow(initialSlot = null) {
+      const container = document.getElementById("pgSlotsContainer");
+      const slot = initialSlot || { days: ["L", "J"], start: 8, end: 10 };
+      const row = document.createElement("div");
+      row.className = "pg-slot-row bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2";
+      row.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${PLANNER_DAYS.map(d => `
+              <label class="cursor-pointer select-none">
+                <input type="checkbox" value="${d.key}" class="pg-day-chk hidden peer" ${(slot.days || []).includes(d.key) ? "checked" : ""} />
+                <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-slate-300 bg-white text-xs font-bold text-slate-700 peer-checked:bg-slate-900 peer-checked:text-white peer-checked:border-slate-900 transition">
+                  ${d.short}
+                </span>
+              </label>
+            `).join("")}
+          </div>
+          <button type="button" onclick="this.closest('.pg-slot-row').remove()" class="text-slate-400 hover:text-red-600 text-xs font-bold px-1.5" title="Quitar bloque">✕</button>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Hora inicio</label>
+            <select class="pg-start w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
+              ${buildHourOptionsHTML(slot.start, 7, 21)}
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Hora fin</label>
+            <select class="pg-end w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white font-semibold">
+              ${buildHourOptionsHTML(slot.end, 8, 22)}
+            </select>
+          </div>
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function openAddGroupModal(courseCode, groupId = null) {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const course = state.selectedCourses.find(c => c.code === courseCode);
+      if (!course) return;
+
+      editingGroupTarget = { courseCode, groupId };
+      const existing = groupId ? (course.groups || []).find(g => g.id === groupId) : null;
+      const nextNum = String((course.groups || []).length + 1).padStart(2, "0");
+
+      document.getElementById("modalGroupTitle").textContent = existing
+        ? `Editar Grupo ${existing.number} · ${course.code}`
+        : `Agregar Grupo · ${course.code} (${course.name})`;
+
+      document.getElementById("pgNumber").value = existing ? existing.number : nextNum;
+      document.getElementById("pgProf").value = existing ? (existing.prof || "") : "";
+
+      const container = document.getElementById("pgSlotsContainer");
+      container.innerHTML = "";
+      if (existing && existing.slots && existing.slots.length > 0) {
+        existing.slots.forEach(s => addGroupSlotRow(s));
+      } else {
+        addGroupSlotRow({ days: ["L", "J"], start: 8, end: 10 });
+      }
+
+      openModal("modalAddPlannerGroup");
+    }
+
+    /**
+     * Genera automáticamente todas las combinaciones de grupos libres de choques
+     * para los cursos que tengan al menos un grupo registrado.
+     */
+    function generateClashFreeSchedules() {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const coursesWithGroups = (state.selectedCourses || []).filter(c => (c.groups || []).length > 0);
+
+      if (coursesWithGroups.length === 0) {
+        showToast("Agrega al menos un grupo a tus cursos antes de generar combinaciones.");
+        return;
+      }
+
+      const validCombos = [];
+      const MAX_COMBOS = 60;
+
+      const backtrack = (idx, chosen) => {
+        if (validCombos.length >= MAX_COMBOS) return;
+        if (idx === coursesWithGroups.length) {
+          validCombos.push(chosen.map(item => ({ code: item.code, groupId: item.group.id })));
+          return;
+        }
+        const course = coursesWithGroups[idx];
+        for (const grp of course.groups) {
+          const hasClash = chosen.some(prev => groupsClash(prev.group, grp));
+          if (!hasClash) {
+            chosen.push({ code: course.code, group: grp });
+            backtrack(idx + 1, chosen);
+            chosen.pop();
+          }
+        }
+      };
+
+      backtrack(0, []);
+      plannerValidCombos = validCombos;
+      plannerComboIndex = 0;
+
+      if (validCombos.length === 0) {
+        showToast("No se encontró ninguna combinación sin choques entre los grupos ingresados.");
+        renderPlannerView();
+        return;
+      }
+
+      applyPlannerCombo(0);
+      showToast(`¡Se encontraron ${validCombos.length}${validCombos.length >= MAX_COMBOS ? "+" : ""} horarios sin choques!`);
+    }
+
+    function applyPlannerCombo(index) {
+      if (!plannerValidCombos.length) return;
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      plannerComboIndex = (index + plannerValidCombos.length) % plannerValidCombos.length;
+      const combo = plannerValidCombos[plannerComboIndex];
+
+      combo.forEach(item => {
+        const course = state.selectedCourses.find(c => c.code === item.code);
+        if (course) course.activeGroupId = item.groupId;
+      });
+
+      savePlanner();
+      renderPlannerView();
+    }
+
+    function copyEnrollmentSummary() {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      if (!state.selectedCourses.length) {
+        showToast("No hay cursos en tu borrador de matrícula.");
+        return;
+      }
+      const totalCred = state.selectedCourses.reduce((a, c) => a + (Number(c.cred) || 0), 0);
+      const lines = [
+        `Planificación de Matrícula — ${plan.title}`,
+        `Total: ${totalCred} créditos (${state.selectedCourses.length} cursos)`,
+        "----------------------------------------"
+      ];
+      state.selectedCourses.forEach(sc => {
+        const grp = (sc.groups || []).find(g => g.id === sc.activeGroupId);
+        if (grp) {
+          lines.push(`• ${sc.code} ${sc.name} (${sc.cred} créd.) — Grupo ${grp.number} | ${formatSlotSummary(grp.slots)}${grp.prof ? " | " + grp.prof : ""}`);
+        } else {
+          lines.push(`• ${sc.code} ${sc.name} (${sc.cred} créd.) — Sin grupo asignado`);
+        }
+      });
+
+      const ta = document.createElement("textarea");
+      ta.value = lines.join("\n");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Resumen de matrícula y grupos copiado al portapapeles.");
+      } catch (e) {
+        showToast("No se pudo copiar automáticamente.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * Normaliza una sigla quitando guiones y espacios (ej. "IE-0209" -> "IE0209")
+     * para empatar sin fallos los códigos del plan con los de la Guía de Horarios UCR.
+     */
+    function normalizeCodeKey(code) {
+      return (code || "").toUpperCase().replace(/[\s-]+/g, "").trim();
+    }
+
+    /**
+     * Extrae todos los bloques de días y horas presentes en una línea de la Guía de Horarios.
+     * Soporta formatos UCR como "L, J 08:00 a 09:50", "K-V 10:00-11:50", "L 13 a 15:50",
+     * redondeando los minutos finales >= 30 (ej. :50) a la hora completa siguiente.
+     */
+    function extractSlotsFromLine(rawLine) {
+      const slots = [];
+      if (!rawLine) return slots;
+
+      const line = rawLine
+        .replace(/\bLunes\b/gi, "L")
+        .replace(/\bMartes\b/gi, "K")
+        .replace(/\bMi[eé]rcoles\b/gi, "M")
+        .replace(/\bJueves\b/gi, "J")
+        .replace(/\bViernes\b/gi, "V")
+        .replace(/\bS[aá]bado\b/gi, "S");
+
+      const regex = /(?:^|[\s(;|])((?:[LKMJVS](?=$|[\s,:\/\-]))(?:\s*(?:,|\/|-|y|\s)\s*[LKMJVS](?=$|[\s,:\/\-]))*)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*(?:a|-|–|—|hasta)\s*(\d{1,2})(?::(\d{2}))?/gi;
+      let match;
+
+      while ((match = regex.exec(line)) !== null) {
+        const daysStr = match[1].toUpperCase();
+        const startH = parseInt(match[2], 10);
+        const endH = parseInt(match[4], 10);
+        const endM = match[5] ? parseInt(match[5], 10) : 0;
+        const normalizedEnd = endM >= 30 ? endH + 1 : endH;
+
+        if (isNaN(startH) || isNaN(normalizedEnd)) continue;
+        if (startH < 6 || startH > 21 || normalizedEnd <= startH || normalizedEnd > 23) continue;
+
+        const days = Array.from(new Set(daysStr.match(/[LKMJVS]/g) || []));
+        if (days.length === 0) continue;
+
+        slots.push({ days, start: startH, end: normalizedEnd });
+      }
+
+      return slots;
+    }
+
+    /**
+     * Extrae el texto de un PDF de Guía de Horarios preservando las filas horizontales
+     * según las coordenadas Y/X de cada elemento de texto.
+     */
+    async function extractTextLinesFromPDF(file, onProgress) {
+      if (typeof pdfjsLib === "undefined") {
+        throw new Error("La librería PDF.js no pudo cargarse. Verifica tu conexión a internet o usa la opción de pegar texto.");
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      const arrayBuffer = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+      const allLines = [];
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
+        if (onProgress) onProgress(pageNum, pdf.numPages);
+        const page = await pdf.getPage(pageNum);
+        const textContent = await page.getTextContent();
+
+        // Agrupar fragmentos por fila (tolerancia de ~4px en Y)
+        const rows = [];
+        for (const item of textContent.items) {
+          const str = (item.str || "").trim();
+          if (!str) continue;
+          const x = item.transform[4];
+          const y = item.transform[5];
+
+          let row = rows.find(r => Math.abs(r.y - y) <= 4);
+          if (!row) {
+            row = { y, items: [] };
+            rows.push(row);
+          }
+          row.items.push({ x, str });
+        }
+
+        // Ordenar de arriba hacia abajo y de izquierda a derecha
+        rows.sort((a, b) => b.y - a.y);
+        for (const r of rows) {
+          r.items.sort((a, b) => a.x - b.x);
+          const lineText = r.items.map(i => i.str).join(" ").replace(/\s+/g, " ").trim();
+          if (lineText) allLines.push(lineText);
+        }
+      }
+
+      return allLines;
+    }
+
+    /**
+     * Analiza líneas de texto de una Guía de Horarios UCR y extrae los cursos
+     * (filtrados por elegibles o por todo el plan) junto con sus grupos y bloques horarios.
+     */
+    function parseUcrScheduleText(lines, scope = "eligible") {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const eligible = getEligibleCoursesForPlanner(plan, state.assumeEnrolledPassed);
+      const allPlanCourses = getAllCoursesOfPlan(plan);
+
+      const allowedMap = new Map();
+      if (scope === "eligible") {
+        eligible.forEach(c => allowedMap.set(normalizeCodeKey(c.code), { ...c, isEligible: true }));
+        (state.selectedCourses || []).forEach(c => {
+          const k = normalizeCodeKey(c.code);
+          if (!allowedMap.has(k)) allowedMap.set(k, { code: c.code, name: c.name, cred: c.cred, isEligible: true });
+        });
+      } else {
+        const eligSet = new Set(eligible.map(c => normalizeCodeKey(c.code)));
+        allPlanCourses.forEach(c => {
+          const k = normalizeCodeKey(c.code);
+          if (!allowedMap.has(k)) {
+            allowedMap.set(k, { code: c.code, name: c.name, cred: c.cred, isEligible: eligSet.has(k) });
+          }
+        });
+      }
+
+      const detectedByCode = new Map(); // normCode -> { courseInfo, groupsMap: Map(groupNum -> { number, prof, slots }) }
+      let currentAllowedKey = null;
+      let currentGroupObj = null;
+
+      const courseCodeRegex = /\b([A-Z]{1,4})[-\s]?(\d{4})\b|\b(EG-?I{1,2}|SR-?I{1,2})\b/i;
+
+      for (const rawLine of lines) {
+        const line = (rawLine || "").trim();
+        if (!line) continue;
+
+        // Ignorar líneas que solo listan requisitos o correquisitos
+        if (/^(?:req(?:uisito)?s?|correq(?:uisito)?s?)\s*[:.]/i.test(line)) continue;
+
+        let workingLine = line;
+
+        // 1. Detectar si inicia un nuevo curso (sigla al inicio o en línea sin horarios)
+        const codeMatch = line.match(courseCodeRegex);
+        if (codeMatch) {
+          const matchIdx = codeMatch.index || 0;
+          const rawCode = codeMatch[3] ? codeMatch[3] : `${codeMatch[1]}${codeMatch[2]}`;
+          const normKey = normalizeCodeKey(rawCode);
+          const isLineHeader = matchIdx <= 12 || allowedMap.has(normKey);
+
+          if (isLineHeader) {
+            if (allowedMap.has(normKey)) {
+              currentAllowedKey = normKey;
+              currentGroupObj = null;
+              if (!detectedByCode.has(normKey)) {
+                detectedByCode.set(normKey, {
+                  course: allowedMap.get(normKey),
+                  groupsMap: new Map()
+                });
+              }
+              workingLine = line.slice(matchIdx + codeMatch[0].length).trim();
+            } else if (matchIdx <= 6) {
+              // Empezó otro curso distinto que no corresponde al filtro: cerrar el curso actual
+              currentAllowedKey = null;
+              currentGroupObj = null;
+              continue;
+            }
+          }
+        }
+
+        if (!currentAllowedKey) continue;
+
+        // 2. Detectar número de grupo (explícito "Grupo 001" / "G01" o numérico al inicio de fila "001 ...")
+        let foundGroupNum = null;
+        const explicitGrp = workingLine.match(/\b(?:Grupo|Gr\.?|Grp\.?|G-?)\s*0*(\d{1,3})\b/i);
+        if (explicitGrp) {
+          foundGroupNum = String(parseInt(explicitGrp[1], 10)).padStart(2, "0");
+        } else {
+          const leadingGrp = workingLine.match(/^0*(\d{1,3})(?=\s+(?![:0-9]{2,5}\b))/);
+          if (leadingGrp) {
+            const rawNumToken = workingLine.match(/^(\d{1,3})\b/)[1];
+            const numVal = parseInt(leadingGrp[1], 10);
+            // En UCR los grupos suelen ser 001, 01, 02... (evitar años o créditos sueltos sin horario)
+            if ((rawNumToken.length >= 2 || extractSlotsFromLine(workingLine).length > 0) && numVal >= 1 && numVal <= 999) {
+              foundGroupNum = String(numVal).padStart(2, "0");
+              workingLine = workingLine.slice(rawNumToken.length).trim();
+            }
+          }
+        }
+
+        const entry = detectedByCode.get(currentAllowedKey);
+        if (foundGroupNum) {
+          if (!entry.groupsMap.has(foundGroupNum)) {
+            entry.groupsMap.set(foundGroupNum, {
+              number: foundGroupNum,
+              prof: "",
+              slots: []
+            });
+          }
+          currentGroupObj = entry.groupsMap.get(foundGroupNum);
+        }
+
+        // 3. Extraer bloques de horario en esta línea
+        const slots = extractSlotsFromLine(workingLine);
+        if (slots.length > 0) {
+          if (!currentGroupObj) {
+            const fallbackNum = "01";
+            if (!entry.groupsMap.has(fallbackNum)) {
+              entry.groupsMap.set(fallbackNum, { number: fallbackNum, prof: "", slots: [] });
+            }
+            currentGroupObj = entry.groupsMap.get(fallbackNum);
+          }
+
+          slots.forEach(s => {
+            const already = currentGroupObj.slots.some(ex =>
+              ex.start === s.start && ex.end === s.end && ex.days.join(",") === s.days.join(",")
+            );
+            if (!already) currentGroupObj.slots.push(s);
+          });
+        }
+      }
+
+      // Filtrar solo los cursos que efectivamente tienen al menos un grupo con horario válido
+      const results = [];
+      detectedByCode.forEach(({ course, groupsMap }) => {
+        const validGroups = Array.from(groupsMap.values()).filter(g => g.slots.length > 0);
+        if (validGroups.length > 0) {
+          results.push({
+            code: course.code,
+            name: course.name,
+            cred: course.cred,
+            isEligible: course.isEligible,
+            groups: validGroups
+          });
+        }
+      });
+
+      return results;
+    }
+
+    function openImportScheduleModal() {
+      lastParsedScheduleLines = [];
+      lastParsedScheduleCourses = [];
+      document.getElementById("schedulePdfInput").value = "";
+      document.getElementById("scheduleTextInput").value = "";
+      const statusEl = document.getElementById("pdfParseStatus");
+      statusEl.classList.add("hidden");
+      statusEl.textContent = "";
+      const previewEl = document.getElementById("pdfParsedPreview");
+      previewEl.classList.add("hidden");
+      previewEl.innerHTML = "";
+      document.getElementById("btnApplyParsedSchedule").classList.add("hidden");
+      openModal("modalImportSchedulePDF");
+    }
+
+    function renderParsedSchedulePreview() {
+      const scope = document.getElementById("pdfImportScope").value;
+      const results = parseUcrScheduleText(lastParsedScheduleLines, scope);
+      lastParsedScheduleCourses = results;
+
+      const statusEl = document.getElementById("pdfParseStatus");
+      const previewEl = document.getElementById("pdfParsedPreview");
+      const applyBtn = document.getElementById("btnApplyParsedSchedule");
+
+      if (results.length === 0) {
+        statusEl.className = "mb-3 px-3 py-2 rounded-xl text-xs font-semibold bg-amber-50 border border-amber-200 text-amber-900";
+        statusEl.textContent = scope === "eligible"
+          ? "No se encontraron cursos elegibles con horario en este archivo. Prueba cambiar el filtro arriba a 'Todos los cursos de esta carrera' o verifica tus materias aprobadas."
+          : "No se detectaron cursos de esta carrera con horarios reconocibles en el texto. Verifica que el PDF sea una Guía de Horarios con texto seleccionable (no escaneado como imagen).";
+        statusEl.classList.remove("hidden");
+        previewEl.classList.add("hidden");
+        applyBtn.classList.add("hidden");
+        return;
+      }
+
+      const totalGroups = results.reduce((a, r) => a + r.groups.length, 0);
+      statusEl.className = "mb-3 px-3 py-2 rounded-xl text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-900";
+      statusEl.textContent = `✓ Se detectaron ${results.length} ${results.length === 1 ? "curso" : "cursos"} y ${totalGroups} ${totalGroups === 1 ? "grupo" : "grupos"} con horario listo para cargar.`;
+      statusEl.classList.remove("hidden");
+
+      previewEl.innerHTML = `
+        <div class="flex items-center justify-between text-[11px] font-bold text-slate-600 px-1">
+          <span>Selecciona los cursos que deseas cargar al planificador:</span>
+          <button type="button" onclick="document.querySelectorAll('.pdf-course-chk').forEach(c => c.checked = true)" class="text-blue-600 hover:underline">Marcar todos</button>
+        </div>
+        <div class="space-y-2 max-h-[300px] overflow-y-auto pr-1">
+          ${results.map((r, idx) => `
+            <label class="flex items-start gap-2.5 p-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:bg-slate-50 cursor-pointer">
+              <input type="checkbox" class="pdf-course-chk mt-0.5 rounded border-slate-300 text-emerald-600" value="${idx}" checked />
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="font-mono text-xs font-extrabold text-slate-900">${r.code}</span>
+                  <span class="text-xs font-semibold text-slate-800">${r.name}</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-700">${r.cred} cr.</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-800">${r.groups.length} ${r.groups.length === 1 ? "grupo" : "grupos"}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 mt-1.5">
+                  ${r.groups.map(g => `
+                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+                      <strong>G${g.number}:</strong> ${formatSlotSummary(g.slots)}
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            </label>
+          `).join("")}
+        </div>
+      `;
+      previewEl.classList.remove("hidden");
+      applyBtn.classList.remove("hidden");
+    }
+
+    function applyParsedScheduleToPlanner() {
+      const checkedIdxs = Array.from(document.querySelectorAll(".pdf-course-chk:checked")).map(el => Number(el.value));
+      if (checkedIdxs.length === 0) {
+        showToast("Selecciona al menos un curso para cargar.");
+        return;
+      }
+
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      let addedCourses = 0;
+      let addedGroups = 0;
+
+      checkedIdxs.forEach(idx => {
+        const parsed = lastParsedScheduleCourses[idx];
+        if (!parsed) return;
+
+        let targetCourse = state.selectedCourses.find(c => normalizeCodeKey(c.code) === normalizeCodeKey(parsed.code));
+        if (!targetCourse) {
+          targetCourse = {
+            code: parsed.code,
+            name: parsed.name,
+            cred: parsed.cred,
+            activeGroupId: null,
+            groups: []
+          };
+          state.selectedCourses.push(targetCourse);
+          addedCourses++;
+        }
+
+        parsed.groups.forEach(g => {
+          const exists = targetCourse.groups.some(ex => ex.number === g.number);
+          if (!exists) {
+            const newGrp = {
+              id: `grp_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+              number: g.number,
+              prof: g.prof || "",
+              slots: g.slots
+            };
+            targetCourse.groups.push(newGrp);
+            addedGroups++;
+            if (!targetCourse.activeGroupId && getGroupClashes(state, targetCourse.code, newGrp).length === 0) {
+              targetCourse.activeGroupId = newGrp.id;
+            }
+          }
+        });
+      });
+
+      plannerValidCombos = [];
+      savePlanner();
+      closeModal("modalImportSchedulePDF");
+      renderPlannerView();
+      showToast(`¡Listo! Se cargaron ${addedCourses} cursos y ${addedGroups} grupos. Ahora prueba "✨ Generar horarios sin choques".`);
+    }
+
+    function renderPlannerView() {
+      const plan = getActivePlan();
+      const container = document.getElementById("plannerContainer");
+      if (!plan || !container) return;
+
+      const state = getPlannerState(plan.id);
+      const statusSets = getCourseStatusSets(plan.id);
+      const eligibleCourses = getEligibleCoursesForPlanner(plan, state.assumeEnrolledPassed);
+      const selectedCodesSet = new Set((state.selectedCourses || []).map(c => c.code));
+      const allCoursesOfPlan = getAllCoursesOfPlan(plan);
+
+      const totalPlannedCreds = (state.selectedCourses || []).reduce((a, c) => a + (Number(c.cred) || 0), 0);
+
+      // Construir mapa de celdas ocupadas para la cuadrícula semanal (L-S, 07:00-21:00)
+      const cellMap = {}; // "L_8" => [ { code, name, groupNum, prof, color, start, end } ]
+      let minHour = 7;
+      let maxHour = 21;
+      let totalClashSlots = 0;
+
+      (state.selectedCourses || []).forEach((sc, cIdx) => {
+        if (!sc.activeGroupId) return;
+        const grp = (sc.groups || []).find(g => g.id === sc.activeGroupId);
+        if (!grp) return;
+        const color = PLANNER_COLORS[cIdx % PLANNER_COLORS.length];
+        (grp.slots || []).forEach(slot => {
+          const st = Math.max(7, Number(slot.start) || 7);
+          const en = Math.min(22, Number(slot.end) || st + 1);
+          if (st < minHour) minHour = st;
+          if (en > maxHour) maxHour = en;
+          (slot.days || []).forEach(day => {
+            for (let h = st; h < en; h++) {
+              const key = `${day}_${h}`;
+              if (!cellMap[key]) cellMap[key] = [];
+              cellMap[key].push({
+                code: sc.code,
+                name: sc.name,
+                groupNum: grp.number,
+                prof: grp.prof || "",
+                color,
+                isFirstHour: h === st
+              });
+            }
+          });
+        });
+      });
+
+      Object.values(cellMap).forEach(entries => {
+        if (entries.length > 1) totalClashSlots++;
+      });
+
+      // Determinar rango de horas visible (por defecto 7 a 21 para que se vea cómodo)
+      const startHourGrid = 7;
+      const endHourGrid = Math.max(20, maxHour);
+
+      let scheduleRowsHTML = "";
+      for (let h = startHourGrid; h < endHourGrid; h++) {
+        const hourLabel = `${String(h).padStart(2, "0")}:00`;
+        scheduleRowsHTML += `
+          <tr class="border-b border-slate-100">
+            <td class="py-1.5 px-2 text-[10px] font-mono font-bold text-slate-500 bg-slate-50/70 border-r border-slate-200 whitespace-nowrap align-top w-14">
+              ${hourLabel}
+            </td>
+            ${PLANNER_DAYS.map(d => {
+              const entries = cellMap[`${d.key}_${h}`] || [];
+              if (entries.length === 0) {
+                return `<td class="p-0.5 border-r border-slate-100 h-10 align-top"></td>`;
+              }
+              if (entries.length > 1) {
+                return `
+                  <td class="p-0.5 border-r border-slate-100 align-top bg-red-50">
+                    <div class="rounded-md bg-red-600 text-white px-1.5 py-1 text-[10px] leading-tight shadow-xs">
+                      <div class="font-extrabold">⚠ CHOQUE</div>
+                      ${entries.map(e => `<div class="truncate">${e.code} (G${e.groupNum})</div>`).join("")}
+                    </div>
+                  </td>
+                `;
+              }
+              const e = entries[0];
+              return `
+                <td class="p-0.5 border-r border-slate-100 align-top">
+                  <div class="rounded-md ${e.color.bg} border ${e.color.border} ${e.color.text} px-1.5 py-1 text-[10px] leading-tight h-full">
+                    <div class="font-extrabold truncate">${e.code} <span class="font-bold opacity-80">G${e.groupNum}</span></div>
+                    ${e.isFirstHour ? `<div class="truncate text-[9px] opacity-90">${e.name}</div>` : ""}
+                  </div>
+                </td>
+              `;
+            }).join("")}
+          </tr>
+        `;
+      }
+
+      // Lista de cursos elegibles para el próximo semestre
+      const eligibleHTML = eligibleCourses.length === 0
+        ? `<div class="text-xs text-slate-500 py-4 text-center">No hay cursos disponibles nuevos con el estado actual (o ya aprobaste toda la malla).</div>`
+        : eligibleCourses.map(c => {
+            const alreadyAdded = selectedCodesSet.has(c.code);
+            return `
+              <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${alreadyAdded ? "bg-emerald-50/70 border-emerald-200" : "bg-white border-slate-200 hover:border-slate-300"} transition">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="font-mono text-xs font-extrabold text-slate-900">${c.code}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${c.cycleLabel} · ${c.cred} cr.</span>
+                    ${c.isRetry ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700">Por repetir</span>` : ""}
+                    ${c.unlockedByEnrolled ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700" title="Disponible asumiendo que apruebas tus cursos en curso">Si pasas en curso</span>` : ""}
+                  </div>
+                  <div class="text-xs text-slate-700 font-medium truncate mt-0.5">${c.name}</div>
+                  ${c.co && c.co.length ? `<div class="text-[10px] text-blue-700 font-semibold mt-0.5">CO: ${c.co.join(", ")}</div>` : ""}
+                </div>
+                ${alreadyAdded
+                  ? `<span class="text-[11px] font-bold text-emerald-700 shrink-0 px-2">✓ En lista</span>`
+                  : `<button type="button" onclick="addCourseToPlanner('${c.code}', '${c.name.replace(/'/g, "\\'")}', ${c.cred})"
+                      class="shrink-0 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-blue-600 text-white text-[11px] font-bold transition">
+                      + Planear
+                    </button>`}
+              </div>
+            `;
+          }).join("");
+
+      // Lista de cursos en el borrador de matrícula con sus grupos y detección de choques
+      const selectedCoursesHTML = (state.selectedCourses || []).length === 0
+        ? `
+          <div class="bg-slate-50 border border-dashed border-slate-300 rounded-2xl p-6 text-center text-xs text-slate-500">
+            <strong class="block text-slate-700 mb-1">Tu borrador de matrícula está vacío</strong>
+            Haz clic en <strong>+ Planear</strong> en los cursos disponibles a la izquierda y luego agrega los grupos (G01, G02...) que ofrece tu escuela.
+          </div>
+        `
+        : state.selectedCourses.map((sc, cIdx) => {
+            const color = PLANNER_COLORS[cIdx % PLANNER_COLORS.length];
+            const groupsHTML = (sc.groups || []).length === 0
+              ? `<p class="text-[11px] text-slate-400 italic mt-2">Sin grupos aún. Agrega los horarios disponibles de este curso para revisar choques.</p>`
+              : `<div class="mt-2.5 space-y-1.5">
+                  ${sc.groups.map(grp => {
+                    const isActive = sc.activeGroupId === grp.id;
+                    const clashes = getGroupClashes(state, sc.code, grp);
+                    const hasClash = clashes.length > 0;
+                    return `
+                      <div class="flex flex-wrap items-center justify-between gap-2 p-2 rounded-xl border transition ${
+                        isActive
+                          ? (hasClash ? "bg-red-50 border-red-400 ring-1 ring-red-300" : `${color.bg} ${color.border} ring-1 ring-slate-300`)
+                          : (hasClash ? "bg-slate-50 border-red-200 opacity-85" : "bg-white border-slate-200 hover:border-slate-400")
+                      }">
+                        <button type="button" onclick="selectPlannerGroup('${sc.code}', '${grp.id}')" class="flex-1 text-left min-w-0">
+                          <div class="flex flex-wrap items-center gap-1.5">
+                            <span class="inline-flex items-center justify-center w-4 h-4 rounded-full border text-[10px] font-bold ${isActive ? "bg-slate-900 border-slate-900 text-white" : "border-slate-400 bg-white text-transparent"}">✓</span>
+                            <span class="text-xs font-extrabold text-slate-900">Grupo ${grp.number}</span>
+                            ${hasClash
+                              ? `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700 border border-red-200">⚠ Choque: ${clashes.join(", ")}</span>`
+                              : `<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 border border-emerald-200">✓ Compatible</span>`}
+                          </div>
+                          <div class="text-[11px] font-semibold text-slate-700 mt-0.5">${formatSlotSummary(grp.slots)}</div>
+                          ${grp.prof ? `<div class="text-[10px] text-slate-500">${grp.prof}</div>` : ""}
+                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                          <button type="button" onclick="openAddGroupModal('${sc.code}', '${grp.id}')" class="px-2 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-[10px] font-semibold text-slate-600" title="Editar grupo">Editar</button>
+                          <button type="button" onclick="deletePlannerGroup('${sc.code}', '${grp.id}')" class="px-1.5 py-1 rounded-md text-slate-400 hover:text-red-600 text-xs font-bold" title="Eliminar grupo">✕</button>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>`;
+
+            return `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3.5 shadow-xs">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full ${color.dot} shrink-0"></span>
+                    <div class="min-w-0">
+                      <div class="text-xs font-extrabold text-slate-900 truncate">${sc.code} · ${sc.name}</div>
+                      <div class="text-[11px] text-slate-500 font-medium">${sc.cred} créditos · ${(sc.groups || []).length} ${(sc.groups || []).length === 1 ? "grupo" : "grupos"}</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" onclick="openAddGroupModal('${sc.code}')"
+                      class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold transition">
+                      + Grupo
+                    </button>
+                    <button type="button" onclick="removeCourseFromPlanner('${sc.code}')"
+                      class="px-1.5 py-1 rounded-lg text-slate-400 hover:text-red-600 text-xs font-bold" title="Quitar curso del borrador">✕</button>
+                  </div>
+                </div>
+                ${groupsHTML}
+              </div>
+            `;
+          }).join("");
+
+      const comboBarHTML = plannerValidCombos.length > 0
+        ? `
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50 border border-emerald-200 rounded-xl px-3.5 py-2 text-xs text-emerald-900 mb-3">
+            <span class="font-bold">✨ Horario sin choques: Opción ${plannerComboIndex + 1} de ${plannerValidCombos.length}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="applyPlannerCombo(${plannerComboIndex - 1})" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 font-bold">← Anterior</button>
+              <button type="button" onclick="applyPlannerCombo(${plannerComboIndex + 1})" class="px-2.5 py-1 rounded-lg bg-white border border-emerald-300 hover:bg-emerald-100 font-bold">Siguiente →</button>
+            </div>
+          </div>
+        `
+        : "";
+
+      container.innerHTML = `
+        <!-- Encabezado y controles globales del Planificador -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm mb-5">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-200 pb-4 mb-4">
+            <div>
+              <h2 class="text-lg font-extrabold text-slate-900">Planificador de Matrícula y Horarios</h2>
+              <p class="text-xs text-slate-600 mt-0.5">
+                Selecciona los cursos que deseas llevar el próximo semestre, ingresa los distintos grupos disponibles y elige tu horario sin choques.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="openImportScheduleModal()"
+                class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition">
+                📄 Subir Guía de Horarios (PDF)
+              </button>
+              <button type="button" onclick="generateClashFreeSchedules()"
+                class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-xs transition">
+                ✨ Generar horarios sin choques
+              </button>
+              <button type="button" onclick="copyEnrollmentSummary()"
+                class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+                Copiar resumen de grupos
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+            <label class="inline-flex items-center gap-2 cursor-pointer bg-blue-50 border border-blue-200 text-blue-900 px-3 py-2 rounded-xl font-semibold">
+              <input type="checkbox" ${state.assumeEnrolledPassed ? "checked" : ""} onchange="toggleAssumeEnrolledPassed(this.checked)" class="rounded border-blue-300 text-blue-600" />
+              <span>Asumir que aprobaré mis cursos matriculados actuales (${statusSets.enrolled.size})</span>
+            </label>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <span class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 font-bold text-slate-800">
+                Planeados: ${state.selectedCourses.length} cursos · ${totalPlannedCreds} créditos
+              </span>
+              <span class="px-3 py-1.5 rounded-xl border font-bold ${totalClashSlots > 0 ? "bg-red-50 border-red-200 text-red-700" : "bg-emerald-50 border-emerald-200 text-emerald-700"}">
+                ${totalClashSlots > 0 ? `⚠ ${totalClashSlots} bloque(s) con choque` : "✓ Sin choques de horario"}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cuerpo principal: Columna izquierda (Cursos y Grupos) + Columna derecha (Horario Visual) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Columna Izquierda: Cursos disponibles + Borrador con grupos -->
+          <div class="lg:col-span-5 space-y-5">
+            <!-- Borrador de matrícula y selector de grupos -->
+            <div>
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">
+                1. Tus cursos a matricular y sus grupos (${state.selectedCourses.length})
+              </h3>
+              <div class="space-y-3">
+                ${selectedCoursesHTML}
+              </div>
+            </div>
+
+            <!-- Cursos elegibles según requisitos -->
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                  2. Cursos disponibles según tu avance (${eligibleCourses.length})
+                </h3>
+              </div>
+              <div class="space-y-2 max-h-[380px] overflow-y-auto pr-1">
+                ${eligibleHTML}
+              </div>
+
+              <!-- Agregar otro curso manualmente (optativa o levantamiento) -->
+              <div class="mt-3 pt-3 border-t border-slate-200">
+                <label class="block text-[11px] font-bold text-slate-600 mb-1">¿Llevarás una optativa o curso con levantamiento?</label>
+                <div class="flex gap-1.5">
+                  <select id="plannerAnyCourseSelect" class="flex-1 min-w-0 text-xs border border-slate-300 rounded-lg px-2 py-1.5 bg-white">
+                    <option value="">Elegir cualquier curso del plan...</option>
+                    ${allCoursesOfPlan.map((c, idx) => `<option value="${idx}">[${c.code}] ${c.name} (${c.cred} cr.)</option>`).join("")}
+                  </select>
+                  <button type="button" onclick="addAnyCourseFromSelect()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold shrink-0">
+                    + Añadir
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Horario Semanal Interactivo -->
+          <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-extrabold text-slate-900">Horario Semanal (Lunes a Sábado)</h3>
+              <span class="text-[11px] text-slate-500">Haz clic en cualquier grupo a la izquierda para probarlo aquí</span>
+            </div>
+            ${comboBarHTML}
+            <div class="overflow-x-auto">
+              <table class="w-full border-collapse min-w-[540px] table-fixed">
+                <thead>
+                  <tr class="bg-slate-900 text-white text-[11px] font-bold">
+                    <th class="py-2 px-2 text-left rounded-tl-lg w-14">Hora</th>
+                    ${PLANNER_DAYS.map((d, i) => `<th class="py-2 px-1 text-center ${i === PLANNER_DAYS.length - 1 ? "rounded-tr-lg" : ""}">${d.label}</th>`).join("")}
+                  </tr>
+                </thead>
+                <tbody>
+                  ${scheduleRowsHTML}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
        4. INTERACTIVIDAD: REQUISITOS, PROGRESO Y EDICIÓN
        ========================================================================= */
     function clearHighlights() {
@@ -3280,6 +4544,68 @@
       renderActivePlan();
     }
 
+    /**
+     * Marca o desmarca como aprobados todos los cursos de un ciclo completo
+     * (incluyendo teoría y laboratorio de cursos divididos) con un solo clic.
+     */
+    function toggleCyclePassed(scope, enfIdx, cycIdx) {
+      const plan = getActivePlan();
+      const cycles = getCycleArray(plan, scope, enfIdx);
+      const cycle = cycles && cycles[cycIdx];
+      if (!cycle) return;
+
+      const codes = getCycleCourseCodes(cycle);
+      if (codes.length === 0) return;
+
+      if (!passedMap[plan.id]) passedMap[plan.id] = [];
+      const currentSet = new Set(passedMap[plan.id]);
+      const allPassed = codes.every(code => currentSet.has(code));
+
+      if (allPassed) {
+        codes.forEach(code => currentSet.delete(code));
+        showToast(`Ciclo ${cycle.roman} desmarcado.`);
+      } else {
+        codes.forEach(code => currentSet.add(code));
+        showToast(`Todo el Ciclo ${cycle.roman} marcado como aprobado.`);
+      }
+
+      passedMap[plan.id] = Array.from(currentSet);
+      saveProgress();
+      clearHighlights();
+      renderActivePlan();
+    }
+
+    /**
+     * Marca como aprobados todos los ciclos desde el Ciclo I hasta el ciclo seleccionado
+     * (útil para estudiantes avanzados que tienen varios bloques completos aprobados).
+     */
+    function approveUpToCycle(targetIdx) {
+      const plan = getActivePlan();
+      const enfSel = document.getElementById("enfasisFilter");
+      const selectedEnfId = (plan.emphases && plan.emphases.length > 0 && enfSel) ? (enfSel.value || "all") : "all";
+      const selectedEnfObj = selectedEnfId !== "all"
+        ? (plan.emphases || []).find(e => e.id === selectedEnfId)
+        : null;
+      const activeCycles = [
+        ...(plan.cycles || []),
+        ...(selectedEnfObj ? (selectedEnfObj.cycles || []) : [])
+      ];
+
+      if (targetIdx < 0 || targetIdx >= activeCycles.length) return;
+      if (!passedMap[plan.id]) passedMap[plan.id] = [];
+      const currentSet = new Set(passedMap[plan.id]);
+
+      for (let i = 0; i <= targetIdx; i++) {
+        getCycleCourseCodes(activeCycles[i]).forEach(code => currentSet.add(code));
+      }
+
+      passedMap[plan.id] = Array.from(currentSet);
+      saveProgress();
+      clearHighlights();
+      renderActivePlan();
+      showToast(`Aprobados todos los cursos hasta el Ciclo ${activeCycles[targetIdx].roman}.`);
+    }
+
     function updateProgressUI() {
       const plan = getActivePlan();
       const statusSets = getCourseStatusSets(plan.id);
@@ -3303,6 +4629,13 @@
       const pct = totalCred > 0 ? Math.round((passedCred / totalCred) * 100) : 0;
       document.getElementById("progressText").textContent = `${passedCred} / ${totalCred} créditos (${pct}%)`;
       document.getElementById("progressBarFill").style.width = `${pct}%`;
+
+      // Actualizar opciones del selector rápido "Aprobar hasta ciclo..."
+      const bulkSel = document.getElementById("bulkApproveSelect");
+      if (bulkSel) {
+        bulkSel.innerHTML = `<option value="">Aprobar hasta ciclo...</option>` +
+          activeCycles.map((cyc, idx) => `<option value="${idx}">Hasta Ciclo ${cyc.roman}</option>`).join("");
+      }
     }
 
     /**
@@ -3509,6 +4842,9 @@
     .credits-col-title { text-align: center; font-size: 11px; font-weight: 700; color: #374151; }
     .cycle-row { padding: 6px 0 10px; }
     .cycle-roman { font-family: Georgia, serif; font-size: 16px; font-weight: 700; text-align: center; align-self: end; padding-bottom: 24px; }
+    .cyc-chk-btn { display: none; margin-top: 4px; padding: 2px 6px; border-radius: 999px; font-family: sans-serif; font-size: 10px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
+    .cyc-chk-btn.done { background: #10b981; border-color: #059669; color: #fff; }
+    body.prog-mode .cyc-chk-btn { display: inline-block; }
     .cycle-courses { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 10px; align-items: end; }
     .cycle-credits { text-align: center; font-size: 15px; font-weight: 700; align-self: end; padding-bottom: 24px; }
     .course-slot { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; min-width: 0; }
@@ -3601,48 +4937,48 @@
   </footer>
   <script>
     const PLAN = ${safeJson};
-    const PROG_KEY = "malla_prog_" + (PLAN.id || "local");
-    let mode = "deps", activeCode = null;
-    let passed = new Set(JSON.parse(localStorage.getItem(PROG_KEY) || "[]"));
-    const sum = arr => (arr||[]).reduce((a,c)=>a+(Number(c.cred)||0),0);
-    const fmt = (arr,n=2) => { const r=[]; for(let i=0;i<arr.length;i+=n) r.push(arr.slice(i,i+n).join(", ")); return r; };
-    const arrow = '<svg class="elbow-arrow" viewBox="0 0 14 18"><path d="M 0 3 L 8 3 L 8 13" fill="none" stroke="#111827" stroke-width="1.5"/><polygon points="4.5,11 11.5,11 8,17.5" fill="#111827"/></svg>';
-    function splitLab(c){
-      if(c.lab && c.lab.code){ const lc=Number(c.lab.cred)||1; return {mc:c.code,mn:c.name,mcr:Math.max(0,(Number(c.cred)||0)-lc),lc:c.lab.code,ln:c.lab.name||('Lab. '+c.name),lcr:lc}; }
-      const m=(c.name||'').match(/^(.+?)\\s*\\+\\s*Lab\\.?\\s+([A-Z]{1,4}-?\\d{3,4})$/i);
-      if(!m) return null;
-      const tot=Number(c.cred)||0, lcr=tot>1?1:0;
-      return {mc:c.code,mn:m[1].trim(),mcr:Math.max(0,tot-lcr),lc:m[2].trim().toUpperCase(),ln:'Lab. '+m[1].trim(),lcr:lcr};
-    }
-    function courseHTML(c){
-      const r=c.req||[], co=c.co||[], has=r.length||co.length;
-      const reqBlk = has ? '<div class="req-block"><div class="req-inner"><div class="req-text-stack">' +
-        fmt(r).map(l=>'<span>'+l+'</span>').join("") +
-        fmt(co).map(l=>'<span class="co-badge">CO: '+l+'</span>').join("") +
-        (c.equiv ? '<span class="equiv-note">'+c.equiv+'</span>' : '') + '</div>'+arrow+'</div></div>' : (c.equiv ? '<div class="req-block"><span class="equiv-note">'+c.equiv+'</span></div>' : '<div class="req-block"></div>');
-      const isP = passed.has(c.code);
-      const sp = splitLab(c);
-      let outerCls = '', outerChk = '', body = '';
-      if (sp) {
-        const mp = passed.has(sp.mc), lp = passed.has(sp.lc);
-        if (mp && lp) outerCls = 'is-passed';
-        body = '<div class="course-split-top '+(mp?'is-passed':'')+'" data-part-code="'+sp.mc+'">'+(mp?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+sp.mc+'</div><div class="course-name">'+sp.mn+'</div><div class="course-cred">('+sp.mcr+')</div></div><div class="course-split-bottom '+(lp?'is-passed':'')+'" data-part-code="'+sp.lc+'">'+(lp?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+sp.lc+'</div><div class="course-name">'+sp.ln+'</div><div class="course-cred">('+sp.lcr+')</div></div>';
-      } else {
-        const isP = passed.has(c.code);
-        outerCls = isP ? 'is-passed' : '';
-        outerChk = isP ? '<span class="passed-check">✓</span>' : '';
-        body = '<div class="course-code">'+c.code+'</div><div class="course-name">'+c.name+'</div><div class="course-cred">('+c.cred+')</div>';
-      }
-      return '<div class="course-slot">'+reqBlk+'<div class="course-pill '+outerCls+' '+(sp?'is-split':'')+'" data-code="'+c.code+'" data-name="'+c.name+'" data-req="'+r.join(",")+'" data-co="'+co.join(",")+'">'+outerChk+body+'</div></div>';
-    }
-    function cycHTML(cyc){
+    function cycHTML(cyc, scope, eIdx, cIdx){
       const cols = Math.max((cyc.courses||[]).length, 5);
-      let h = '<div class="cycle-row"><div class="cycle-roman">'+cyc.roman+'</div><div class="cycle-courses" style="--cols:'+cols+'">'+(cyc.courses||[]).map(courseHTML).join("")+'</div><div class="cycle-credits">'+sum(cyc.courses)+'</div></div>';
+      const codes = [];
+      (cyc.courses||[]).forEach(c => { const sp = splitLab(c); if(sp) codes.push(sp.mc, sp.lc); else if(c.code) codes.push(c.code); });
+      const done = codes.length > 0 && codes.every(cd => passed.has(cd));
+      let h = '<div class="cycle-row"><div class="cycle-roman"><div>'+cyc.roman+'</div><button type="button" class="cyc-chk-btn no-print '+(done?'done':'')+'" onclick="toggleCyc(\\''+scope+'\\','+eIdx+','+cIdx+')">'+(done?'✓ Listo':'✓ Todo')+'</button></div><div class="cycle-courses" style="--cols:'+cols+'">'+(cyc.courses||[]).map(courseHTML).join("")+'</div><div class="cycle-credits">'+sum(cyc.courses)+'</div></div>';
       if(cyc.milestoneAfter) h += '<div class="milestone-divider"><div class="dashed-line-wrap"><div class="dashed-line"></div><span class="milestone-tag">'+cyc.milestoneAfter.tag+'</span><div class="dashed-line"></div></div><div class="diamond-cell"><div class="diamond-box"><span class="diamond-label">'+cyc.milestoneAfter.diamond+'</span></div></div></div>';
       return h;
     }
+    function toggleCyc(scope, eIdx, cIdx){
+      const cyc = scope === "common" ? (PLAN.cycles||[])[cIdx] : ((PLAN.emphases||[])[eIdx]?.cycles||[])[cIdx];
+      if(!cyc) return;
+      const codes = [];
+      (cyc.courses||[]).forEach(c => { const sp = splitLab(c); if(sp) codes.push(sp.mc, sp.lc); else if(c.code) codes.push(c.code); });
+      const all = codes.every(cd => passed.has(cd));
+      codes.forEach(cd => all ? passed.delete(cd) : passed.add(cd));
+      localStorage.setItem(PROG_KEY, JSON.stringify([...passed]));
+      clearHL(); render();
+    }
     function render(){
-      const tot = (PLAN.cycles||[]).reduce((a,c)=>a+sum(c.courses),0);
+      const selEnf = document.getElementById("enfSel").value || "all";
+      const totCommon = (PLAN.cycles||[]).reduce((a,c)=>a+sum(c.courses),0);
+      const enfObj = selEnf !== "all" ? (PLAN.emphases||[]).find(e=>e.id===selEnf) : null;
+      const totEnf = enfObj ? (enfObj.cycles||[]).reduce((a,c)=>a+sum(c.courses),0) : 0;
+      const activeCycles = [...(PLAN.cycles||[]), ...(enfObj ? (enfObj.cycles||[]) : [])];
+      const totCred = totCommon + totEnf;
+      let earned = 0;
+      activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ if(passed.has(sp.mc)) earned+=sp.mcr; if(passed.has(sp.lc)) earned+=sp.lcr; } else if(passed.has(c.code)) earned+=(Number(c.cred)||0); }));
+      document.getElementById("progLbl").textContent = earned+" / "+totCred+" créd. ("+(totCred?Math.round(earned/totCred*100):0)+"%)";
+      let html = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>'+PLAN.title+'</h1><div class="meta">'+(PLAN.subtitle?'<span>'+PLAN.subtitle+'</span>':'')+'<span><strong>Créditos:</strong> '+totCred+'</span></div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map((c,i)=>cycHTML(c,"common",-1,i)).join("")+(PLAN.footnotes&&PLAN.footnotes.length?'<div class="footnotes">'+PLAN.footnotes.map(f=>'<p>'+f+'</p>').join("")+'</div>':'')+'</section>';
+      if(PLAN.emphases && PLAN.emphases.length){
+        html += '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>Énfasis / Licenciatura</h1></header>'+PLAN.emphases.map((e,ei)=>{
+          if(selEnf!=="all" && selEnf!==e.id) return "";
+          return '<div style="margin-bottom:20px;"><div class="section-banner"><h2>'+e.title+'</h2><span>'+((e.cycles||[]).reduce((a,c)=>a+sum(c.courses),0))+' créditos</span></div><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(e.cycles||[]).map((c,ci)=>cycHTML(c,"enf",ei,ci)).join("")+'</div>';
+        }).join("")+'</section>';
+      }
+      if(PLAN.optatives && PLAN.optatives.length){
+        html += '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>'+(PLAN.optativesTitle||"Cursos Optativos")+'</h1></header><div class="optativos-grid">'+PLAN.optatives.map(o=>'<div class="opt-item"><strong>'+o.code+'</strong> '+o.name+' <em>('+(o.req?'req. '+o.req:'sin req.')+')</em></div>').join("")+'</div></section>';
+      }
+      document.getElementById("app").innerHTML = html;
+      document.querySelectorAll(".course-pill").forEach(p=>p.addEventListener("click", ev=>onPillClick(p, ev)));
+    }
     function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed","is-missing-req","is-blocked-target")); document.querySelectorAll(".course-split-top,.course-split-bottom").forEach(e=>e.classList.remove("is-missing-req")); document.getElementById("selBanner").classList.remove("visible"); }
     function getLookup(){
       const m=new Map(), add=cycs=>(cycs||[]).forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ m.set(sp.mc,{isSplit:true,mc:sp.mc,mn:sp.mn,lc:sp.lc,ln:sp.ln}); m.set(sp.lc,{isSplit:false,code:sp.lc,name:sp.ln}); } else { m.set(c.code,{isSplit:false,code:c.code,name:c.name}); } }));
@@ -3685,8 +5021,8 @@
     }
     if(JSON.stringify(PLAN).includes('"equiv":')){ const b=document.getElementById("eqBtn"); b.style.display="inline-block"; b.onclick=()=>document.body.classList.toggle("show-equiv"); }
     if(PLAN.emphases && PLAN.emphases.length){ const s=document.getElementById("enfSel"); s.style.display="inline-block"; s.innerHTML='<option value="all">Todos los énfasis</option>'+PLAN.emphases.map(e=>'<option value="'+e.id+'">'+e.title+'</option>').join(""); s.onchange=render; }
-    document.getElementById("mDeps").onclick=()=>{ mode="deps"; document.getElementById("mDeps").classList.add("active"); document.getElementById("mProg").classList.remove("active"); document.getElementById("progLbl").style.display="none"; clearHL(); };
-    document.getElementById("mProg").onclick=()=>{ mode="progress"; document.getElementById("mProg").classList.add("active"); document.getElementById("mDeps").classList.remove("active"); document.getElementById("progLbl").style.display="inline"; clearHL(); };
+    document.getElementById("mDeps").onclick=()=>{ mode="deps"; document.body.classList.remove("prog-mode"); document.getElementById("mDeps").classList.add("active"); document.getElementById("mProg").classList.remove("active"); document.getElementById("progLbl").style.display="none"; clearHL(); };
+    document.getElementById("mProg").onclick=()=>{ mode="progress"; document.body.classList.add("prog-mode"); document.getElementById("mProg").classList.add("active"); document.getElementById("mDeps").classList.remove("active"); document.getElementById("progLbl").style.display="inline"; clearHL(); };
     document.getElementById("clrSel").onclick=clearHL;
     render();
   <\/script>
@@ -3733,7 +5069,7 @@
           e.preventDefault();
           setAdminMode(!isAdminMode, true);
         } else if (e.key === "Escape") {
-          ["modalSearchPlans", "modalNewPlan", "modalCourse", "modalPlanMeta", "modalConfirm", "modalAddHistoryCourse"].forEach(closeModal);
+          ["modalSearchPlans", "modalNewPlan", "modalCourse", "modalPlanMeta", "modalConfirm", "modalAddHistoryCourse", "modalAddPlannerGroup", "modalImportSchedulePDF"].forEach(closeModal);
         }
       });
 
@@ -3750,80 +5086,18 @@
       });
 
       // Acceso discreto para celular o archivo local: 5 clics rápidos sobre el título
-      let brandClicks = 0;
-      let brandClickTimer = null;
-      document.getElementById("brandSignature").addEventListener("click", () => {
-        brandClicks++;
-        clearTimeout(brandClickTimer);
-        if (brandClicks >= 5) {
-          brandClicks = 0;
-          setAdminMode(!isAdminMode, true);
-        } else {
-          brandClickTimer = setTimeout(() => { brandClicks = 0; }, 1600);
-        }
-      });
-
-      document.querySelectorAll(".status-chip").forEach(btn => {
-        btn.addEventListener("click", () => {
-          searchStatusFilter = btn.dataset.status;
-          document.querySelectorAll(".status-chip").forEach(b => {
-            const active = b === btn;
-            b.className = active
-              ? "status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white"
-              : "status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200";
-          });
-          renderSearchResults();
-        });
-      });
-
-      // Exportar el archivo .json individual de la carrera actual (para carpeta planes/)
-      const exportCurrentCareerJSON = () => {
-        const plan = structuredClone(getActivePlan());
-        const fileName = getPlanFileName(plan);
-        delete plan._isLocalCustom;
-        plan.fileName = fileName;
-        downloadFile(fileName, JSON.stringify(plan, null, 2), "application/json");
-        showToast(`Descargado "${fileName}". Súbelo dentro de la carpeta planes/ en GitHub.`);
-      };
-
-      document.getElementById("btnExportCurrentPlanFile").addEventListener("click", exportCurrentCareerJSON);
-      document.getElementById("btnExportJSON").addEventListener("click", exportCurrentCareerJSON);
-
-      // Exportar el archivo liviano indice.json con la lista de todos los archivos .json
-      document.getElementById("btnExportIndex").addEventListener("click", () => {
-        const fileList = plans.map(p => getPlanFileName(p));
-        const uniqueList = Array.from(new Set(fileList));
-        downloadFile("indice.json", JSON.stringify(uniqueList, null, 2), "application/json");
-        showToast(`indice.json descargado (${uniqueList.length} carreras). Súbelo dentro de planes/ en GitHub.`);
-      });
-
-      // Clonar el plan actual como una nueva versión
-      document.getElementById("btnCloneVersion").addEventListener("click", () => {
-        const current = getActivePlan();
-        const cloned = structuredClone(current);
-        cloned.id = "plan_" + Date.now();
-        cloned.version = `Plan ${new Date().getFullYear()} (Nuevo)`;
-        cloned.status = "vigente";
-        cloned.updatedAt = new Date().toISOString().slice(0, 10);
-        cloned._isLocalCustom = true;
-        if (current.status === "vigente") {
-          current.status = "transicion";
-        }
-        plans.unshift(cloned);
-        savePlans();
-        openPlanView(cloned.id);
-        showToast("Nueva versión creada. La versión anterior pasó a 'En transición'.");
-      });
-
-      // Modo de clic: Dependencias vs Progreso vs Historial
+      // Modo de clic: Dependencias vs Progreso vs Historial vs Planificador de Matrícula
       const setViewMode = (mode) => {
         clickMode = mode;
+        document.body.classList.toggle("progress-mode", mode === "progress");
         const btns = {
           deps: document.getElementById("modeDepsBtn"),
           progress: document.getElementById("modeProgressBtn"),
-          history: document.getElementById("modeHistoryBtn")
+          history: document.getElementById("modeHistoryBtn"),
+          planner: document.getElementById("modePlannerBtn")
         };
         Object.entries(btns).forEach(([k, btn]) => {
+          if (!btn) return;
           if (k === mode) {
             btn.classList.add("bg-white", "text-slate-900", "shadow-sm");
             btn.classList.remove("text-slate-600");
@@ -3834,8 +5108,10 @@
         });
 
         const isHist = mode === "history";
-        document.getElementById("planContainer").classList.toggle("hidden", isHist);
+        const isPlanner = mode === "planner";
+        document.getElementById("planContainer").classList.toggle("hidden", isHist || isPlanner);
         document.getElementById("historyContainer").classList.toggle("hidden", !isHist);
+        document.getElementById("plannerContainer").classList.toggle("hidden", !isPlanner);
         document.getElementById("depsLegend").classList.toggle("hidden", mode !== "deps");
         document.getElementById("progressStats").classList.toggle("hidden", mode !== "progress");
         if (mode === "progress") document.getElementById("progressStats").classList.add("flex");
@@ -3843,6 +5119,8 @@
         clearHighlights();
         if (isHist) {
           renderHistoryView();
+        } else if (isPlanner) {
+          renderPlannerView();
         } else {
           renderActivePlan();
         }
@@ -3851,6 +5129,103 @@
       document.getElementById("modeDepsBtn").addEventListener("click", () => setViewMode("deps"));
       document.getElementById("modeProgressBtn").addEventListener("click", () => setViewMode("progress"));
       document.getElementById("modeHistoryBtn").addEventListener("click", () => setViewMode("history"));
+      document.getElementById("modePlannerBtn").addEventListener("click", () => setViewMode("planner"));
+
+      document.getElementById("schedulePdfInput").addEventListener("change", async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const statusEl = document.getElementById("pdfParseStatus");
+        statusEl.className = "mb-3 px-3 py-2 rounded-xl text-xs font-semibold bg-blue-50 border border-blue-200 text-blue-800";
+        statusEl.textContent = "Leyendo Guía de Horarios PDF...";
+        statusEl.classList.remove("hidden");
+
+        try {
+          const lines = await extractTextLinesFromPDF(file, (p, total) => {
+            statusEl.textContent = `Analizando página ${p} de ${total}...`;
+          });
+          lastParsedScheduleLines = lines;
+          renderParsedSchedulePreview();
+        } catch (err) {
+          statusEl.className = "mb-3 px-3 py-2 rounded-xl text-xs font-semibold bg-red-50 border border-red-200 text-red-800";
+          statusEl.textContent = err.message || "Error al leer el PDF. Intenta copiar y pegar el texto abajo.";
+        }
+      });
+
+      document.getElementById("btnParseScheduleText").addEventListener("click", () => {
+        const raw = (document.getElementById("scheduleTextInput").value || "").trim();
+        if (!raw) {
+          showToast("Pega primero el texto de la Guía de Horarios.");
+          return;
+        }
+        lastParsedScheduleLines = raw.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+        renderParsedSchedulePreview();
+      });
+
+      document.getElementById("pdfImportScope").addEventListener("change", () => {
+        if (lastParsedScheduleLines.length > 0) {
+          renderParsedSchedulePreview();
+        }
+      });
+
+      document.getElementById("btnApplyParsedSchedule").addEventListener("click", applyParsedScheduleToPlanner);
+
+      document.getElementById("btnSavePlannerGroup").addEventListener("click", () => {
+        if (!editingGroupTarget) return;
+        const number = document.getElementById("pgNumber").value.trim().toUpperCase();
+        const prof = document.getElementById("pgProf").value.trim();
+        if (!number) {
+          showToast("Indica el número de grupo (ej. 01, 02).");
+          return;
+        }
+
+        const slotRows = document.querySelectorAll("#pgSlotsContainer .pg-slot-row");
+        const slots = [];
+        for (const row of slotRows) {
+          const days = Array.from(row.querySelectorAll(".pg-day-chk:checked")).map(el => el.value);
+          const start = parseInt(row.querySelector(".pg-start").value, 10);
+          const end = parseInt(row.querySelector(".pg-end").value, 10);
+          if (days.length === 0) {
+            showToast("Selecciona al menos un día en cada bloque de horario.");
+            return;
+          }
+          if (end <= start) {
+            showToast("La hora de fin debe ser mayor a la hora de inicio.");
+            return;
+          }
+          slots.push({ days, start, end });
+        }
+
+        if (slots.length === 0) {
+          showToast("Agrega al menos un bloque de horario para este grupo.");
+          return;
+        }
+
+        const plan = getActivePlan();
+        const state = getPlannerState(plan.id);
+        const course = state.selectedCourses.find(c => c.code === editingGroupTarget.courseCode);
+        if (!course) return;
+
+        if (editingGroupTarget.groupId) {
+          const idx = course.groups.findIndex(g => g.id === editingGroupTarget.groupId);
+          if (idx >= 0) {
+            course.groups[idx] = { ...course.groups[idx], number, prof, slots };
+          }
+        } else {
+          const newId = `grp_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`;
+          const newGroup = { id: newId, number, prof, slots };
+          course.groups.push(newGroup);
+          // Si el curso no tenía grupo activo y este no choca, seleccionarlo automáticamente
+          if (!course.activeGroupId && getGroupClashes(state, course.code, newGroup).length === 0) {
+            course.activeGroupId = newId;
+          }
+        }
+
+        plannerValidCombos = [];
+        savePlanner();
+        closeModal("modalAddPlannerGroup");
+        renderPlannerView();
+        showToast(`Grupo ${number} guardado para ${course.code}.`);
+      });
 
       document.getElementById("btnSaveHistoryCourse").addEventListener("click", () => {
         const code = document.getElementById("hcCode").value.trim().toUpperCase();
@@ -3893,6 +5268,13 @@
         saveProgress();
         renderActivePlan();
         showToast("Progreso reiniciado para este plan.");
+      });
+
+      document.getElementById("bulkApproveSelect").addEventListener("change", (e) => {
+        if (e.target.value === "") return;
+        const idx = parseInt(e.target.value, 10);
+        e.target.value = "";
+        approveUpToCycle(idx);
       });
 
       document.getElementById("clearSelectionBtn").addEventListener("click", clearHighlights);
