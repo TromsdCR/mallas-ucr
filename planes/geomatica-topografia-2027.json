@@ -1,83 +1,85 @@
 {
 "id": "geomatica-topografia-2027",
 "fileName": "geomatica-topografia-2027.json",
-"careerCode": "420904",
-"version": "Plan 2027",
+"careerCode": "420905",
+"version": "Plan 01 (2027)",
 "status": "vigente",
-"updatedAt": "2026-12-28",
+"updatedAt": "2026-12-04",
 "institution": "Escuela de Ingeniería Topográfica (EIT) · Universidad de Costa Rica",
 "title": "Licenciatura en Ingeniería en Geomática y Topografía",
-"subtitle": "Plan de Estudio 2027 · Ciclos I–X + Cursos Optativos",
+"subtitle": "Código 420905 · Plan 01 · Resolución VD-13953-2026 (Rige a partir del I Ciclo 2027)",
 "footnotes": [
-"Nota de créditos: El documento oficial indica 170 créditos totales (17 en VII Ciclo). La suma directa de los cursos listados en VII Ciclo es de 15 créditos (168 totales), por lo que el contador automático refleja la suma exacta de las materias mostradas.",
-"TCU: El Trabajo Comunal Universitario (300 horas, 0 créditos) se ubica como requisito en el VII Ciclo.",
-"Optativos: El plan incluye 3 cursos optativos (1 en IX Ciclo y 2 en X Ciclo) a elegir de la lista de optativos GM-2001 a GM-2007."
+"Cronograma de apertura (Tabla 9, VD-13953-2026): 1° y 2° año abren en 2027; 3° año en 2028; 4° año en 2029; 5° año en 2030.",
+"Transición y convalidaciones: Activa el botón 'Equivalencias / Transición' arriba para ver el año de apertura de cada curso, su convalidación desde el plan anterior 420904 (Tabla 10) o si es curso no convalidable (Tabla 11).",
+"Traslado voluntario y reingreso: Quienes cursan 1° o 2° año en 420904 pueden trasladarse mediante consentimiento informado. No se recomienda el traslado a estudiantes de 3°, 4° o 5° año. Estudiantes inactivos de 420904 que soliciten reingreso serán trasladados al código 420905 previo estudio de expediente.",
+"TCU y Optativos: El TCU (300 horas, 0 créditos) se ubica en el VII Ciclo. Incluye 3 cursos optativos (1 en IX Ciclo y 2 en X Ciclo) de la lista GM-2001 a GM-2007.",
+"Nota de créditos: El documento oficial indica 170 créditos totales (17 en VII Ciclo). La suma directa de los cursos listados en VII Ciclo es de 15 créditos (168 totales), reflejada automáticamente en el contador."
 ],
 "cycles": [
 {
 "roman": "I",
 "courses": [
-{ "code": "EG-1", "name": "Humanidades I", "cred": 6, "req": [], "co": [] },
-{ "code": "EG-", "name": "Actividad Artística", "cred": 2, "req": [], "co": [] },
-{ "code": "MA-0001", "name": "Pre-Cálculo", "cred": 0, "req": [], "co": [] },
-{ "code": "GM-0101", "name": "Introducción a la Ing. en Geomática y Topografía", "cred": 2, "req": [], "co": [] },
-{ "code": "GM-0102", "name": "Dibujo I", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0103", "name": "Sistemas de Coordenadas", "cred": 2, "req": [], "co": [] }
+{ "code": "EG-1", "name": "Humanidades I", "cred": 6, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "EG-", "name": "Actividad Artística", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "MA-0001", "name": "Pre-Cálculo", "cred": 0, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "GM-0101", "name": "Introducción a la Ing. en Geomática y Topografía", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2027 · Conv: IT-1000" },
+{ "code": "GM-0102", "name": "Dibujo I", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2027 · Conv: IT-1002" },
+{ "code": "GM-0103", "name": "Sistemas de Coordenadas", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2027 · Conv: GF-0215" }
 ]
 },
 {
 "roman": "II",
 "courses": [
-{ "code": "EG-2", "name": "Humanidades II", "cred": 6, "req": ["EG-1"], "co": [] },
-{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
-{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
-{ "code": "MA-1001", "name": "Cálculo I", "cred": 3, "req": ["MA-0001"], "co": [] },
-{ "code": "GM-0201", "name": "Sistemas de Información Geográfica", "cred": 3, "req": ["GM-0103"], "co": [] },
-{ "code": "GM-0202", "name": "Dibujo II", "cred": 3, "req": ["GM-0101"], "co": [] }
+{ "code": "EG-2", "name": "Humanidades II", "cred": 6, "req": ["EG-1"], "co": [], "equiv": "Abre: 2027" },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "RP-", "name": "Repertorio", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "MA-1001", "name": "Cálculo I", "cred": 3, "req": ["MA-0001"], "co": [], "equiv": "Abre: 2027" },
+{ "code": "GM-0201", "name": "Sistemas de Información Geográfica", "cred": 3, "req": ["GM-0103"], "co": [], "equiv": "Abre: 2027 · Conv: GF-0215" },
+{ "code": "GM-0202", "name": "Dibujo II", "cred": 3, "req": ["GM-0101"], "co": [], "equiv": "Abre: 2027 · Conv: IT-2002" }
 ]
 },
 {
 "roman": "III",
 "courses": [
-{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-2"], "co": [] },
-{ "code": "FS-0210", "name": "Física General I + Lab. FS-0211", "cred": 4, "req": [], "co": ["FS-0211"] },
-{ "code": "MA-1002", "name": "Cálculo II", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0301", "name": "Mediciones e Instrumentación", "cred": 4, "req": ["MA-1001"], "co": [] },
-{ "code": "GM-0302", "name": "Catastro I", "cred": 2, "req": ["GM-0101"], "co": [] },
-{ "code": "GM-0303", "name": "Comunicación Técnica", "cred": 2, "req": [], "co": [] }
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-2"], "co": [], "equiv": "Abre: 2027" },
+{ "code": "FS-0210", "name": "Física General I + Lab. FS-0211", "cred": 4, "req": [], "co": ["FS-0211"], "equiv": "Abre: 2027" },
+{ "code": "MA-1002", "name": "Cálculo II", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "GM-0301", "name": "Mediciones e Instrumentación", "cred": 4, "req": ["MA-1001"], "co": [], "equiv": "Abre: 2027 · Conv: IT-1003+1004 o IT-2003+2004" },
+{ "code": "GM-0302", "name": "Catastro I", "cred": 2, "req": ["GM-0101"], "co": [], "equiv": "Abre: 2027 · Conv: IT-2005" },
+{ "code": "GM-0303", "name": "Comunicación Técnica", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2027 · Conv: IT-7006" }
 ]
 },
 {
 "roman": "IV",
 "courses": [
-{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": [], "co": ["FS-0311"] },
-{ "code": "MA-1004", "name": "Álgebra Lineal", "cred": 3, "req": [], "co": [] },
-{ "code": "CI-0202", "name": "Principios de Informática", "cred": 4, "req": [], "co": [] },
-{ "code": "GM-0401", "name": "Métodos de Medición", "cred": 4, "req": ["MA-1001"], "co": [] },
-{ "code": "G-0114", "name": "Geología", "cred": 3, "req": ["GM-0302"], "co": [] }
+{ "code": "FS-0310", "name": "Física General II + Lab. FS-0311", "cred": 4, "req": [], "co": ["FS-0311"], "equiv": "Abre: 2027" },
+{ "code": "MA-1004", "name": "Álgebra Lineal", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "CI-0202", "name": "Principios de Informática", "cred": 4, "req": [], "co": [], "equiv": "Abre: 2027" },
+{ "code": "GM-0401", "name": "Métodos de Medición", "cred": 4, "req": ["MA-1001"], "co": [], "equiv": "Abre: 2027 · Conv: IT-1003+IT-1004" },
+{ "code": "G-0114", "name": "Geología", "cred": 3, "req": ["GM-0302"], "co": [], "equiv": "Abre: 2027" }
 ]
 },
 {
 "roman": "V",
 "courses": [
-{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] },
-{ "code": "XS-0217", "name": "Probabilidad e Inferencia Estadística", "cred": 3, "req": [], "co": [] },
-{ "code": "FS-0312", "name": "Óptica Geométrica", "cred": 1, "req": [], "co": [] },
-{ "code": "MA-2210", "name": "Ecuaciones Diferenciales Aplicadas", "cred": 3, "req": ["MA-1004"], "co": [] },
-{ "code": "GM-0501", "name": "Sistemas de Posicionamiento Satelital", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0502", "name": "Procesamiento de Datos Geoespaciales", "cred": 2, "req": ["GM-0201", "CI-0202"], "co": [] },
-{ "code": "GM-0503", "name": "Teledetección", "cred": 3, "req": [], "co": [] }
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [], "equiv": "Abre: 2028" },
+{ "code": "XS-0217", "name": "Probabilidad e Inferencia Estadística", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2028" },
+{ "code": "FS-0312", "name": "Óptica Geométrica", "cred": 1, "req": [], "co": [], "equiv": "Abre: 2028" },
+{ "code": "MA-2210", "name": "Ecuaciones Diferenciales Aplicadas", "cred": 3, "req": ["MA-1004"], "co": [], "equiv": "Abre: 2028" },
+{ "code": "GM-0501", "name": "Sistemas de Posicionamiento Satelital", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2028 · Conv: IT-8001" },
+{ "code": "GM-0502", "name": "Procesamiento de Datos Geoespaciales", "cred": 2, "req": ["GM-0201", "CI-0202"], "co": [], "equiv": "Abre: 2028 · No convalidable (Tabla 11)" },
+{ "code": "GM-0503", "name": "Teledetección", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2028 · No convalidable (Tabla 11)" }
 ]
 },
 {
 "roman": "VI",
 "courses": [
-{ "code": "GM-0601", "name": "Levantamientos para Obra Civil", "cred": 4, "req": ["GM-0501"], "co": [] },
-{ "code": "GM-0602", "name": "Ajuste", "cred": 3, "req": ["XS-0217"], "co": [] },
-{ "code": "GM-0603", "name": "Catastro II", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0604", "name": "Geodatabases", "cred": 3, "req": ["GM-0502"], "co": [] },
-{ "code": "GM-0605", "name": "Geodesia Geométrica", "cred": 3, "req": ["MA-1002", "MA-1004", "GM-0501"], "co": [] },
-{ "code": "GM-0606", "name": "Gestión de Proyectos", "cred": 2, "req": [], "co": [] }
+{ "code": "GM-0601", "name": "Levantamientos para Obra Civil", "cred": 4, "req": ["GM-0501"], "co": [], "equiv": "Abre: 2028 · Conv: IT-3005+IT-3006" },
+{ "code": "GM-0602", "name": "Ajuste", "cred": 3, "req": ["XS-0217"], "co": [], "equiv": "Abre: 2028 · Conv: IT-5003" },
+{ "code": "GM-0603", "name": "Catastro II", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2028 · Conv: IT-4004 (Tabla 10)" },
+{ "code": "GM-0604", "name": "Geodatabases", "cred": 3, "req": ["GM-0502"], "co": [], "equiv": "Abre: 2028 · No convalidable (Tabla 11)" },
+{ "code": "GM-0605", "name": "Geodesia Geométrica", "cred": 3, "req": ["MA-1002", "MA-1004", "GM-0501"], "co": [], "equiv": "Abre: 2028 · Conv: IT-4002" },
+{ "code": "GM-0606", "name": "Gestión de Proyectos", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2028 · No convalidable (Tabla 11)" }
 ]
 },
 {
@@ -87,44 +89,44 @@
 "diamond": "TCU"
 },
 "courses": [
-{ "code": "GM-0701", "name": "Levantamiento Catastral", "cred": 4, "req": [], "co": [] },
-{ "code": "GM-0702", "name": "Catastro III", "cred": 2, "req": ["GM-0603"], "co": [] },
-{ "code": "GM-0703", "name": "Hidrología", "cred": 3, "req": ["XS-0217", "GM-0502"], "co": [] },
-{ "code": "GM-0704", "name": "Fotogrametría", "cred": 3, "req": ["GM-0502", "GM-0503"], "co": [] },
-{ "code": "GM-0705", "name": "Geodesia Física", "cred": 3, "req": ["MA-2210", "GM-0602"], "co": [] },
+{ "code": "GM-0701", "name": "Levantamiento Catastral", "cred": 4, "req": [], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0702", "name": "Catastro III", "cred": 2, "req": ["GM-0603"], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0703", "name": "Hidrología", "cred": 3, "req": ["XS-0217", "GM-0502"], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0704", "name": "Fotogrametría", "cred": 3, "req": ["GM-0502", "GM-0503"], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0705", "name": "Geodesia Física", "cred": 3, "req": ["MA-2210", "GM-0602"], "co": [], "equiv": "Abre: 2029 · No convalidable" },
 { "code": "TCU", "name": "Trabajo Comunal Universitario", "cred": 0, "req": [], "co": [] }
 ]
 },
 {
 "roman": "VIII",
 "courses": [
-{ "code": "GM-0801", "name": "Replanteo y Control de Obra", "cred": 4, "req": [], "co": [] },
-{ "code": "GM-0802", "name": "Diseño de Vías", "cred": 2, "req": [], "co": [] },
-{ "code": "GM-0803", "name": "Hidrometría e Hidráulica", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0804", "name": "Aplicaciones Geoespaciales", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0805", "name": "Valuación de Bienes Inmuebles", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-0806", "name": "Taller de Investigación", "cred": 2, "req": ["GM-0606"], "co": [] }
+{ "code": "GM-0801", "name": "Replanteo y Control de Obra", "cred": 4, "req": [], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0802", "name": "Diseño de Vías", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0803", "name": "Hidrometría e Hidráulica", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0804", "name": "Aplicaciones Geoespaciales", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0805", "name": "Valuación de Bienes Inmuebles", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2029 · No convalidable" },
+{ "code": "GM-0806", "name": "Taller de Investigación", "cred": 2, "req": ["GM-0606"], "co": [], "equiv": "Abre: 2029 · No convalidable" }
 ]
 },
 {
 "roman": "IX",
 "courses": [
-{ "code": "GM-0901", "name": "Levantamiento y Modelado Estructural", "cred": 4, "req": [], "co": [] },
-{ "code": "GM-0902", "name": "Estrategias para el Ordenamiento Territorial", "cred": 2, "req": [], "co": [] },
-{ "code": "GM-0903", "name": "Hidráulica Urbana", "cred": 3, "req": ["GM-0803"], "co": [] },
-{ "code": "GM-0904", "name": "Auscultación de Obra", "cred": 3, "req": ["GM-0801", "GM-0705"], "co": [] },
-{ "code": "GM-0905", "name": "Optativo I", "cred": 3, "req": [], "co": [] }
+{ "code": "GM-0901", "name": "Levantamiento y Modelado Estructural", "cred": 4, "req": [], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-0902", "name": "Estrategias para el Ordenamiento Territorial", "cred": 2, "req": [], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-0903", "name": "Hidráulica Urbana", "cred": 3, "req": ["GM-0803"], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-0904", "name": "Auscultación de Obra", "cred": 3, "req": ["GM-0801", "GM-0705"], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-0905", "name": "Optativo I", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2030" }
 ]
 },
 {
 "roman": "X",
 "courses": [
-{ "code": "GM-1001", "name": "Ordenamiento Territorial", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-1002", "name": "Gestión Municipal del Territorio", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-1003", "name": "Diseño de Proyectos de Urbanización", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-1004", "name": "Administración de Empresas", "cred": 2, "req": ["GM-0606", "GM-0901"], "co": [] },
-{ "code": "GM-1005", "name": "Optativo II", "cred": 3, "req": [], "co": [] },
-{ "code": "GM-1006", "name": "Optativo III", "cred": 3, "req": [], "co": [] }
+{ "code": "GM-1001", "name": "Ordenamiento Territorial", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-1002", "name": "Gestión Municipal del Territorio", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-1003", "name": "Diseño de Proyectos de Urbanización", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-1004", "name": "Administración de Empresas", "cred": 2, "req": ["GM-0606", "GM-0901"], "co": [], "equiv": "Abre: 2030 · No convalidable" },
+{ "code": "GM-1005", "name": "Optativo II", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2030" },
+{ "code": "GM-1006", "name": "Optativo III", "cred": 3, "req": [], "co": [], "equiv": "Abre: 2030" }
 ]
 }
 ],
