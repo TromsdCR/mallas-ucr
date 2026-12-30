@@ -1,0 +1,174 @@
+{
+"id": "farmacia-plan-02",
+"fileName": "farmacia-plan-02.json",
+"careerCode": "540101",
+"version": "Plan 02",
+"status": "vigente",
+"updatedAt": "2026-12-28",
+"institution": "Facultad de Farmacia · Universidad de Costa Rica",
+"title": "Licenciatura en Farmacia",
+"subtitle": "Código 540101 · Plan 02 · Según Informe Curricular CEA-15-2025 y eMatrícula (181 créditos)",
+"footnotes": [
+"* TCU: El estudiantado debe cumplir con 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
+" TFG (OPT1305): Para optar por el grado de Licenciatura se debe concluir satisfactoriamente el Trabajo Final de Graduación (Tesis, Seminario, Proyecto o Práctica Dirigida).",
+"Equivalencias de requisitos: Activa el botón 'Equivalencias / Transición' arriba para ver los cursos equivalentes aceptados por el plan (ej. MA-0225, MQ-0310, FA-3011, FA-4001)."
+],
+"cycles": [
+{
+"roman": "I",
+"courses": [
+{ "code": "EG-I", "name": "Curso Integrado de Humanidades I", "cred": 6, "req": [], "co": [] },
+{ "code": "EG-", "name": "Curso de Arte", "cred": 2, "req": [], "co": [] },
+{ "code": "MA-1210", "name": "Cálculo I", "cred": 3, "req": [], "co": [] },
+{ "code": "FS-0132", "name": "Física Aplicada a Farmacia + Lab. FS-0133", "cred": 4, "req": [], "co": ["MA-1210", "FS-0133"], "equiv": "CO eq: MA-0225 / MA-1001" },
+{ "code": "QU-0100", "name": "Química General I + Lab. QU-0101", "cred": 4, "req": [], "co": ["QU-0101"] }
+]
+},
+{
+"roman": "II",
+"courses": [
+{ "code": "EG-II", "name": "Curso Integrado de Humanidades II", "cred": 6, "req": ["EG-I"], "co": [] },
+{ "code": "EF-", "name": "Actividad Deportiva", "cred": 0, "req": [], "co": [] },
+{ "code": "B-0106", "name": "Biología General + Lab. B-0107", "cred": 4, "req": [], "co": ["B-0107"] },
+{ "code": "MA-2210", "name": "Ecuaciones Diferenciales Aplicadas", "cred": 3, "req": ["MA-1210"], "co": [], "equiv": "Req eq: MA-0225 / MA-0230 / MA-1001" },
+{ "code": "QU-0102", "name": "Química General II + Lab. QU-0103", "cred": 4, "req": ["QU-0100"], "co": ["QU-0103"] }
+]
+},
+{
+"roman": "III",
+"courses": [
+{ "code": "SR-I", "name": "Seminario de Realidad Nacional I", "cred": 2, "req": ["EG-II"], "co": [] },
+{ "code": "MN-0220", "name": "Anatomía Macroscópica", "cred": 4, "req": ["B-0106"], "co": [] },
+{ "code": "QU-0212", "name": "Química Orgánica General I + Lab. QU-0213", "cred": 5, "req": ["QU-0102"], "co": ["QU-0213"] },
+{ "code": "XS-0215", "name": "Estadística para Biociencias", "cred": 4, "req": ["MA-1210"], "co": [], "equiv": "Req eq: MA-0225 / MA-1001 / MA-0125" },
+{ "code": "FA-2009", "name": "Introducción a la Farmacia", "cred": 3, "req": [], "co": [] }
+]
+},
+{
+"roman": "IV",
+"courses": [
+{ "code": "SR-II", "name": "Seminario de Realidad Nacional II", "cred": 2, "req": ["SR-I"], "co": [] },
+{ "code": "RP-1", "name": "Repertorio", "cred": 3, "req": [], "co": [] },
+{ "code": "QU-0214", "name": "Química Orgánica General II + Lab. QU-0215", "cred": 5, "req": ["QU-0212"], "co": ["QU-0215"] },
+{ "code": "FA-0217", "name": "Metodología de la Investigación Farmacéutica", "cred": 3, "req": ["XS-0215", "FA-2009"], "co": [] },
+{ "code": "FA-0335", "name": "Fisicoquímica Farmacéutica I", "cred": 4, "req": ["FS-0132", "MA-2210", "XS-0215", "QU-0212"], "co": [], "equiv": "Req eq: FS-0203 / FS-0204" },
+{ "code": "FA-3030", "name": "Conferencia General I", "cred": 0, "req": [], "co": [] }
+]
+},
+{
+"roman": "V",
+"milestoneAfter": {
+"tag": "50% de créditos aprobados + SR-I para matricular TCU (300 horas)",
+"diamond": "TCU*"
+},
+"courses": [
+{ "code": "MQ-0208", "name": "Bioquímica para Farmacia", "cred": 4, "req": ["QU-0214", "B-0106"], "co": [] },
+{ "code": "FA-0218", "name": "Análisis de Medicamentos I", "cred": 5, "req": ["QU-0214", "XS-0215", "FS-0132"], "co": [], "equiv": "Req eq: FS-0203 / FS-0204" },
+{ "code": "FA-0336", "name": "Fisicoquímica Farmacéutica II", "cred": 4, "req": ["FA-0335"], "co": [], "equiv": "Req eq: FA-3031" },
+{ "code": "FA-0337", "name": "Elementos de Salud Pública", "cred": 2, "req": ["FA-3030", "FA-0217"], "co": [], "equiv": "Req eq: FA-0214" },
+{ "code": "OPT1043", "name": "Optativo V Ciclo", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "VI",
+"courses": [
+{ "code": "FA-0219", "name": "Elementos de Fisiopatología y Terapéutica", "cred": 2, "req": ["MN-0220"], "co": ["MF-1000", "FA-0223"] },
+{ "code": "FA-0222", "name": "Análisis de Medicamentos II", "cred": 4, "req": ["FA-0218"], "co": [], "equiv": "Req eq: FA-2023+FA-2007+FA-2008" },
+{ "code": "FA-0223", "name": "Fundamentos de Inmunología", "cred": 3, "req": ["MQ-0208"], "co": ["MF-1000", "FA-0219"], "equiv": "Req eq: MQ-0332 · CO eq: FA-3011" },
+{ "code": "FA-0338", "name": "Biofarmacia y Farmacocinética", "cred": 4, "req": ["FA-0336"], "co": ["MF-1000"], "equiv": "Req eq: FA-3041" },
+{ "code": "MF-1000", "name": "Fisiología Humana", "cred": 6, "req": ["MQ-0208"], "co": [], "equiv": "Req eq: MQ-0310 / MQ-0332 / MQ-0335" }
+]
+},
+{
+"roman": "VII",
+"courses": [
+{ "code": "F-5001", "name": "Ética Profesional Farmacéutica", "cred": 1, "req": ["FA-0337"], "co": [], "equiv": "Req eq: FA-5021" },
+{ "code": "FA-0224", "name": "Microbiología Clínica y Terapéutica para Farmacia", "cred": 3, "req": ["FA-0223", "MF-1000", "FA-0219"], "co": [], "equiv": "Req eq: FA-3011" },
+{ "code": "FA-0225", "name": "Farmacología I + Lab. FA-0226", "cred": 4, "req": ["FA-0338", "MF-1000", "FA-0223"], "co": ["FA-0226"], "equiv": "Req eq: FA-3016 / FA-3011" },
+{ "code": "FA-0227", "name": "Análisis de Medicamentos III", "cred": 4, "req": ["FA-0222"], "co": [], "equiv": "Req eq: FA-3032" },
+{ "code": "FA-0228", "name": "Farmacognosia", "cred": 2, "req": ["MQ-0208"], "co": ["FA-0229"], "equiv": "Req eq: MQ-0332" },
+{ "code": "FA-0229", "name": "Laboratorio de Farmacognosia", "cred": 2, "req": ["FA-0217"], "co": ["FA-0228"], "equiv": "Req eq: FA-0214" },
+{ "code": "FA-0230", "name": "Fundamentos de Biotecnología Farmacéutica", "cred": 2, "req": ["FA-0219", "FA-0223", "FA-0338"], "co": [], "equiv": "Req eq: FA-3011 / FA-3016" }
+]
+},
+{
+"roman": "VIII",
+"courses": [
+{ "code": "FA-0231", "name": "Farmacología II", "cred": 3, "req": ["FA-0225", "FA-0219", "FA-0224"], "co": ["FA-0232"], "equiv": "Req eq: FA-4001 / FA-3011 / FA-3012" },
+{ "code": "FA-0232", "name": "Laboratorio de Farmacología II", "cred": 1, "req": ["FA-0226"], "co": ["FA-0231"] },
+{ "code": "FA-0233", "name": "Tecnología Farmacéutica I", "cred": 4, "req": ["FA-0338", "FA-0227"], "co": [], "equiv": "Req eq: FA-3016 / FA-3043+FA-3032" },
+{ "code": "FA-0234", "name": "Atención Farmacéutica I", "cred": 4, "req": ["FA-0225", "F-5001"], "co": ["FA-0235"], "equiv": "Req eq: FA-4001" },
+{ "code": "FA-0235", "name": "Farmacia de Comunidad", "cred": 2, "req": ["FA-2009"], "co": ["FA-0234"], "equiv": "CO eq: FA-4031" },
+{ "code": "FA-0310", "name": "Química Medicinal I", "cred": 3, "req": ["FA-0228", "FA-0338"], "co": [], "equiv": "Req eq: FA-4024 / FA-3016" },
+{ "code": "OPT1064", "name": "Optativo VIII Ciclo", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "IX",
+"courses": [
+{ "code": "FA-0215", "name": "Gestión de la Innovación en el Área de Salud", "cred": 2, "req": ["FA-0217", "FA-2009"], "co": [], "equiv": "Req eq: FA-0214" },
+{ "code": "FA-0236", "name": "Química Medicinal II", "cred": 3, "req": ["FA-0310", "FA-0224"], "co": [], "equiv": "Req eq: FA-4003 / FA-3012" },
+{ "code": "FA-0237", "name": "Farmacología III + Lab. FA-0238", "cred": 4, "req": ["FA-0225", "FA-0223"], "co": ["FA-0238"], "equiv": "Req eq: FA-4001 / FA-3011" },
+{ "code": "FA-0239", "name": "Atención Farmacéutica II", "cred": 4, "req": ["FA-0231", "FA-0234"], "co": [], "equiv": "Req eq: FA-4002 / FA-4031" },
+{ "code": "FA-0315", "name": "Tecnología Farmacéutica II", "cred": 4, "req": ["FA-0338", "FA-0227"], "co": [], "equiv": "Req eq: FA-3016 / FA-3043+FA-3032" },
+{ "code": "OPT1065", "name": "Optativo IX Ciclo", "cred": 2, "req": [], "co": [] }
+]
+},
+{
+"roman": "X",
+"milestoneAfter": {
+"tag": "Conclusión de Grado: Licenciatura en Farmacia (181 créditos + 300h TCU + TFG)",
+"diamond": "Lic."
+},
+"courses": [
+{ "code": "FA-0316", "name": "Administración de Establecimientos Farmacéuticos", "cred": 2, "req": ["FA-0215"], "co": ["FA-0339"], "equiv": "CO eq: FA-5033" },
+{ "code": "FA-0317", "name": "Farmacia Industrial", "cred": 2, "req": ["FA-0233", "FA-0315"], "co": [], "equiv": "Req eq: FA-4025 / FA-5030" },
+{ "code": "FA-0339", "name": "Legislación y Deontología Farmacéutica", "cred": 2, "req": ["FA-0235", "F-5001"], "co": ["FA-0317"], "equiv": "Req eq: FA-4031" },
+{ "code": "FA-0341", "name": "Farmacia de Hospital", "cred": 4, "req": ["FA-0239", "FA-0237"], "co": [], "equiv": "Req eq: FA-5035 / FA-5032" },
+{ "code": "FA-5026", "name": "Toxicología", "cred": 3, "req": ["FA-0237"], "co": [], "equiv": "Req eq: FA-5032" },
+{ "code": "OPT1044", "name": "Optativo (Bloque A)", "cred": 2, "req": [], "co": [] },
+{ "code": "OPT1045", "name": "Optativo (Bloque B)", "cred": 3, "req": [], "co": [] }
+]
+},
+{
+"roman": "XI",
+"courses": [
+{ "code": "OPT1305", "name": "Bloque de Trabajo Final de Graduación (TFG)", "cred": 0, "req": [], "co": [] }
+]
+}
+],
+"emphases": [],
+"optativesTitle": "Cursos Optativos para la Licenciatura en Farmacia (Ciclos V, VIII, IX y X)",
+"optatives": [
+{ "code": "FA-0100", "name": "[V Ciclo · 2 cr.] Ciencia del Animal de Experimentación", "req": "B-0106, B-0107, FA-0217" },
+{ "code": "FA-0319", "name": "[V Ciclo · 2 cr.] Estilos de Vida Saludable", "req": "FA-2009" },
+{ "code": "FA-0320", "name": "[V Ciclo · 2 cr.] Terapias Complementarias: Homeopatía", "req": "FA-2009" },
+{ "code": "FA-0322", "name": "[V Ciclo · 2 cr.] Introducción a la Farmacodependencia", "req": "FA-2009" },
+
+{ "code": "FA-0101", "name": "[VIII Ciclo · 2 cr.] Métodos en Farmacología Experimental", "req": "FA-0226, FA-0227, FA-0230" },
+{ "code": "FA-0323", "name": "[VIII Ciclo · 2 cr.] Preparaciones Magistrales (CO: FA-0233)", "req": "FA-2009" },
+{ "code": "FA-0324", "name": "[VIII Ciclo · 2 cr.] Intervenciones de Salud Pública en Farmacia de Comunidad (CO: FA-0234)", "req": "FA-0337" },
+{ "code": "FA-0325", "name": "[VIII Ciclo · 2 cr.] Primeros Auxilios en la Práctica Farmacéutica (CO: FA-0234)", "req": "FA-2009" },
+
+{ "code": "FA-0102", "name": "[IX Ciclo · 2 cr.] Buenas Prácticas Clínicas en Investigación Biomédica", "req": "FA-0231, FA-0232" },
+{ "code": "FA-0103", "name": "[IX Ciclo · 2 cr.] Farmacovigilancia", "req": "FA-0231, FA-0234" },
+{ "code": "FA-0104", "name": "[IX Ciclo · 2 cr.] Tópicos Avanzados en Farmacología Clínica y Terapéutica (CO: FA-0237, FA-0239)", "req": "FA-0231" },
+{ "code": "FA-0105", "name": "[IX Ciclo · 2 cr.] Análisis e Interpretación de Estudios Clínicos: Una Guía Práctica (CO: FA-0239)", "req": "FA-0231" },
+{ "code": "FA-0326", "name": "[IX Ciclo · 2 cr.] Química Medicinal III", "req": "FA-0310" },
+{ "code": "FA-0327", "name": "[IX Ciclo · 2 cr.] Tópicos de Farmacoepidemiología", "req": "FA-0234, FA-0337" },
+{ "code": "FA-0328", "name": "[IX Ciclo · 2 cr.] La Práctica Farmacéutica en Cuidados Paliativos (CO: FA-0237)", "req": "FA-0234" },
+
+{ "code": "FA-0329", "name": "[X Ciclo Bloque A · 2 cr.] Descubrimiento y Diseño de Fármacos", "req": "FA-0310" },
+{ "code": "FA-0330", "name": "[X Ciclo Bloque A · 2 cr.] Fundamentos de Farmacoterapia en Pacientes Críticos", "req": "FA-0237, FA-0239" },
+{ "code": "FA-0331", "name": "[X Ciclo Bloque A · 2 cr.] Terapias Complementarias: Uso de Plantas Medicinales y Nutracéuticos", "req": "FA-0228" },
+{ "code": "FA-0332", "name": "[X Ciclo Bloque A · 2 cr.] Asuntos Regulatorios (CO: FA-0317)", "req": "FA-0215" },
+{ "code": "FA-0333", "name": "[X Ciclo Bloque A · 2 cr.] Estrategias de Posicionamiento Comercial de Medicamentos", "req": "FA-0215, FA-0231, FA-0237" },
+{ "code": "FA-0343", "name": "[X Ciclo Bloque A · 2 cr.] Fundamentos de Farmacogenética", "req": "FA-0237, FA-0230" },
+
+{ "code": "FA-0334", "name": "[X Ciclo Bloque B · 3 cr.] Farmacia Veterinaria (CO: FA-5026)", "req": "FA-0231, FA-0237" },
+{ "code": "FA-5014", "name": "[X Ciclo Bloque B · 3 cr.] Fisiopatología y Farmacoterapia", "req": "FA-0237, FA-0231" },
+{ "code": "FA-5020", "name": "[X Ciclo Bloque B · 3 cr.] Cosmetología", "req": "FA-0233, FA-0315" }
+
+
+]
+}
