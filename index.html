@@ -4766,7 +4766,8 @@
     function clearHighlights() {
       activeSelectedCode = null;
       document.querySelectorAll(".course-pill").forEach(el => {
-                el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed", "is-missing-req", "is-blocked-target", "is-critical-path");
+        el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed", "is-missing-req", "is-blocked-target", "is-critical-path");
+      });
       document.querySelectorAll(".course-split-top, .course-split-bottom").forEach(el => {
         el.classList.remove("is-missing-req");
       });
