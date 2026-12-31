@@ -4991,6 +4991,47 @@
   </footer>
   <script>
     const PLAN = ${safeJson};
+        let mode = "deps", activeCode = null;
+    const PROG_KEY = "malla_prog_" + (PLAN.id || "plan");
+    let passed = new Set();
+    try { passed = new Set(JSON.parse(localStorage.getItem(PROG_KEY) || "[]")); } catch(e) {}
+    const sum = arr => (arr || []).reduce((a, c) => a + (Number(c.cred) || 0), 0);
+    const fmt = arr => { const l = []; for (let i = 0; i < arr.length; i += 2) l.push(arr.slice(i, i + 2).join(", ")); return l; };
+    const arrowSVG = '<svg class="elbow-arrow" viewBox="0 0 14 18"><path d="M 0 3 L 8 3 L 8 13" fill="none" stroke="#111827" stroke-width="1.5"/><polygon points="4.5,11 11.5,11 8,17.5" fill="#111827"/></svg>';
+    function splitLab(c){
+      if(c.lab && c.lab.code){
+        const lcr = Number(c.lab.cred) || 1;
+        return { mc: c.code, mn: c.name, mcr: Math.max(0, (Number(c.cred)||0) - lcr), lc: c.lab.code, ln: c.lab.name || ("Lab. " + c.name), lcr };
+      }
+      const m = (c.name || "").match(/^(.+?)\\s*\\+\\s*Lab\\.?\\s+([A-Z]{1,4}-?\\d{3,4})$/i);
+      if(!m) return null;
+      const tot = Number(c.cred) || 0, lcr = tot > 1 ? 1 : 0;
+      return { mc: c.code, mn: m[1].trim(), mcr: Math.max(0, tot - lcr), lc: m[2].trim().toUpperCase(), ln: "Lab. " + m[1].trim(), lcr };
+    }
+    function courseHTML(c){
+      const hasR = c.req && c.req.length, hasC = c.co && c.co.length, hasE = Boolean(c.equiv);
+      let top = '<div class="req-block"></div>';
+      if(hasR || hasC){
+        const rl = hasR ? fmt(c.req).map(x=>'<span>'+x+'</span>').join("") : "";
+        const cl = hasC ? fmt(c.co).map(x=>'<span class="co-badge">CO: '+x+'</span>').join("") : "";
+        const eq = hasE ? '<span class="equiv-note">'+c.equiv+'</span>' : "";
+        top = '<div class="req-block"><div class="req-inner"><div class="req-text-stack">'+rl+cl+eq+'</div>'+arrowSVG+'</div></div>';
+      } else if(hasE){
+        top = '<div class="req-block"><span class="equiv-note">'+c.equiv+'</span></div>';
+      }
+      const sp = splitLab(c);
+      let outerCls = "", outerChk = "", body = "";
+      if(sp){
+        const mp = passed.has(sp.mc), lp = passed.has(sp.lc);
+        if(mp && lp) outerCls = "is-passed";
+        body = '<div class="course-split-top '+(mp?'is-passed':'')+'" data-part-code="'+sp.mc+'">'+(mp?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+sp.mc+'</div><div class="course-name">'+sp.mn+'</div><div class="course-cred">('+sp.mcr+')</div></div><div class="course-split-bottom '+(lp?'is-passed':'')+'" data-part-code="'+sp.lc+'">'+(lp?'<span class="passed-check">✓</span>':'')+'<div class="course-code">'+sp.lc+'</div><div class="course-name">'+sp.ln+'</div><div class="course-cred">('+sp.lcr+')</div></div>';
+      } else {
+        const p = passed.has(c.code);
+        if(p){ outerCls = "is-passed"; outerChk = '<span class="passed-check">✓</span>'; }
+        body = '<div class="course-code">'+c.code+'</div><div class="course-name">'+c.name+'</div><div class="course-cred">('+c.cred+')</div>';
+      }
+      return '<div class="course-slot">'+top+'<div class="course-pill '+outerCls+(sp?' is-split':'')+'" data-code="'+c.code+'" data-name="'+(c.name||"").replace(/"/g,"&quot;")+'" data-req="'+(c.req||[]).join(",")+'" data-co="'+(c.co||[]).join(",")+'">'+outerChk+body+'</div></div>';
+    }
     function cycHTML(cyc, scope, eIdx, cIdx){
       const cols = Math.max((cyc.courses||[]).length, 5);
       const codes = [];
