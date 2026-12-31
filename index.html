@@ -4898,6 +4898,7 @@
     .cycle-roman { font-family: Georgia, serif; font-size: 16px; font-weight: 700; text-align: center; align-self: end; padding-bottom: 24px; }
     .cyc-chk-btn { display: none; margin-top: 4px; padding: 2px 6px; border-radius: 999px; font-family: sans-serif; font-size: 10px; font-weight: 700; border: 1px solid #cbd5e1; background: #fff; color: #475569; cursor: pointer; }
     .cyc-chk-btn.done { background: #10b981; border-color: #059669; color: #fff; }
+    body:not(.prog-mode) .cyc-chk-btn { display: none !important; }
     body.prog-mode .cyc-chk-btn { display: inline-block; }
     .cycle-courses { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 10px; align-items: end; }
     .cycle-credits { text-align: center; font-size: 15px; font-weight: 700; align-self: end; padding-bottom: 24px; }
@@ -5061,7 +5062,8 @@
       let earned = 0;
       activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ if(passed.has(sp.mc)) earned+=sp.mcr; if(passed.has(sp.lc)) earned+=sp.lcr; } else if(passed.has(c.code)) earned+=(Number(c.cred)||0); }));
       document.getElementById("progLbl").textContent = earned+" / "+totCred+" créd. ("+(totCred?Math.round(earned/totCred*100):0)+"%)";
-      let html = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>'+PLAN.title+'</h1><div class="meta">'+(PLAN.subtitle?'<span>'+PLAN.subtitle+'</span>':'')+'<span><strong>Créditos:</strong> '+totCred+'</span></div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map((c,i)=>cycHTML(c,"common",-1,i)).join("")+(PLAN.footnotes&&PLAN.footnotes.length?'<div class="footnotes">'+PLAN.footnotes.map(f=>'<p>'+f+'</p>').join("")+'</div>':'')+'</section>';
+      const credTxt = enfObj ? (totCommon + ' común + ' + totEnf + ' énfasis = ' + totCred) : String(totCred);
+      let html = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>'+PLAN.title+'</h1><div class="meta">'+(PLAN.subtitle?'<span>'+PLAN.subtitle+'</span>':'')+'<span><strong>Créditos:</strong> '+credTxt+'</span></div></header>
       if(PLAN.emphases && PLAN.emphases.length){
         html += '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>Énfasis / Licenciatura</h1></header>'+PLAN.emphases.map((e,ei)=>{
           if(selEnf!=="all" && selEnf!==e.id) return "";
