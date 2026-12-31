@@ -2795,9 +2795,11 @@
         ? `<strong>Plan en transición (${plan.version || "versión anterior"}):</strong> Este plan sigue activo para estudiantes regulares, pero podría existir una versión más reciente para nuevo ingreso.`
         : `<strong>Plan histórico (${plan.version || "versión anterior"}):</strong> Este plan se mantiene solo como referencia y ya no está vigente.`;
 
-      const newerPlan = plan.careerCode
-        ? plans.find(p => p.id !== plan.id && p.careerCode === plan.careerCode && p.status === "vigente")
-        : null;
+      const newerPlan = plan.nextPlanId
+        ? plans.find(p => p.id === plan.nextPlanId)
+        : (plan.careerCode
+            ? plans.find(p => p.id !== plan.id && p.careerCode === plan.careerCode && p.status === "vigente")
+            : null);
 
       if (newerPlan) {
         goBtn.classList.remove("hidden");
