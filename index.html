@@ -531,6 +531,26 @@
       line-height: 1.45;
     }
 
+    .block-footnotes {
+      margin: 10px 0 14px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3px solid #334155;
+      border-radius: 8px;
+      font-size: 11px;
+      color: #334155;
+      line-height: 1.45;
+    }
+
+    .block-footnotes p {
+      margin-bottom: 3px;
+    }
+
+    .block-footnotes p:last-child {
+      margin-bottom: 0;
+    }
+
     .section-banner {
       display: flex;
       align-items: baseline;
@@ -2365,6 +2385,14 @@
         `;
       }
 
+       if (cycle.footnotes && cycle.footnotes.length > 0) {
+        html += `
+          <div class="block-footnotes">
+            ${cycle.footnotes.map(f => `<p>${f}</p>`).join("")}
+          </div>
+        `;
+      }
+
       return html;
     }
 
@@ -2850,6 +2878,7 @@
             ${(plan.cycles || []).map((cyc, idx) => buildCycleRowHTML(cyc, "common", -1, idx, statusSets)).join("")}
           </div>
 
+
           <div class="edit-only-block mt-4 text-center">
             <button type="button" onclick="addNewCycle('common', -1)" class="px-4 py-2 rounded-lg border-2 border-dashed border-blue-400 text-blue-700 hover:bg-blue-50 text-xs font-bold">
               + Agregar Ciclo ${(ROMAN_NUMERALS[(plan.cycles || []).length] || ((plan.cycles || []).length + 1))}
@@ -2888,6 +2917,12 @@
                     </div>
                     ${(enf.cycles || []).map((cyc, cIdx) => buildCycleRowHTML(cyc, "emphasis", eIdx, cIdx, statusSets)).join("")}
                   </div>
+                  ${(enf.footnotes && enf.footnotes.length > 0) ? `
+                    <div class="block-footnotes">
+                      ${enf.footnotes.map(f => `<p>${f}</p>`).join("")}
+                    </div>
+                  ` : ""}
+                  
                 </div>
               `;
             }).join("")}
