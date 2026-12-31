@@ -10,11 +10,7 @@
 "subtitle": "Resolución VD-13502-2025 · Bloque Común (I–II) + 3 Énfasis de Bachillerato + Licenciatura · En transición al Plan 2027",
 "footnotes": [
 "Estructura del plan: Los Ciclos I y II (36 créditos) son comunes para los tres énfasis. Usa el selector de énfasis arriba para ver los Ciclos III–VIII de tu énfasis o los Ciclos IX–X de Licenciatura.",
-"* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
-" Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso).",
-"Calendario de cierre (Cuadro 9.8): Activa el botón 'Ver equivalencias' arriba para consultar el último ciclo en que se impartirá cada curso antes de su cierre definitivo.",
-"Optativas de cierre: Las optativas de Bachillerato se imparten por última vez en II-2029 (IE-0447 en I-2029) y las optativas de Licenciatura en II-2030.",
-"TFG (Licenciatura): Tesis, Proyecto de graduación, Seminario o Práctica dirigida (requiere propuesta aprobada por Dirección antes de matricular Investigación Dirigida)."
+"Calendario de cierre (Cuadro 9.8): Activa el botón 'Equivalencias / Transición' arriba para consultar el último ciclo en que se impartirá cada curso antes de su cierre definitivo."
 ],
 "cycles": [
 {
@@ -42,6 +38,11 @@
 {
 "id": "energia",
 "title": "Énfasis 1: Sistemas de Energía (Ciclos III–VIII · Total Bachillerato: 141 créditos)",
+"footnotes": [
+"* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
+" Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso).",
+"Optativas de cierre (Bachillerato): Las optativas de Bachillerato se imparten por última vez en II-2029 (IE-0447 en I-2029)."
+],
 "cycles": [
 {
 "roman": "III",
@@ -115,6 +116,11 @@
 {
 "id": "electronica",
 "title": "Énfasis 2: Electrónica y Telecomunicaciones (Ciclos III–VIII · Total Bachillerato: 141 créditos)",
+"footnotes": [
+"* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
+" Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso).",
+"Optativas de cierre (Bachillerato): Las optativas de Bachillerato se imparten por última vez en II-2029 (IE-0447 en I-2029)."
+],
 "cycles": [
 {
 "roman": "III",
@@ -188,6 +194,11 @@
 {
 "id": "computadoras",
 "title": "Énfasis 3: Computadoras y Redes (Ciclos III–VIII · Total Bachillerato: 140 créditos)",
+"footnotes": [
+"* TCU: 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos de bachillerato y Seminario de Realidad Nacional I).",
+" Práctica Profesional: 300 horas de Práctica Profesional (requiere haber aprobado 107 créditos para solicitar el permiso).",
+"Optativas de cierre (Bachillerato): Las optativas de Bachillerato se imparten por última vez en II-2029 (IE-0447 en I-2029)."
+],
 "cycles": [
 {
 "roman": "III",
@@ -261,6 +272,10 @@
 {
 "id": "licenciatura",
 "title": "Licenciatura en Ingeniería Eléctrica (Ciclos IX–X · 30 créditos + TFG)",
+"footnotes": [
+"Optativas de cierre (Licenciatura): Las optativas de Licenciatura se imparten por última vez en II-2030.",
+"TFG (Licenciatura): Tesis, Proyecto de graduación, Seminario o Práctica dirigida (requiere propuesta aprobada por Dirección antes de matricular Investigación Dirigida)."
+],
 "cycles": [
 {
 "roman": "IX",
