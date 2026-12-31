@@ -9,11 +9,10 @@
 "title": "Bachillerato y Licenciatura en Ingeniería Topográfica",
 "subtitle": "Código 420904 · Plan 01 · En transición al código 420905 (Resolución VD-13953-2026 · Vigente hasta finales de 2031)",
 "footnotes": [
+"Licenciatura: Aprobar 36 créditos adicionales al Bachillerato (total 174 créditos) y concluir el Trabajo Final de Graduación (Tesis, Seminario, Proyecto o Práctica Dirigida).",
 "Plan de Transición (VD-13953-2026 · Tabla 9): En 2027 no se abre 1° año (solo 2° a 5°); en 2028 no se abre 2° año (solo 3° a 5°); en 2029 solo 4° y 5°; en 2030 y 2031 únicamente espacio para Trabajo Final de Graduación (TFG). El cierre definitivo del programa 420904 es a finales de 2031.",
 "Regla de continuidad (1° y 2° año): Quienes decidan mantenerse en 420904 deberán aprobar los cursos en estricto orden cronológico sin repetir asignaturas; si reprueban algún curso, serán trasladados automáticamente al nuevo plan 420905 (Lic. en Ing. en Geomática y Topografía).",
-"Convalidaciones y cierre por curso: Activa el botón 'Equivalencias / Transición' arriba para ver el último año de oferta y hacia qué curso del nuevo plan 420905 se convalida cada materia (Tabla 10).",
-"Bachillerato: Aprobar 138 créditos hasta el VIII ciclo y cumplir con 300 horas de Trabajo Comunal Universitario (TCU).",
-"Licenciatura: Aprobar 36 créditos adicionales al Bachillerato (total 174 créditos) y concluir el Trabajo Final de Graduación (Tesis, Seminario, Proyecto o Práctica Dirigida)."
+"Convalidaciones y cierre por curso: Activa el botón 'Equivalencias / Transición' arriba para ver el último año de oferta y hacia qué curso del nuevo plan 420905 se convalida cada materia (Tabla 10)."
 ],
 "cycles": [
 {
@@ -103,6 +102,9 @@
 "tag": "Conclusión de Grado: Bachillerato en Ingeniería Topográfica (138 créditos + 300h TCU)",
 "diamond": "Bach."
 },
+"footnotes": [
+"Bachillerato: Aprobar 138 créditos hasta el VIII ciclo y cumplir con 300 horas de Trabajo Comunal Universitario (TCU)."
+],
 "courses": [
 { "code": "IT-5006", "name": "Control de Obras e Instrumentación", "cred": 3, "req": ["IT-5003", "IT-5004"], "co": [], "equiv": "Último año: 2029" },
 { "code": "IT-6001", "name": "Avalúo y Peritaje de Bienes", "cred": 3, "req": ["IT-5007"], "co": [], "equiv": "Último año: 2029" },
