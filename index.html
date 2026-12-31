@@ -941,10 +941,10 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 mt-3">
           <div class="flex flex-wrap items-center gap-1.5">
-            <button type="button" data-status="all" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white">Todos</button>
-            <button type="button" data-status="vigente" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Vigentes</button>
-            <button type="button" data-status="transicion" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">En transición</button>
-            <button type="button" data-status="historico" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200">Históricos</button>
+            <button type="button" data-status="all" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Todos</button>
+            <button type="button" data-status="vigente" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white transition">Vigentes</button>
+            <button type="button" data-status="transicion" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">En transición</button>
+            <button type="button" data-status="historico" class="status-chip px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Históricos</button>
           </div>
           <span id="searchResultCount" class="text-[11px] font-semibold text-slate-500"></span>
         </div>
@@ -964,7 +964,7 @@
         <span class="hidden sm:inline text-xs font-bold text-slate-600 uppercase tracking-wide">Vista / Modo:</span>
         <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-lg bg-slate-100 p-0.5 border border-slate-200 gap-0.5 sm:gap-0">
           <button id="modeDepsBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold bg-white text-slate-900 shadow-sm transition text-center">
-            Requisitos
+            Malla Curricular
           </button>
           <button id="modeProgressBtn" class="px-2 sm:px-3 py-1.5 sm:py-1 rounded-md text-[11px] sm:text-xs font-semibold text-slate-600 hover:text-slate-900 transition text-center">
             Aprobados
@@ -1839,7 +1839,7 @@
     let lastParsedScheduleCourses = [];
     let activeHistoryCycleId = null;
     let editingCourseTarget = null; // { scope: 'common'|'emphasis', enfIdx, cycIdx, courseIdx }
-    let searchStatusFilter = "all"; // "all" | "vigente" | "transicion" | "historico"
+    let searchStatusFilter = "vigente"; // "all" | "vigente" | "transicion" | "historico"
 
     const STATUS_META = {
       vigente: { label: "Vigente", badgeClass: "bg-emerald-100 text-emerald-800 border-emerald-200" },
@@ -2674,6 +2674,23 @@
     function setHomeStatusFilter(status) {
       homeStatusFilter = status;
       renderHomeView();
+    }
+
+    /**
+     * Cambia el filtro de estado del buscador rápido (#modalSearchPlans),
+     * actualiza el resaltado visual del botón activo y vuelve a filtrar resultados.
+     */
+    function setSearchStatusFilter(status) {
+      searchStatusFilter = status || "vigente";
+      document.querySelectorAll("#modalSearchPlans .status-chip").forEach(btn => {
+        const isActive = btn.dataset.status === searchStatusFilter;
+        btn.classList.toggle("bg-slate-900", isActive);
+        btn.classList.toggle("text-white", isActive);
+        btn.classList.toggle("bg-slate-100", !isActive);
+        btn.classList.toggle("text-slate-700", !isActive);
+        btn.classList.toggle("hover:bg-slate-200", !isActive);
+      });
+      renderSearchResults();
     }
 
     function renderSearchResults() {
@@ -5052,7 +5069,7 @@
     function initEvents() {
       const openSearch = () => {
         document.getElementById("planSearchInput").value = "";
-        renderSearchResults();
+        setSearchStatusFilter("vigente");
         openModal("modalSearchPlans");
         setTimeout(() => document.getElementById("planSearchInput").focus(), 40);
       };
@@ -5060,6 +5077,13 @@
       document.getElementById("btnOpenSearch").addEventListener("click", openSearch);
       document.getElementById("btnGoHome").addEventListener("click", showHomeView);
       document.getElementById("planSearchInput").addEventListener("input", renderSearchResults);
+
+      // Conectar botones de filtro (Todos / Vigentes / En transición / Históricos) en el buscador rápido
+      document.querySelectorAll("#modalSearchPlans .status-chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          setSearchStatusFilter(btn.dataset.status || "all");
+        });
+      });
 
       document.addEventListener("keydown", (e) => {
         if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
