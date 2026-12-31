@@ -5062,12 +5062,13 @@
       let earned = 0;
       activeCycles.forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ if(passed.has(sp.mc)) earned+=sp.mcr; if(passed.has(sp.lc)) earned+=sp.lcr; } else if(passed.has(c.code)) earned+=(Number(c.cred)||0); }));
       document.getElementById("progLbl").textContent = earned+" / "+totCred+" créd. ("+(totCred?Math.round(earned/totCred*100):0)+"%)";
-      const credTxt = enfObj ? (totCommon + ' común + ' + totEnf + ' énfasis = ' + totCred) : String(totCred);
-      let html = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>'+PLAN.title+'</h1><div class="meta">'+(PLAN.subtitle?'<span>'+PLAN.subtitle+'</span>':'')+'<span><strong>Créditos:</strong> '+credTxt+'</span></div></header>
+      const credTxt = enfObj ? (totCommon + " común + " + totEnf + " énfasis = " + totCred) : String(totCred);
+      let html = '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>'+PLAN.title+'</h1><div class="meta">'+(PLAN.subtitle?'<span>'+PLAN.subtitle+'</span>':'')+'<span><strong>Créditos:</strong> '+credTxt+'</span></div></header><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(PLAN.cycles||[]).map((c,i)=>cycHTML(c,"common",-1,i)).join("")+(PLAN.footnotes&&PLAN.footnotes.length?'<div class="footnotes">'+PLAN.footnotes.map(f=>'<p>'+f+'</p>').join("")+'</div>':'')+'</section>';
       if(PLAN.emphases && PLAN.emphases.length){
         html += '<section class="sheet"><header class="doc-header"><div class="inst">'+(PLAN.institution||"")+'</div><h1>Énfasis / Licenciatura</h1></header>'+PLAN.emphases.map((e,ei)=>{
           if(selEnf!=="all" && selEnf!==e.id) return "";
-          return '<div style="margin-bottom:20px;"><div class="section-banner"><h2>'+e.title+'</h2><span>'+((e.cycles||[]).reduce((a,c)=>a+sum(c.courses),0))+' créditos</span></div><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(e.cycles||[]).map((c,ci)=>cycHTML(c,"enf",ei,ci)).join("")+'</div>';
+          const enfNotes = (e.footnotes && e.footnotes.length) ? '<div class="footnotes">'+e.footnotes.map(f=>'<p>'+f+'</p>').join("")+'</div>' : '';
+          return '<div style="margin-bottom:20px;"><div class="section-banner"><h2>'+e.title+'</h2><span>'+((e.cycles||[]).reduce((a,c)=>a+sum(c.courses),0))+' créditos</span></div><div class="grid-top-labels"><div></div><div></div><div class="credits-col-title"># créditos<br/>por ciclo</div></div>'+(e.cycles||[]).map((c,ci)=>cycHTML(c,"enf",ei,ci)).join("")+enfNotes+'</div>';
         }).join("")+'</section>';
       }
       if(PLAN.optatives && PLAN.optatives.length){
@@ -5076,6 +5077,7 @@
       document.getElementById("app").innerHTML = html;
       document.querySelectorAll(".course-pill").forEach(p=>p.addEventListener("click", ev=>onPillClick(p, ev)));
     }
+
     function clearHL(){ activeCode=null; document.querySelectorAll(".course-pill").forEach(e=>e.classList.remove("is-selected","is-req","is-co","is-unlock","is-dimmed","is-missing-req","is-blocked-target")); document.querySelectorAll(".course-split-top,.course-split-bottom").forEach(e=>e.classList.remove("is-missing-req")); document.getElementById("selBanner").classList.remove("visible"); }
     function getLookup(){
       const m=new Map(), add=cycs=>(cycs||[]).forEach(cy=>(cy.courses||[]).forEach(c=>{ const sp=splitLab(c); if(sp){ m.set(sp.mc,{isSplit:true,mc:sp.mc,mn:sp.mn,lc:sp.lc,ln:sp.ln}); m.set(sp.lc,{isSplit:false,code:sp.lc,name:sp.ln}); } else { m.set(c.code,{isSplit:false,code:c.code,name:c.name}); } }));
