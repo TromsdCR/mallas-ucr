@@ -2,6 +2,7 @@
 "id": "topografia-plan-01",
 "fileName": "topografia-plan-01.json",
 "careerCode": "420904",
+"nextPlanId": "geomatica-topografia-2027",
 "version": "Plan 01 (Transición hasta 2031)",
 "status": "transicion",
 "updatedAt": "2026-12-04",
