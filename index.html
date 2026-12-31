@@ -1038,6 +1038,17 @@
       }
     }
 
+    /* Resaltado de Ruta Crítica en la malla */
+    .course-pill.is-critical-path {
+      background: #fff1f2 !important;
+      border-color: #e11d48 !important;
+      border-width: 2.5px !important;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+    }
+    body.dark-mode .course-pill.is-critical-path {
+      background: #4c0519 !important;
+      border-color: #fb7185 !important;
+    }
   </style>
 </head>
 <body class="min-h-screen pb-8 flex flex-col">
@@ -1171,6 +1182,10 @@
         <button id="btnToggleEquiv" class="hidden w-full sm:w-auto px-2.5 py-2 sm:py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 transition">
           Equivalencias / Transición
         </button>
+
+        <button id="btnOpenCriticalPath" type="button" class="w-full sm:w-auto px-2.5 py-2 sm:py-1.5 rounded-lg border border-rose-300 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-800 transition" title="Calcula el mínimo de semestres para graduarte y los cursos que no debes atrasar">
+          📊 Ruta Crítica
+        </button>
       </div>
 
       <!-- Leyenda / Barra de progreso -->
@@ -1227,9 +1242,14 @@
     <!-- Banner de aviso para planes en transición o históricos -->
     <div id="versionAlertBanner" class="hidden mt-3 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs border">
       <div id="versionAlertText" class="flex items-center gap-2"></div>
-      <button id="btnGoToCurrentVersion" class="hidden px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition">
-        Ver versión vigente →
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btnSimulateTransition" type="button" class="hidden px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+          🔄 Simular traslado al plan nuevo
+        </button>
+        <button id="btnGoToCurrentVersion" class="hidden px-3 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold transition">
+          Ver versión vigente →
+        </button>
+      </div>
     </div>
 
     <!-- Banner de curso seleccionado -->
@@ -1681,6 +1701,51 @@
       </div>
     </div>
   </div>
+
+  <!-- =========================================================================
+       MODAL: RUTA CRÍTICA Y PROYECCIÓN DE GRADUACIÓN
+       ========================================================================= -->
+  <div id="modalCriticalPath" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">📊 Ruta Crítica y Proyección de Graduación</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5">Calculado según los requisitos pendientes y tus cursos aprobados actuales.</p>
+        </div>
+        <button onclick="closeModal('modalCriticalPath')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <div id="criticalPathContent" class="space-y-4 text-xs"></div>
+      <div class="flex flex-wrap items-center justify-end gap-2 mt-5 pt-3 border-t border-slate-200">
+        <button id="btnHighlightCriticalOnGrid" type="button" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+          Resaltar cadena en la malla
+        </button>
+        <button onclick="closeModal('modalCriticalPath')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       MODAL: SIMULADOR DE TRASLADO DE PLAN (TRANSICIÓN)
+       ========================================================================= -->
+  <div id="modalTransitionSim" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">🔄 Simulador de Traslado al Plan Vigente</h3>
+          <p id="transitionSimSubtitle" class="text-[11px] text-slate-500 mt-0.5"></p>
+        </div>
+        <button onclick="closeModal('modalTransitionSim')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+      <div id="transitionSimContent" class="space-y-4 text-xs"></div>
+      <div class="flex flex-wrap items-center justify-end gap-2 mt-5 pt-3 border-t border-slate-200">
+        <button onclick="closeModal('modalTransitionSim')" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cerrar</button>
+        <button id="btnApplyTransitionSim" type="button" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          Aplicar avance al plan nuevo y abrirlo →
+        </button>
+      </div>
+    </div>
+  </div>
+  
   <!-- TOAST DE NOTIFICACIONES -->
   <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all"></div>
 
@@ -3017,14 +3082,20 @@
             ? plans.find(p => p.id !== plan.id && p.careerCode === plan.careerCode && p.status === "vigente")
             : null);
 
+      const simBtn = document.getElementById("btnSimulateTransition");
       if (newerPlan) {
         goBtn.classList.remove("hidden");
         goBtn.onclick = () => {
           openPlanView(newerPlan.id);
           showToast(`Cambiado a la versión vigente (${newerPlan.version}).`);
         };
+        if (simBtn) {
+          simBtn.classList.toggle("hidden", plan.status !== "transicion");
+          simBtn.onclick = () => openTransitionSimulator(plan, newerPlan);
+        }
       } else {
         goBtn.classList.add("hidden");
+        if (simBtn) simBtn.classList.add("hidden");
       }
     }
 
@@ -4592,6 +4663,17 @@
                 class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
                 Copiar resumen de grupos
               </button>
+
+              <button type="button" onclick="exportSchedulePNG()"
+                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition"
+                title="Descargar tu horario semanal como imagen PNG para el celular">
+                🖼️ Imagen PNG
+              </button>
+              <button type="button" onclick="exportScheduleICS()"
+                class="px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition"
+                title="Descargar archivo .ics para importar a Google Calendar o Apple Calendar">
+                📅 Calendario (.ics)
+              </button>
             </div>
           </div>
 
@@ -4684,8 +4766,7 @@
     function clearHighlights() {
       activeSelectedCode = null;
       document.querySelectorAll(".course-pill").forEach(el => {
-        el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed", "is-missing-req", "is-blocked-target");
-      });
+                el.classList.remove("is-selected", "is-req", "is-co", "is-unlock", "is-dimmed", "is-missing-req", "is-blocked-target", "is-critical-path");
       document.querySelectorAll(".course-split-top, .course-split-bottom").forEach(el => {
         el.classList.remove("is-missing-req");
       });
@@ -5941,12 +6022,685 @@
         });
       }
     }
+
+    /* =========================================================================
+       FASE 2: RUTA CRÍTICA, SIMULADOR DE TRASLADO Y EXPORTACIÓN PNG / .ICS
+       ========================================================================= */
+    let lastCriticalPathCodes = [];
+
+    function normalizeSimKey(code) {
+      const clean = (code || "").toUpperCase().replace(/[\s-]+/g, "").trim();
+      if (clean === "EG1" || clean === "EGI") return "EGI";
+      if (clean === "EG2" || clean === "EGII") return "EGII";
+      if (clean === "SR1" || clean === "SRI") return "SRI";
+      if (clean === "SR2" || clean === "SRII") return "SRII";
+      if (clean === "RP1" || clean === "RP") return "RP";
+      return clean;
+    }
+
+    function getActiveCyclesForAnalysis(plan) {
+      const enfSel = document.getElementById("enfasisFilter");
+      const selectedEnfId = (plan.emphases && plan.emphases.length > 0 && enfSel) ? (enfSel.value || "all") : "all";
+      const selectedEnfObj = selectedEnfId !== "all"
+        ? (plan.emphases || []).find(e => e.id === selectedEnfId)
+        : null;
+      return {
+        cycles: [...(plan.cycles || []), ...(selectedEnfObj ? (selectedEnfObj.cycles || []) : [])],
+        selectedEnfObj,
+        hasMultipleEmphasesUnselected: (plan.emphases && plan.emphases.length > 0 && !selectedEnfObj)
+      };
+    }
+
+    /* ----- 1. RUTA CRÍTICA Y PROYECCIÓN DE GRADUACIÓN ----- */
+    function openCriticalPathModal() {
+      const plan = getActivePlan();
+      if (!plan) return;
+
+      const statusSets = getCourseStatusSets(plan.id);
+      const { cycles, selectedEnfObj, hasMultipleEmphasesUnselected } = getActiveCyclesForAnalysis(plan);
+
+      // Recolectar cursos pendientes (a nivel de píldora para empatar con req[])
+      const pendingMap = new Map();
+      const allPendingList = [];
+      let pendingCredits = 0;
+
+      cycles.forEach(cyc => {
+        (cyc.courses || []).forEach(c => {
+          const splitInfo = parseSplitCourse(c);
+          const isPassed = splitInfo
+            ? (statusSets.passed.has(splitInfo.mainCode) && statusSets.passed.has(splitInfo.labCode))
+            : statusSets.passed.has(c.code);
+
+          if (!isPassed && c.code && !pendingMap.has(c.code)) {
+            let remCred = Number(c.cred) || 0;
+            if (splitInfo) {
+              remCred = (statusSets.passed.has(splitInfo.mainCode) ? 0 : splitInfo.mainCred) +
+                        (statusSets.passed.has(splitInfo.labCode) ? 0 : splitInfo.labCred);
+            }
+            pendingCredits += remCred;
+            const node = {
+              code: c.code,
+              name: c.name,
+              cred: remCred,
+              cycleRoman: cyc.roman,
+              req: (c.req || []).slice()
+            };
+            pendingMap.set(c.code, node);
+            allPendingList.push(node);
+          }
+        });
+      });
+
+      const contentEl = document.getElementById("criticalPathContent");
+      const hlBtn = document.getElementById("btnHighlightCriticalOnGrid");
+
+      if (allPendingList.length === 0) {
+        lastCriticalPathCodes = [];
+        hlBtn.classList.add("hidden");
+        contentEl.innerHTML = `
+          <div class="p-6 text-center bg-emerald-50 border border-emerald-200 rounded-2xl">
+            <div class="text-base font-extrabold text-emerald-800 mb-1">🎉 ¡Felicidades! No tienes cursos pendientes</div>
+            <p class="text-xs text-emerald-700">Todos los cursos de ${selectedEnfObj ? selectedEnfObj.title : "esta vista"} ya figuran como aprobados.</p>
+          </div>
+        `;
+        openModal("modalCriticalPath");
+        return;
+      }
+
+      // Calcular el camino más largo (DAG) hacia atrás en requisitos pendientes
+      const memo = new Map();
+      const visiting = new Set();
+
+      function computeChain(code) {
+        if (memo.has(code)) return memo.get(code);
+        if (visiting.has(code)) return [code]; // Evita ciclos infinitos si hay un error en el JSON
+        visiting.add(code);
+        const node = pendingMap.get(code);
+        let bestPrev = [];
+        if (node) {
+          for (const r of node.req) {
+            if (pendingMap.has(r)) {
+              const cand = computeChain(r);
+              if (cand.length > bestPrev.length) bestPrev = cand;
+            }
+          }
+        }
+        visiting.delete(code);
+        const res = [...bestPrev, code];
+        memo.set(code, res);
+        return res;
+      }
+
+      let longestChain = [];
+      allPendingList.forEach(n => {
+        const chain = computeChain(n.code);
+        if (chain.length > longestChain.length) longestChain = chain;
+      });
+
+      // Calcular impacto (cuántos cursos pendientes desbloquea directa o indirectamente cada curso)
+      const directUnlock = new Map();
+      allPendingList.forEach(n => directUnlock.set(n.code, []));
+      allPendingList.forEach(n => {
+        n.req.forEach(r => {
+          if (directUnlock.has(r)) directUnlock.get(r).push(n.code);
+        });
+      });
+
+      function countDownstream(startCode) {
+        const seen = new Set();
+        const stack = [...(directUnlock.get(startCode) || [])];
+        while (stack.length) {
+          const cur = stack.pop();
+          if (seen.has(cur)) continue;
+          seen.add(cur);
+          (directUnlock.get(cur) || []).forEach(nxt => stack.push(nxt));
+        }
+        return seen.size;
+      }
+
+      const bottlenecks = allPendingList
+        .map(n => ({ ...n, unlocksTotal: countDownstream(n.code) }))
+        .filter(n => n.unlocksTotal > 0)
+        .sort((a, b) => b.unlocksTotal - a.unlocksTotal)
+        .slice(0, 5);
+
+      const minSemestersByChain = longestChain.length;
+      const semAt15 = Math.ceil(pendingCredits / 15);
+      const semAt18 = Math.ceil(pendingCredits / 18);
+      const realisticSem = Math.max(minSemestersByChain, semAt18);
+
+      lastCriticalPathCodes = longestChain;
+      hlBtn.classList.remove("hidden");
+
+      const warnHTML = hasMultipleEmphasesUnselected
+        ? `<div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900">
+             <strong>Nota:</strong> Estás viendo solo el bloque común. Si tu carrera tiene énfasis o licenciatura aparte, selecciona tu énfasis arriba para incluirlos en el cálculo.
+           </div>`
+        : "";
+
+      contentEl.innerHTML = `
+        ${warnHTML}
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
+            <div class="text-rose-800 font-semibold">Mínimo por requisitos</div>
+            <div class="text-2xl font-extrabold text-rose-900 mt-0.5">${minSemestersByChain} ${minSemestersByChain === 1 ? "semestre" : "semestres"}</div>
+            <div class="text-[10px] text-rose-700">Largo de la cadena más larga</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-slate-600 font-semibold">Créditos pendientes</div>
+            <div class="text-2xl font-extrabold text-slate-900 mt-0.5">${pendingCredits} cr.</div>
+            <div class="text-[10px] text-slate-500">${allPendingList.length} cursos por aprobar</div>
+          </div>
+          <div class="col-span-2 sm:col-span-1 bg-indigo-50 border border-indigo-200 rounded-xl p-3">
+            <div class="text-indigo-800 font-semibold">Proyección estimada</div>
+            <div class="text-2xl font-extrabold text-indigo-900 mt-0.5">${realisticSem}–${Math.max(minSemestersByChain, semAt15)} sem.</div>
+            <div class="text-[10px] text-indigo-700">Llevando 15 a 18 créd./ciclo</div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200 rounded-xl p-4">
+          <h4 class="font-extrabold text-slate-900 mb-2">⛓️ Tu cadena crítica (no atrases estos cursos):</h4>
+          <p class="text-[11px] text-slate-500 mb-3">Si pierdes o pospones cualquiera de estos cursos, tu graduación se atrasa automáticamente un semestre:</p>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${longestChain.map((code, i) => {
+              const item = pendingMap.get(code);
+              return `
+                <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-300 text-rose-900 font-bold">
+                  <span class="text-[10px] text-rose-600">${i + 1}.</span> ${item.code}
+                  <span class="font-normal text-rose-800">· ${item.name}</span>
+                </span>
+                ${i < longestChain.length - 1 ? `<span class="text-slate-400 font-bold">→</span>` : ""}
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        ${bottlenecks.length > 0 ? `
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <h4 class="font-extrabold text-slate-900 mb-2">🚦 Cursos cuello de botella (los que más materias destraban):</h4>
+            <div class="space-y-1.5">
+              ${bottlenecks.map(b => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-3 py-1.5">
+                  <div class="min-w-0 truncate">
+                    <span class="font-mono font-extrabold text-slate-900">${b.code}</span>
+                    <span class="text-slate-700 ml-1">${b.name}</span>
+                    <span class="text-[10px] text-slate-400 ml-1">(Ciclo ${b.cycleRoman})</span>
+                  </div>
+                  <span class="shrink-0 px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 font-bold text-[10px]">
+                    Destraba ${b.unlocksTotal} ${b.unlocksTotal === 1 ? "curso" : "cursos"}
+                  </span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        ` : ""}
+      `;
+
+      openModal("modalCriticalPath");
+    }
+
+    function highlightCriticalPathOnGrid() {
+      if (!lastCriticalPathCodes.length) return;
+      closeModal("modalCriticalPath");
+      if (clickMode === "history" || clickMode === "planner") {
+        document.getElementById("modeDepsBtn").click();
+      }
+      clearHighlights();
+      const critSet = new Set(lastCriticalPathCodes);
+      document.querySelectorAll(".course-pill").forEach(p => {
+        if (critSet.has(p.dataset.code)) p.classList.add("is-critical-path");
+        else p.classList.add("is-dimmed");
+      });
+      const banner = document.getElementById("selectionBanner");
+      document.getElementById("selectionInfo").innerHTML = `
+        <strong class="text-rose-300">📊 Ruta Crítica resaltada (${lastCriticalPathCodes.length} semestres mínimo):</strong>
+        <span class="ml-1">${lastCriticalPathCodes.join(" → ")}</span>
+      `;
+      banner.classList.remove("hidden");
+    }
+
+    /* ----- 2. SIMULADOR DE TRASLADO DE PLAN (TRANSICIÓN) ----- */
+    function openTransitionSimulator(oldPlan, newPlan) {
+      const oldStatus = getCourseStatusSets(oldPlan.id);
+      const oldPassedNorm = new Set();
+      oldStatus.passed.forEach(c => oldPassedNorm.add(normalizeSimKey(c)));
+
+      // Recolectar equivalencias declaradas desde el plan viejo (ej. "Conv→ GM-0103 y GM-0201")
+      const oldDeclaredTargets = new Map(); // newNormCode -> oldCode
+      const scanOldCycles = (cycs) => {
+        (cycs || []).forEach(cyc => (cyc.courses || []).forEach(c => {
+          const sp = parseSplitCourse(c);
+          const isPassed = sp
+            ? (oldStatus.passed.has(sp.mainCode) && oldStatus.passed.has(sp.labCode))
+            : oldStatus.passed.has(c.code);
+          if (!isPassed || !c.equiv) return;
+          const m = c.equiv.match(/Conv(?:→|->|:)\s*([^·]+)/i);
+          if (!m) return;
+          // Si indica (+OTRO), verificar también el otro curso
+          const plusMatch = c.equiv.match(/\(\+([A-Z]{1,4}-?\d{3,4})\)/i);
+          if (plusMatch && !oldPassedNorm.has(normalizeSimKey(plusMatch[1]))) return;
+          const targets = m[1].match(/[A-Z]{1,4}-?\d{3,4}/gi) || [];
+          targets.forEach(t => oldDeclaredTargets.set(normalizeSimKey(t), c.code));
+        }));
+      };
+      scanOldCycles(oldPlan.cycles);
+      (oldPlan.emphases || []).forEach(e => scanOldCycles(e.cycles));
+
+      // Evaluar cada curso del plan nuevo
+      const recognized = [];
+      const pendingNew = [];
+      const newPassedCodesToSave = [];
+      let recognizedCreds = 0;
+      let totalNewCreds = 0;
+
+      const checkConvString = (equivStr) => {
+        if (!equivStr || /no convalidable/i.test(equivStr)) return null;
+        const m = equivStr.match(/Conv:\s*([^·(]+)/i);
+        if (!m) return null;
+        const alternatives = m[1].split(/\s+o\s+/i);
+        for (const alt of alternatives) {
+          const reqTokens = alt.split(/\s*(?:\+|y)\s*/i).map(s => s.trim()).filter(Boolean);
+          if (reqTokens.length === 0) continue;
+          let lastPrefix = "";
+          const normTokens = reqTokens.map(tok => {
+            const pMatch = tok.match(/^([A-Z]{1,4}-?)\d/i);
+            if (pMatch) {
+              lastPrefix = pMatch[1];
+              return normalizeSimKey(tok);
+            }
+            return normalizeSimKey(lastPrefix + tok);
+          });
+          if (normTokens.every(k => oldPassedNorm.has(k))) {
+            return reqTokens.join(" + ");
+          }
+        }
+        return null;
+      };
+
+      const evaluateNewCourse = (c, cycRoman) => {
+        const sp = parseSplitCourse(c);
+        const cred = Number(c.cred) || 0;
+        totalNewCreds += cred;
+
+        const normCode = normalizeSimKey(c.code);
+        let matchReason = null;
+
+        if (sp) {
+          const mainOk = oldPassedNorm.has(normalizeSimKey(sp.mainCode));
+          const labOk = oldPassedNorm.has(normalizeSimKey(sp.labCode));
+          if (mainOk && labOk) {
+            matchReason = `Misma sigla (${sp.mainCode} + ${sp.labCode})`;
+          } else {
+            const convMatch = checkConvString(c.equiv);
+            if (convMatch) matchReason = `Convalidación (${convMatch})`;
+          }
+          if (matchReason) {
+            recognized.push({ code: `${sp.mainCode}+${sp.labCode}`, name: sp.mainName, cred, reason: matchReason, cycRoman });
+            newPassedCodesToSave.push(sp.mainCode, sp.labCode);
+            recognizedCreds += cred;
+          } else {
+            pendingNew.push({ code: c.code, name: c.name, cred, cycRoman });
+          }
+          return;
+        }
+
+        if (oldPassedNorm.has(normCode)) {
+          matchReason = `Misma sigla (${c.code})`;
+        } else {
+          const convMatch = checkConvString(c.equiv);
+          if (convMatch) {
+            matchReason = `Convalidación (${convMatch})`;
+          } else if (oldDeclaredTargets.has(normCode)) {
+            matchReason = `Equivalencia (${oldDeclaredTargets.get(normCode)})`;
+          }
+        }
+
+        if (matchReason) {
+          recognized.push({ code: c.code, name: c.name, cred, reason: matchReason, cycRoman });
+          newPassedCodesToSave.push(c.code);
+          recognizedCreds += cred;
+        } else {
+          pendingNew.push({ code: c.code, name: c.name, cred, cycRoman });
+        }
+      };
+
+      (newPlan.cycles || []).forEach(cyc => (cyc.courses || []).forEach(c => evaluateNewCourse(c, cyc.roman)));
+
+      const pctNew = totalNewCreds > 0 ? Math.round((recognizedCreds / totalNewCreds) * 100) : 0;
+      const missingCreds = Math.max(0, totalNewCreds - recognizedCreds);
+
+      document.getElementById("transitionSimSubtitle").textContent =
+        `Comparando tu avance en "${oldPlan.version}" hacia "${newPlan.title} (${newPlan.version})"`;
+
+      const contentEl = document.getElementById("transitionSimContent");
+      const applyBtn = document.getElementById("btnApplyTransitionSim");
+
+      if (oldStatus.passed.size === 0) {
+        applyBtn.classList.add("hidden");
+        contentEl.innerHTML = `
+          <div class="p-5 bg-amber-50 border border-amber-200 rounded-xl text-amber-950">
+            <strong>Primero marca tus materias aprobadas:</strong> Aún no tienes cursos marcados en <em>${oldPlan.version}</em>. Entra al modo <strong>Aprobados</strong>, marca los cursos que ya ganaste y vuelve a abrir este simulador.
+          </div>
+        `;
+        openModal("modalTransitionSim");
+        return;
+      }
+
+      applyBtn.classList.remove("hidden");
+      applyBtn.onclick = () => {
+        passedMap[newPlan.id] = Array.from(new Set(newPassedCodesToSave));
+        saveProgress();
+        closeModal("modalTransitionSim");
+        openPlanView(newPlan.id);
+        document.getElementById("modeProgressBtn").click();
+        showToast(`Simulación aplicada: ${recognized.length} cursos (${recognizedCreds} cr.) marcados en ${newPlan.version}.`);
+      };
+
+      contentEl.innerHTML = `
+        <div class="grid grid-cols-3 gap-3">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
+            <div class="text-emerald-800 font-semibold">Créditos reconocidos</div>
+            <div class="text-xl font-extrabold text-emerald-900 mt-0.5">${recognizedCreds} / ${totalNewCreds}</div>
+            <div class="text-[10px] text-emerald-700">${pctNew}% del plan nuevo</div>
+          </div>
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-3">
+            <div class="text-blue-800 font-semibold">Cursos convalidados</div>
+            <div class="text-xl font-extrabold text-blue-900 mt-0.5">${recognized.length}</div>
+            <div class="text-[10px] text-blue-700">De ${oldStatus.passed.size} aprobados</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+            <div class="text-slate-600 font-semibold">Te faltarían</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-0.5">${missingCreds} cr.</div>
+            <div class="text-[10px] text-slate-500">${pendingNew.length} cursos pendientes</div>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50/40 border border-emerald-200 rounded-xl p-3.5">
+          <h4 class="font-extrabold text-emerald-900 mb-2">✓ Cursos que se te reconocerían (${recognized.length}):</h4>
+          <div class="max-h-48 overflow-y-auto space-y-1 pr-1">
+            ${recognized.length === 0
+              ? `<p class="text-slate-500">No se detectaron equivalencias automáticas con los cursos marcados.</p>`
+              : recognized.map(r => `
+                <div class="flex items-center justify-between gap-2 bg-white border border-emerald-100 rounded-lg px-2.5 py-1.5">
+                  <div class="min-w-0 truncate">
+                    <span class="font-mono font-bold text-slate-900">${r.code}</span>
+                    <span class="text-slate-700 ml-1">${r.name}</span>
+                  </div>
+                  <span class="shrink-0 text-[10px] font-semibold text-emerald-700">${r.reason}</span>
+                </div>
+              `).join("")}
+          </div>
+        </div>
+
+        <details class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
+          <summary class="font-extrabold text-slate-800 cursor-pointer select-none">
+            Ver cursos que te faltarían en el plan nuevo (${pendingNew.length}) ▾
+          </summary>
+          <div class="max-h-44 overflow-y-auto space-y-1 mt-2.5 pr-1">
+            ${pendingNew.map(p => `
+              <div class="flex items-center justify-between gap-2 bg-white border border-slate-200 rounded-lg px-2.5 py-1">
+                <span class="truncate"><strong class="font-mono">${p.code}</strong> ${p.name}</span>
+                <span class="shrink-0 text-[10px] text-slate-500">Ciclo ${p.cycRoman} · ${p.cred} cr.</span>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+
+        <p class="text-[11px] text-slate-500">
+          * Esta simulación es orientativa según las tablas de convalidación oficiales. Confirma siempre el estudio de expediente con la Dirección de tu escuela antes de solicitar traslado.
+        </p>
+      `;
+
+      openModal("modalTransitionSim");
+    }
+
+    /* ----- 3A. EXPORTAR HORARIO SEMANAL COMO IMAGEN PNG (CANVAS NATIVO) ----- */
+    function exportSchedulePNG() {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const activeItems = (state.selectedCourses || [])
+        .map((sc, idx) => ({ sc, grp: (sc.groups || []).find(g => g.id === sc.activeGroupId), idx }))
+        .filter(x => x.grp && (x.grp.slots || []).length > 0);
+
+      if (activeItems.length === 0) {
+        showToast("Selecciona al menos un grupo con horario antes de descargar la imagen.");
+        return;
+      }
+
+      const palette = [
+        { bg: "#dbeafe", border: "#3b82f6", text: "#1e3a8a" },
+        { bg: "#d1fae5", border: "#10b981", text: "#064e3b" },
+        { bg: "#ede9fe", border: "#8b5cf6", text: "#4c1d95" },
+        { bg: "#fef3c7", border: "#f59e0b", text: "#78350f" },
+        { bg: "#ffe4e6", border: "#f43f5e", text: "#881337" },
+        { bg: "#cffafe", border: "#06b6d4", text: "#164e63" },
+        { bg: "#fae8ff", border: "#d946ef", text: "#701a75" },
+        { bg: "#ecfccb", border: "#84cc16", text: "#365314" }
+      ];
+
+      let minH = 7, maxH = 20;
+      activeItems.forEach(({ grp }) => grp.slots.forEach(s => {
+        if (Number(s.start) < minH) minH = Number(s.start);
+        if (Number(s.end) > maxH) maxH = Number(s.end);
+      }));
+      maxH = Math.min(22, Math.max(maxH, minH + 6));
+
+      const hoursCount = maxH - minH;
+      const W = 1500;
+      const padX = 44;
+      const headerH = 115;
+      const dayHeaderH = 44;
+      const rowH = 58;
+      const footerH = 46;
+      const H = headerH + dayHeaderH + hoursCount * rowH + footerH;
+      const timeColW = 92;
+      const dayColW = (W - padX * 2 - timeColW) / PLANNER_DAYS.length;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Fondo blanco
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, W, H);
+
+      // Encabezado
+      const totalCred = activeItems.reduce((a, x) => a + (Number(x.sc.cred) || 0), 0);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "800 26px Inter, system-ui, sans-serif";
+      ctx.fillText("Mi Horario Semanal", padX, 48);
+
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 15px Inter, system-ui, sans-serif";
+      ctx.fillText(`${plan.title}  ·  ${activeItems.length} cursos (${totalCred} créditos)`, padX, 78);
+
+      // Encabezados de días
+      const tableTop = headerH;
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(padX, tableTop, W - padX * 2, dayHeaderH);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 15px Inter, system-ui, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("Hora", padX + timeColW / 2, tableTop + 28);
+      PLANNER_DAYS.forEach((d, i) => {
+        ctx.fillText(d.label, padX + timeColW + dayColW * (i + 0.5), tableTop + 28);
+      });
+
+      // Cuadrícula de horas
+      for (let i = 0; i <= hoursCount; i++) {
+        const y = tableTop + dayHeaderH + i * rowH;
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, y);
+        ctx.lineTo(W - padX, y);
+        ctx.stroke();
+
+        if (i < hoursCount) {
+          ctx.fillStyle = "#f8fafc";
+          ctx.fillRect(padX, y + 1, timeColW - 1, rowH - 2);
+          ctx.fillStyle = "#475569";
+          ctx.font = "700 13px monospace";
+          ctx.textAlign = "center";
+          ctx.fillText(`${String(minH + i).padStart(2, "0")}:00`, padX + timeColW / 2, y + 24);
+        }
+      }
+
+      // Líneas verticales
+      for (let i = 0; i <= PLANNER_DAYS.length; i++) {
+        const x = padX + timeColW + i * dayColW;
+        ctx.strokeStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.moveTo(x, tableTop + dayHeaderH);
+        ctx.lineTo(x, tableTop + dayHeaderH + hoursCount * rowH);
+        ctx.stroke();
+      }
+
+      // Bloques de cursos
+      const dayIndexMap = { L: 0, K: 1, M: 2, J: 3, V: 4, S: 5 };
+      const drawRoundRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      };
+
+      activeItems.forEach(({ sc, grp, idx }) => {
+        const pal = palette[idx % palette.length];
+        grp.slots.forEach(slot => {
+          const st = Math.max(minH, Number(slot.start));
+          const en = Math.min(maxH, Number(slot.end));
+          if (en <= st) return;
+          (slot.days || []).forEach(day => {
+            const dIdx = dayIndexMap[day];
+            if (dIdx === undefined) return;
+            const x = padX + timeColW + dIdx * dayColW + 5;
+            const y = tableTop + dayHeaderH + (st - minH) * rowH + 4;
+            const bw = dayColW - 10;
+            const bh = (en - st) * rowH - 8;
+
+            drawRoundRect(x, y, bw, bh, 10);
+            ctx.fillStyle = pal.bg;
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = pal.border;
+            ctx.stroke();
+
+            ctx.fillStyle = pal.text;
+            ctx.textAlign = "left";
+            ctx.font = "800 14px Inter, system-ui, sans-serif";
+            ctx.fillText(`${sc.code} · G${grp.number}`, x + 10, y + 22, bw - 20);
+
+            ctx.font = "600 12px Inter, system-ui, sans-serif";
+            ctx.fillText(sc.name, x + 10, y + 40, bw - 20);
+
+            if (bh >= 70) {
+              ctx.font = "500 11px Inter, system-ui, sans-serif";
+              const sub = `${String(st).padStart(2, "0")}:00 - ${String(en).padStart(2, "0")}:00${grp.prof ? " · " + grp.prof : ""}`;
+              ctx.fillText(sub, x + 10, y + 58, bw - 20);
+            }
+          });
+        });
+      });
+
+      // Marca de agua discreta
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "600 12px Inter, system-ui, sans-serif";
+      ctx.textAlign = "right";
+      ctx.fillText("Generado con Mallas Curriculares Interactivas · Troms", W - padX, H - 16);
+
+      const link = document.createElement("a");
+      link.download = `horario_${slugify(plan.title)}.png`;
+      link.href = canvas.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("¡Horario descargado como imagen PNG!");
+    }
+
+    /* ----- 3B. EXPORTAR HORARIO A CALENDARIO (.ics) ----- */
+    function exportScheduleICS() {
+      const plan = getActivePlan();
+      const state = getPlannerState(plan.id);
+      const activeItems = (state.selectedCourses || [])
+        .map(sc => ({ sc, grp: (sc.groups || []).find(g => g.id === sc.activeGroupId) }))
+        .filter(x => x.grp && (x.grp.slots || []).length > 0);
+
+      if (activeItems.length === 0) {
+        showToast("Selecciona al menos un grupo con horario antes de exportar el calendario.");
+        return;
+      }
+
+      const dayToJs = { L: 1, K: 2, M: 3, J: 4, V: 5, S: 6 };
+      const dayToIcs = { L: "MO", K: "TU", M: "WE", J: "TH", V: "FR", S: "SA" };
+      const pad2 = n => String(n).padStart(2, "0");
+      const now = new Date();
+      const stamp = `${now.getUTCFullYear()}${pad2(now.getUTCMonth() + 1)}${pad2(now.getUTCDate())}T${pad2(now.getUTCHours())}${pad2(now.getUTCMinutes())}00Z`;
+
+      const getNextDateForWeekday = (targetJsDay) => {
+        const d = new Date();
+        const diff = (targetJsDay - d.getDay() + 7) % 7;
+        d.setDate(d.getDate() + diff);
+        return `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+      };
+
+      const esc = s => (s || "").replace(/[\\,;]/g, "\\$&").replace(/\r?\n/g, "\\n");
+      const lines = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//Mallas Curriculares UCR//Troms//ES",
+        "CALSCALE:GREGORIAN"
+      ];
+
+      let evIdx = 0;
+      activeItems.forEach(({ sc, grp }) => {
+        grp.slots.forEach(slot => {
+          const stH = pad2(Number(slot.start) || 7);
+          const enH = pad2(Number(slot.end) || 9);
+          (slot.days || []).forEach(day => {
+            if (!dayToJs[day]) return;
+            const dateStr = getNextDateForWeekday(dayToJs[day]);
+            evIdx++;
+            lines.push(
+              "BEGIN:VEVENT",
+              `UID:mallas-ucr-${Date.now()}-${evIdx}@troms`,
+              `DTSTAMP:${stamp}`,
+              `SUMMARY:${esc(sc.code + " - " + sc.name + " (G" + grp.number + ")")}`,
+              `DESCRIPTION:${esc("Carrera: " + plan.title + (grp.prof ? " | " + grp.prof : ""))}`,
+              `DTSTART:${dateStr}T${stH}0000`,
+              `DTEND:${dateStr}T${enH}0000`,
+              `RRULE:FREQ=WEEKLY;COUNT=16;BYDAY=${dayToIcs[day]}`,
+              "END:VEVENT"
+            );
+          });
+        });
+      });
+
+      lines.push("END:VCALENDAR");
+      downloadFile(`horario_${slugify(plan.title)}.ics`, lines.join("\r\n"), "text/calendar;charset=utf-8");
+      showToast("¡Calendario .ics descargado! Ábrelo para importarlo en Google o Apple Calendar.");
+    }
+
+    function initPhase2Extras() {
+      const critBtn = document.getElementById("btnOpenCriticalPath");
+      if (critBtn) critBtn.addEventListener("click", openCriticalPathModal);
+
+      const hlCritBtn = document.getElementById("btnHighlightCriticalOnGrid");
+      if (hlCritBtn) hlCritBtn.addEventListener("click", highlightCriticalPathOnGrid);
+    }
+      
     // Inicialización al cargar la página
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
       detectInitialAdminMode();
       initEvents();
       initPhase1Extras();
+      initPhase2Extras();
 
       // Si el enlace trae ?plan=id-del-plan, abrir esa carrera directo; si no, mostrar el menú de inicio
       let requestedPlan = null;
