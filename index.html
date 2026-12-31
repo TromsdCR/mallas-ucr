@@ -2411,7 +2411,7 @@
     /**
      * Cambia a la pantalla de inicio (menú principal de carreras).
      */
-    function showHomeView() {
+     function showHomeView(pushHistory = true) {
       currentView = "home";
       document.body.classList.add("view-home");
       document.getElementById("homeContainer").classList.remove("hidden");
@@ -2432,11 +2432,15 @@
       renderPlanSelector();
       renderHomeView();
 
-      try {
+     try {
         const url = new URL(window.location.href);
         if (url.searchParams.has("plan")) {
           url.searchParams.delete("plan");
-          window.history.replaceState({}, "", url.toString());
+          if (pushHistory) {
+            window.history.pushState({ view: "home" }, "", url.toString());
+          } else {
+            window.history.replaceState({ view: "home" }, "", url.toString());
+          }
         }
       } catch (e) {}
 
@@ -2446,7 +2450,7 @@
     /**
      * Abre una carrera específica y oculta el menú de inicio.
      */
-    function openPlanView(planId) {
+    function openPlanView(planId, pushHistory = true) {
       if (planId && plans.some(p => p.id === planId)) {
         activePlanId = planId;
       }
@@ -2458,7 +2462,11 @@
       try {
         const url = new URL(window.location.href);
         url.searchParams.set("plan", activePlanId);
-        window.history.replaceState({}, "", url.toString());
+        if (pushHistory) {
+          window.history.pushState({ view: "plan", planId: activePlanId }, "", url.toString());
+        } else {
+          window.history.replaceState({ view: "plan", planId: activePlanId }, "", url.toString());
+        }
       } catch (e) {}
 
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5651,10 +5659,20 @@
       } catch (e) {}
 
       if (requestedPlan && plans.some(p => p.id === requestedPlan)) {
-        openPlanView(requestedPlan);
+        openPlanView(requestedPlan, false);
       } else {
-        showHomeView();
+        showHomeView(false);
       }
+
+      window.addEventListener("popstate", () => {
+        const reqPlan = new URLSearchParams(window.location.search).get("plan");
+        if (reqPlan && plans.some(p => p.id === reqPlan)) {
+          openPlanView(reqPlan, false);
+        } else {
+          showHomeView(false);
+        }
+      });
+
 
       loadRemoteCatalog();
     });
