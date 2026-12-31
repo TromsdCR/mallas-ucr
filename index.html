@@ -879,6 +879,165 @@
         print-color-adjust: exact;
       }
     }
+
+      /* =========================================================================
+       MODO OSCURO (Dark Mode) — Se desactiva automáticamente al imprimir PDF
+       ========================================================================= */
+    body.dark-mode {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    body.dark-mode .sheet,
+    body.dark-mode .bg-white {
+      background-color: #111827 !important;
+      border-color: #1f2937 !important;
+      color: #e2e8f0;
+    }
+    body.dark-mode .bg-slate-50,
+    body.dark-mode .bg-slate-100 {
+      background-color: #1e293b !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .bg-slate-200\/50 {
+      background-color: #111827 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .text-slate-900,
+    body.dark-mode .text-slate-800,
+    body.dark-mode .doc-header h1,
+    body.dark-mode .doc-header .inst,
+    body.dark-mode .doc-header .meta strong,
+    body.dark-mode .cycle-roman,
+    body.dark-mode .cycle-credits,
+    body.dark-mode .section-banner h2 {
+      color: #f8fafc !important;
+    }
+    body.dark-mode .text-slate-700,
+    body.dark-mode .text-slate-600,
+    body.dark-mode .doc-header .meta,
+    body.dark-mode .credits-col-title,
+    body.dark-mode .footnotes,
+    body.dark-mode .req-text-stack {
+      color: #cbd5e1 !important;
+    }
+    body.dark-mode .text-slate-500,
+    body.dark-mode .text-slate-400 {
+      color: #94a3b8 !important;
+    }
+    body.dark-mode .border-slate-200,
+    body.dark-mode .border-slate-300,
+    body.dark-mode .doc-header,
+    body.dark-mode .footnotes {
+      border-color: #334155 !important;
+    }
+    body.dark-mode .section-banner {
+      border-bottom-color: #475569 !important;
+    }
+    body.dark-mode input,
+    body.dark-mode select,
+    body.dark-mode textarea {
+      background-color: #0f172a !important;
+      color: #f1f5f9 !important;
+      border-color: #334155 !important;
+    }
+    body.dark-mode .course-pill {
+      background-color: #1e293b;
+      border-color: #64748b;
+    }
+    body.dark-mode .course-code,
+    body.dark-mode .course-cred {
+      color: #f8fafc;
+    }
+    body.dark-mode .course-name {
+      color: #cbd5e1;
+    }
+    body.dark-mode .course-split-bottom {
+      border-top-color: #64748b;
+    }
+    body.dark-mode .course-pill.is-selected {
+      background: #f8fafc;
+      border-color: #f8fafc;
+    }
+    body.dark-mode .course-pill.is-selected .course-code,
+    body.dark-mode .course-pill.is-selected .course-name,
+    body.dark-mode .course-pill.is-selected .course-cred {
+      color: #0f172a;
+    }
+    body.dark-mode .course-pill.is-req {
+      background: #451a03;
+      border-color: #f59e0b;
+    }
+    body.dark-mode .course-pill.is-co {
+      background: #172554;
+      border-color: #3b82f6;
+    }
+    body.dark-mode .course-pill.is-unlock {
+      background: #064e3b;
+      border-color: #10b981;
+    }
+    body.dark-mode .course-pill.is-passed,
+    body.dark-mode .course-split-top.is-passed,
+    body.dark-mode .course-split-bottom.is-passed {
+      background: #064e3b;
+      border-color: #10b981;
+    }
+    body.dark-mode .course-pill.is-enrolled,
+    body.dark-mode .course-split-top.is-enrolled,
+    body.dark-mode .course-split-bottom.is-enrolled {
+      background: #172554;
+      border-color: #3b82f6;
+    }
+    body.dark-mode .course-pill.is-failed,
+    body.dark-mode .course-split-top.is-failed,
+    body.dark-mode .course-split-bottom.is-failed {
+      background: #450a0a;
+      border-color: #ef4444;
+    }
+    body.dark-mode .co-badge {
+      background: #1e3a8a;
+      color: #bfdbfe;
+      border-color: #3b82f6;
+    }
+    body.dark-mode .elbow-arrow path {
+      stroke: #cbd5e1;
+    }
+    body.dark-mode .elbow-arrow polygon {
+      fill: #cbd5e1;
+    }
+    body.dark-mode .dashed-line {
+      border-top-color: #64748b;
+    }
+    body.dark-mode .milestone-tag {
+      background: #1e293b;
+      border-color: #475569;
+      color: #e2e8f0;
+    }
+    body.dark-mode .diamond-box::before {
+      background: #1e293b;
+      border-color: #94a3b8;
+    }
+    body.dark-mode .diamond-label {
+      color: #f8fafc;
+    }
+    body.dark-mode .cycle-approve-btn {
+      background: #1e293b;
+      border-color: #475569;
+      color: #cbd5e1;
+    }
+    @media print {
+      body.dark-mode,
+      body.dark-mode .sheet,
+      body.dark-mode .course-pill {
+        background: #ffffff !important;
+        color: #111827 !important;
+      }
+      body.dark-mode .course-code,
+      body.dark-mode .course-name,
+      body.dark-mode .course-cred {
+        color: #111827 !important;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen pb-8 flex flex-col">
@@ -936,6 +1095,12 @@
         </label>
         <button type="button" onclick="window.print()" class="plan-only px-2.5 py-1.5 rounded-lg bg-white text-slate-900 hover:bg-slate-100 text-xs font-bold transition">
           PDF
+        </button>
+        <button id="btnOpenBackup" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 transition" title="Guardar o cargar respaldo de tu avance, historial y horarios">
+          💾 <span class="hidden md:inline">Respaldo</span>
+        </button>
+        <button id="btnToggleDark" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-100 transition" title="Cambiar entre modo claro y modo oscuro">
+          🌙
         </button>
         <button id="btnExitAdmin" type="button" class="admin-only px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-200 text-xs font-semibold transition" title="Salir del Modo Admin y volver a la vista pública">
           Salir Admin
@@ -1110,6 +1275,18 @@
     <p class="text-[11px] text-slate-500">
       Herramienta independiente creada para la comunidad estudiantil. Los planes de estudio oficiales, siglas y reglamentos pertenecen a la Universidad de Costa Rica (UCR). Verifique siempre la información oficial en el SAE o en su unidad académica.
     </p>
+    <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+      <a href="https://github.com/TromsdCR/mallas-ucr/issues/new?title=Reporte+de+error+en+malla&body=Carrera%3A%0ACurso+o+secci%C3%B3n%3A%0ADescripci%C3%B3n+del+error%3A"
+         target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-slate-300 hover:border-slate-400 text-[11px] font-semibold text-slate-700 transition">
+        🐞 Reportar error
+      </a>
+      <a href="https://github.com/TromsdCR/mallas-ucr/issues/new?title=Sugerir+nueva+carrera&body=Nombre+de+la+carrera%3A%0AC%C3%B3digo+de+carrera%3A%0AEnlace+al+plan+de+estudios+%28o+adjuntar+PDF%29%3A"
+         target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white border border-slate-300 hover:border-slate-400 text-[11px] font-semibold text-slate-700 transition">
+        💡 Sugerir carrera
+      </a>
+    </div>
     <p id="catalogSourceBadge" class="text-[10px] text-slate-400 pt-1"></p>
   </footer>
 
@@ -1473,6 +1650,37 @@
     </div>
   </div>
 
+  <!-- =========================================================================
+       MODAL: RESPALDO DE AVANCE PERSONAL (Exportar / Importar progreso)
+       ========================================================================= -->
+  <div id="modalUserBackup" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-6 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3 mb-4">
+        <h3 class="text-base font-bold text-slate-900">Respaldo de tu Avance Personal</h3>
+        <button onclick="closeModal('modalUserBackup')" class="text-slate-400 hover:text-slate-700 text-xl font-bold px-2">&times;</button>
+      </div>
+
+      <p class="text-xs text-slate-600 leading-relaxed mb-4">
+        Tu progreso (cursos aprobados, historial de notas y horarios planeados) se guarda en este navegador. Descarga un archivo de respaldo para pasarlo a tu celular, otra computadora o evitar perderlo si borras caché.
+      </p>
+
+      <div class="space-y-3">
+        <button id="btnExportUserBackup" type="button"
+          class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+          ⬇ Descargar mi respaldo (.json)
+        </button>
+
+        <label class="block w-full text-center px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition">
+          ⬆ Cargar respaldo desde archivo (.json)
+          <input id="importUserBackupInput" type="file" accept=".json" class="hidden" />
+        </label>
+      </div>
+
+      <div class="flex justify-end mt-5 pt-3 border-t border-slate-200">
+        <button onclick="closeModal('modalUserBackup')" class="px-4 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700">Cerrar</button>
+      </div>
+    </div>
+  </div>
   <!-- TOAST DE NOTIFICACIONES -->
   <div id="toast" class="no-print fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700 transition-all"></div>
 
@@ -5646,11 +5854,99 @@
       });
     }
 
+    /* =========================================================================
+       MODO OSCURO Y RESPALDO DE AVANCE PERSONAL
+       ========================================================================= */
+    const DARK_MODE_KEY = "mallas_ucr_dark_v1";
+
+    function applyDarkMode(enabled) {
+      document.body.classList.toggle("dark-mode", Boolean(enabled));
+      const btn = document.getElementById("btnToggleDark");
+      if (btn) btn.textContent = enabled ? "☀️" : "🌙";
+      try { localStorage.setItem(DARK_MODE_KEY, enabled ? "1" : "0"); } catch (e) {}
+    }
+
+    function initPhase1Extras() {
+      // 1. Modo Oscuro
+      try {
+        const saved = localStorage.getItem(DARK_MODE_KEY);
+        if (saved === "1") applyDarkMode(true);
+      } catch (e) {}
+
+      const darkBtn = document.getElementById("btnToggleDark");
+      if (darkBtn) {
+        darkBtn.addEventListener("click", () => {
+          applyDarkMode(!document.body.classList.contains("dark-mode"));
+        });
+      }
+
+      // 2. Respaldo Personal (Exportar / Importar)
+      const openBackupBtn = document.getElementById("btnOpenBackup");
+      if (openBackupBtn) {
+        openBackupBtn.addEventListener("click", () => openModal("modalUserBackup"));
+      }
+
+      const exportBackupBtn = document.getElementById("btnExportUserBackup");
+      if (exportBackupBtn) {
+        exportBackupBtn.addEventListener("click", () => {
+          const payload = {
+            app: "mallas-ucr-backup",
+            version: 1,
+            exportedAt: new Date().toISOString(),
+            passedMap,
+            historyMap,
+            plannerMap
+          };
+          const dateTag = new Date().toISOString().slice(0, 10);
+          downloadFile(`respaldo_mallas_ucr_${dateTag}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+          showToast("¡Respaldo descargado con éxito!");
+        });
+      }
+
+      const importBackupInput = document.getElementById("importUserBackupInput");
+      if (importBackupInput) {
+        importBackupInput.addEventListener("change", (e) => {
+          const file = e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const data = JSON.parse(reader.result);
+              if (!data || data.app !== "mallas-ucr-backup") {
+                showToast("Este archivo no es un respaldo válido de Mallas UCR.");
+                return;
+              }
+              askConfirm(
+                "Cargar respaldo personal",
+                "Esto reemplazará tus cursos aprobados, historial y horarios guardados en este dispositivo por los del archivo. ¿Deseas continuar?",
+                () => {
+                  passedMap = data.passedMap || {};
+                  historyMap = data.historyMap || {};
+                  plannerMap = data.plannerMap || {};
+                  saveProgress();
+                  saveHistory();
+                  savePlanner();
+                  closeModal("modalUserBackup");
+                  if (currentView === "home") renderHomeView();
+                  else renderActivePlan();
+                  showToast("¡Respaldo restaurado correctamente!");
+                }
+              );
+            } catch (err) {
+              showToast("No se pudo leer el archivo de respaldo.");
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = "";
+        });
+      }
+    }
     // Inicialización al cargar la página
     document.addEventListener("DOMContentLoaded", () => {
       loadState();
       detectInitialAdminMode();
       initEvents();
+      initPhase1Extras();
 
       // Si el enlace trae ?plan=id-del-plan, abrir esa carrera directo; si no, mostrar el menú de inicio
       let requestedPlan = null;
