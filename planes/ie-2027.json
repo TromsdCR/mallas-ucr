@@ -9,10 +9,9 @@
 "title": "Bachillerato y Licenciatura en Ingeniería Eléctrica",
 "subtitle": "Resolución VD-13859-2026, del 13 de octubre de 2026 · Plan 2027",
 "footnotes": [
-"* TCU: Para optar por el grado de Bachillerato o Licenciatura se deben aprobar 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
 " Estos cursos incluyen lecciones de laboratorio semanales.",
-"*** Bachillerato: Se puede solicitar el título de Bachillerato en Ingeniería Eléctrica al aprobar el TCU y todos los cursos hasta el VIII ciclo inclusive (142 créditos).",
-"Transición y convalidaciones: Activa el botón 'Ver equivalencias' arriba para ver el ciclo de apertura (Cuadro 9.6) y la convalidación desde el plan anterior (Cuadro 9.7) de cada curso.",
+"Licenciatura y TFG: Al concluir los Ciclos IX y X (172 créditos totales) y el Trabajo Final de Graduación se opta por el grado de Licenciatura en Ingeniería Eléctrica.",
+"Transición y convalidaciones: Activa el botón 'Equivalencias / Transición' arriba para ver el ciclo de apertura (Cuadro 9.6) y la convalidación desde el plan anterior (Cuadro 9.7) de cada curso.",
 "Traslado voluntario: Quienes deseen trasladarse desde el plan anterior deben entregar la plantilla firmada en la Dirección durante las 2 semanas previas al inicio de la prematrícula ordinaria y respetar el calendario de apertura de cursos."
 ],
 "cycles": [
@@ -97,8 +96,12 @@
 "roman": "VIII",
 "milestoneAfter": {
 "tag": "Opción a Bachillerato en Ingeniería Eléctrica (142 créditos + TCU aprobado)",
-"diamond": "Bach.***"
+"diamond": "Bach."
 },
+"footnotes": [
+" TCU: Para optar por el grado de Bachillerato o Licenciatura se deben aprobar 300 horas de Trabajo Comunal Universitario (requiere 50% de créditos aprobados y SR-I).",
+"* Bachillerato: Se puede solicitar el título de Bachillerato en Ingeniería Eléctrica al aprobar el TCU y todos los cursos hasta el VIII ciclo inclusive (142 créditos)."
+],
 "courses": [
 { "code": "IE2207", "name": "Energías Renovables y Almacenamiento", "cred": 3, "req": ["IE2206"], "co": [], "equiv": "Abre: II-2030 · No convalidable" },
 { "code": "IE2208", "name": "Transmisión y Distribución de Potencia", "cred": 3, "req": ["IE2206"], "co": [], "equiv": "Abre: II-2030 · Conv: IE0365" },
