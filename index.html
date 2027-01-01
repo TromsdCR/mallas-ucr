@@ -20,6 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+  
   <style>
     /* =========================================================================
        ESTILOS DEL DOCUMENTO DE MALLA CURRICULAR (Estilo Ingeniería Eléctrica)
@@ -1074,6 +1075,59 @@
       background: #4c0519 !important;
       border-color: #fb7185 !important;
     }
+
+    /* Etiquetas interactivas de requisitos en la lista de optativas */
+    .opt-req-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      margin: 2px 4px 0 0;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .opt-req-chip:hover {
+      background: #e0f2fe;
+      border-color: #38bdf8;
+      color: #0369a1;
+    }
+    .opt-req-chip.is-met {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+      color: #065f46;
+    }
+    .opt-req-chip.is-co {
+      background: #eff6ff;
+      border-color: #bfdbfe;
+      color: #1d4ed8;
+    }
+    body.dark-mode .opt-req-chip {
+      background: #1e293b;
+      border-color: #475569;
+      color: #e2e8f0;
+    }
+    body.dark-mode .opt-req-chip:hover {
+      background: #0c4a6e;
+      border-color: #38bdf8;
+      color: #e0f2fe;
+    }
+    body.dark-mode .opt-req-chip.is-met {
+      background: #064e3b;
+      border-color: #10b981;
+      color: #d1fae5;
+    }
+    body.dark-mode .opt-req-chip.is-co {
+      background: #1e3a8a;
+      border-color: #3b82f6;
+      color: #dbeafe;
+    }
+
   </style>
 </head>
 <body class="min-h-screen pb-8 flex flex-col">
@@ -3245,19 +3299,46 @@
       }
 
       if (plan.optatives && plan.optatives.length > 0) {
+        const normLookup = buildNormalizedCourseLookup();
+        const passedNorm = new Set(Array.from(statusSets.passed).map(normalizeCodeKey));
+
+        const renderReqChip = (rawCode, isCo = false) => {
+          const nk = normalizeCodeKey(rawCode);
+          const entry = normLookup.get(nk);
+          const courseName = entry ? (entry.isSplit ? entry.mainName : entry.name) : "";
+          const isMet = entry && entry.isSplit
+            ? (passedNorm.has(normalizeCodeKey(entry.mainCode)) && passedNorm.has(normalizeCodeKey(entry.labCode)))
+            : passedNorm.has(nk);
+          const chipCls = isMet ? "is-met" : (isCo ? "is-co" : "");
+          const prefix = isMet ? "✓ " : (isCo ? "CO: " : "↳ ");
+          const safeCode = rawCode.replace(/'/g, "\\'");
+          return `<button type="button" onclick="jumpToCourseInGrid('${safeCode}')" class="opt-req-chip ${chipCls}" title="Clic para ubicar ${rawCode} en la malla">${prefix}<strong>${rawCode}</strong>${courseName ? ` · ${courseName}` : ""}</button>`;
+        };
+
         html += `
           <section class="sheet">
             <header class="doc-header">
               <div class="inst">${plan.institution || ""}</div>
               <h1>${plan.optativesTitle || "Cursos Optativos"}</h1>
+              <p class="text-[11px] text-slate-500 mt-1">Haz clic en cualquier curso requisito para ubicarlo y resaltarlo directamente en la malla.</p>
             </header>
             <div class="optativos-grid">
-              ${plan.optatives.map(opt => `
-                <div class="opt-item">
-                  <strong class="text-slate-900">${opt.code}</strong> ${opt.name}
-                  <span class="text-slate-500 italic">(${opt.req ? "req. " + opt.req : "sin req."})</span>
-                </div>
-              `).join("")}
+              ${plan.optatives.map(opt => {
+                const { reqCodes, coCodes } = parseOptativeReqsAndCos(opt);
+                const cleanName = (opt.name || "").replace(/\s*\(CO:\s*[^)]+\)/i, "");
+                const chipsHTML = (reqCodes.length === 0 && coCodes.length === 0)
+                  ? `<span class="text-[10.5px] text-emerald-700 font-semibold italic">Sin requisitos</span>`
+                  : `<div class="flex flex-wrap items-center mt-1">
+                      ${reqCodes.map(rc => renderReqChip(rc, false)).join("")}
+                      ${coCodes.map(cc => renderReqChip(cc, true)).join("")}
+                    </div>`;
+                return `
+                  <div class="opt-item">
+                    <div><strong class="text-slate-900">${opt.code}</strong> ${cleanName}</div>
+                    ${chipsHTML}
+                  </div>
+                `;
+              }).join("")}
             </div>
           </section>
         `;
@@ -3746,6 +3827,111 @@
      * Determina los cursos disponibles para matricular en el próximo semestre
      * a partir de los aprobados y (opcionalmente) asumiendo aprobados los que están en curso.
      */
+
+        function isOptativePlaceholder(course) {
+      const code = (course.code || "").toUpperCase();
+      const name = (course.name || "").toLowerCase();
+      return /^(?:OPT\d*|OPT-|IE-OPT)/i.test(code) || /\boptativ[oa]\b/i.test(name);
+    }
+
+    function parseOptativeReqsAndCos(opt) {
+      const rawReq = (opt.req || "").trim();
+      const reqCodes = (!rawReq || /^sin\s+req/i.test(rawReq))
+        ? []
+        : rawReq.split(/[,;]+/).map(s => s.trim()).filter(Boolean);
+
+      const coCodes = [];
+      const coMatch = (opt.name || "").match(/\(CO:\s*([^)]+)\)/i);
+      if (coMatch) {
+        coMatch[1].split(/[,;]+/).map(s => s.trim()).filter(Boolean).forEach(c => coCodes.push(c));
+      }
+      return { reqCodes, coCodes };
+    }
+
+    function getMatchingOptativesPool(plan, slotCode, slotName, cycleLabel) {
+      const allOpts = plan.optatives || [];
+      if (allOpts.length === 0) return [];
+
+      const text = `${slotCode} ${slotName} ${cycleLabel}`;
+      let pool = [];
+
+      const blockMatch = text.match(/Bloque\s+([AB])\b/i);
+      if (blockMatch) {
+        const rx = new RegExp(`Bloque\\s+${blockMatch[1]}\\b`, "i");
+        pool = allOpts.filter(o => rx.test(o.name || ""));
+      }
+
+      if (pool.length === 0) {
+        const cycMatch = text.match(/\b(V|VI|VII|VIII|IX|X)\s*Ciclo\b|Ciclo\s+(V|VI|VII|VIII|IX|X)\b/i);
+        const roman = cycMatch ? (cycMatch[1] || cycMatch[2]) : null;
+        if (roman) {
+          const rx = new RegExp(`\\[${roman}\\s+Ciclo\\b`, "i");
+          pool = allOpts.filter(o => rx.test(o.name || ""));
+        }
+      }
+
+      if (pool.length === 0) {
+        if (/microprocesadores/i.test(text)) {
+          pool = allOpts.filter(o => /microproc/i.test(o.name || ""));
+        } else if (/computadoras/i.test(text)) {
+          pool = allOpts.filter(o => /comp/i.test(o.name || ""));
+        } else if (/licenciatura/i.test(text)) {
+          pool = allOpts.filter(o => /\[Lic\./i.test(o.name || ""));
+        } else if (/bachillerato/i.test(text)) {
+          pool = allOpts.filter(o => /\[Bach\./i.test(o.name || ""));
+        }
+      }
+
+      return pool.length > 0 ? pool : allOpts;
+    }
+
+    function buildNormalizedCourseLookup() {
+      const rawMap = buildCourseLookupMap();
+      const normMap = new Map();
+      rawMap.forEach((entry, key) => {
+        normMap.set(normalizeCodeKey(key), entry);
+      });
+      return normMap;
+    }
+
+    function jumpToCourseInGrid(rawCode) {
+      const targetNorm = normalizeCodeKey(rawCode);
+      if (!targetNorm) return;
+
+      if (clickMode === "history" || clickMode === "planner") {
+        const depsBtn = document.getElementById("modeDepsBtn");
+        if (depsBtn) depsBtn.click();
+      }
+
+      const findPill = () => Array.from(document.querySelectorAll(".course-pill")).find(p =>
+        normalizeCodeKey(p.dataset.code) === targetNorm ||
+        normalizeCodeKey(p.dataset.labCode) === targetNorm
+      );
+
+      let pill = findPill();
+      if (pill) {
+        const enfBlock = pill.closest(".enfasis-block");
+        if (enfBlock && enfBlock.style.display === "none") {
+          const enfSel = document.getElementById("enfasisFilter");
+          if (enfSel) {
+            enfSel.value = "all";
+            renderActivePlan();
+            pill = findPill();
+          }
+        }
+      }
+
+      if (!pill) {
+        showToast(`No se encontró el curso ${rawCode} en la malla actual.`);
+        return;
+      }
+
+      clearHighlights();
+      highlightCourse(pill);
+      pill.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    
     function getEligibleCoursesForPlanner(plan, assumeEnrolledPassed) {
       const statusSets = getCourseStatusSets(plan.id);
       const effectivePassed = new Set(statusSets.passed);
@@ -3754,6 +3940,7 @@
       }
 
       const lookup = buildCourseLookupMap();
+      const normLookup = buildNormalizedCourseLookup();
       const enfSel = document.getElementById("enfasisFilter");
       const selectedEnfId = (plan.emphases && plan.emphases.length > 0 && enfSel) ? (enfSel.value || "all") : "all";
       const cyclesToScan = [];
@@ -3823,9 +4010,7 @@
         });
       });
 
-      // Validación iterativa de correquisitos:
-      // Un curso solo puede matricularse si sus correquisitos ya están aprobados
-      // o también son elegibles para llevarse en este mismo semestre.
+      // 1. Validación iterativa de correquisitos
       const eligibleSet = new Set(eligible.map(c => c.code));
       let changed = true;
       while (changed) {
@@ -3841,6 +4026,42 @@
           if (!allCosAvailable) {
             eligibleSet.delete(cand.code);
             changed = true;
+          }
+        }
+      }
+
+      // 2. Validación de optativas: solo habilitar el espacio si al menos una
+      //    optativa real de ese bloque cumple con todos sus requisitos y correquisitos.
+      const effectivePassedNorm = new Set(Array.from(effectivePassed).map(normalizeCodeKey));
+      const eligibleNorm = new Set(Array.from(eligibleSet).map(normalizeCodeKey));
+
+      if (plan.optatives && plan.optatives.length > 0) {
+        const isCodeSatisfied = (codeStr, allowParallel) => {
+          const nk = normalizeCodeKey(codeStr);
+          const entry = normLookup.get(nk);
+          if (!entry) return true;
+          const needed = entry.isSplit
+            ? [normalizeCodeKey(entry.mainCode), normalizeCodeKey(entry.labCode)]
+            : [nk];
+          return needed.every(k => effectivePassedNorm.has(k) || (allowParallel && eligibleNorm.has(k)));
+        };
+
+        for (const cand of eligible) {
+          if (!eligibleSet.has(cand.code) || !isOptativePlaceholder(cand)) continue;
+          const pool = getMatchingOptativesPool(plan, cand.code, cand.name, cand.cycleLabel);
+          if (pool.length === 0) continue;
+
+          const unlockedOpts = pool.filter(opt => {
+            const { reqCodes, coCodes } = parseOptativeReqsAndCos(opt);
+            const reqsOk = reqCodes.every(rc => isCodeSatisfied(rc, false));
+            const cosOk = coCodes.every(cc => isCodeSatisfied(cc, true));
+            return reqsOk && cosOk;
+          });
+
+          if (unlockedOpts.length === 0) {
+            eligibleSet.delete(cand.code);
+          } else {
+            cand.name = `${cand.name} (${unlockedOpts.length} ${unlockedOpts.length === 1 ? "opción" : "opciones"} habilitadas)`;
           }
         }
       }
