@@ -1424,14 +1424,7 @@ function renderActivePlan() {
     enfWrap.classList.add("hidden");
     enfWrap.classList.remove("flex");
   }
-    const prevVal = enfSel.value || "all";
-    enfSel.innerHTML = `<option value="all">Todos los énfasis (${plan.emphases.length})</option>` +
-      plan.emphases.map(e => `<option value="${e.id}">${e.title}</option>`).join("");
-    if ([...enfSel.options].some(o => o.value === prevVal)) enfSel.value = prevVal;
-  } else {
-    enfWrap.classList.add("hidden");
-    enfWrap.classList.remove("flex");
-  }
+
 
   // Calcular créditos dinámicos según el énfasis seleccionado
   const selectedEnfId = (plan.emphases && plan.emphases.length > 0) ? (enfSel.value || "all") : "all";
