@@ -1166,3 +1166,95 @@ body.dark-mode #modalSearchPlans .status-chip.bg-slate-900 {
   background-color: #2563eb !important;
   color: #ffffff !important;
 }
+
+/* =========================================================================
+ PRIORIDAD Y ALTO CONTRASTE AL SELECCIONAR CURSOS EN MODO OSCURO
+ (Evita que .is-passed / .is-enrolled / .is-failed tapen el resaltado)
+ ========================================================================= */
+body.dark-mode .course-pill.is-dimmed {
+opacity: 0.24;
+}
+
+/* 1. Curso seleccionado (blanco nítido con texto oscuro) */
+body.dark-mode .course-pill.is-selected {
+background: #f8fafc !important;
+border-color: #ffffff !important;
+box-shadow: 0 0 0 3px rgba(248, 250, 252, 0.28) !important;
+}
+body.dark-mode .course-pill.is-selected .course-code,
+body.dark-mode .course-pill.is-selected .course-name,
+body.dark-mode .course-pill.is-selected .course-cred {
+color: #0f172a !important;
+}
+body.dark-mode .course-pill.is-selected .passed-check {
+color: #059669 !important;
+}
+
+/* 2. Requisito (ámbar brillante) */
+body.dark-mode .course-pill.is-req {
+background: #78350f !important;
+border-color: #fbbf24 !important;
+border-width: 2.4px !important;
+box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.28) !important;
+}
+body.dark-mode .course-pill.is-req .course-code,
+body.dark-mode .course-pill.is-req .course-cred {
+color: #fef3c7 !important;
+}
+body.dark-mode .course-pill.is-req .course-name {
+color: #fde68a !important;
+}
+
+/* 3. Correquisito (azul cielo brillante) */
+body.dark-mode .course-pill.is-co {
+background: #1e3a8a !important;
+border-color: #60a5fa !important;
+border-width: 2.4px !important;
+box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.28) !important;
+}
+body.dark-mode .course-pill.is-co .course-code,
+body.dark-mode .course-pill.is-co .course-cred {
+color: #eff6ff !important;
+}
+body.dark-mode .course-pill.is-co .course-name {
+color: #bfdbfe !important;
+}
+
+/* 4. Desbloquea (verde menta brillante) */
+body.dark-mode .course-pill.is-unlock {
+background: #065f46 !important;
+border-color: #34d399 !important;
+border-width: 2.4px !important;
+box-shadow: 0 0 0 2px rgba(52, 211, 153, 0.28) !important;
+}
+body.dark-mode .course-pill.is-unlock .course-code,
+body.dark-mode .course-pill.is-unlock .course-cred {
+color: #ecfdf5 !important;
+}
+body.dark-mode .course-pill.is-unlock .course-name {
+color: #a7f3d0 !important;
+}
+
+/* Cursos divididos (Teoría + Lab): dejar ver el color de selección/requisito */
+body.dark-mode .course-pill.is-selected .course-split-top,
+body.dark-mode .course-pill.is-selected .course-split-bottom,
+body.dark-mode .course-pill.is-req .course-split-top,
+body.dark-mode .course-pill.is-req .course-split-bottom,
+body.dark-mode .course-pill.is-co .course-split-top,
+body.dark-mode .course-pill.is-co .course-split-bottom,
+body.dark-mode .course-pill.is-unlock .course-split-top,
+body.dark-mode .course-pill.is-unlock .course-split-bottom {
+background: transparent !important;
+}
+body.dark-mode .course-pill.is-selected .course-split-bottom {
+border-top-color: rgba(15, 23, 42, 0.25) !important;
+}
+body.dark-mode .course-pill.is-req .course-split-bottom {
+border-top-color: #fbbf24 !important;
+}
+body.dark-mode .course-pill.is-co .course-split-bottom {
+border-top-color: #60a5fa !important;
+}
+body.dark-mode .course-pill.is-unlock .course-split-bottom {
+border-top-color: #34d399 !important;
+}
