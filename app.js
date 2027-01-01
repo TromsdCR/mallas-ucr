@@ -1115,17 +1115,21 @@ function renderHomeView() {
 
   const buildPlanCardHTML = (p, isArchived = false) => {
     const stInfo = getStatusInfo(p.status);
-    const totalCreds = (p.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
-    const numCycles = (p.cycles || []).length;
-    const numEmphases = (p.emphases || []).length;
     const isPinned = favPlans.includes(p.id);
     const favEnfId = favEnfasisMap[p.id];
     const favEnfObj = (favEnfId && p.emphases) ? p.emphases.find(e => e.id === favEnfId) : null;
+    const activeCycles = [
+      ...(p.cycles || []),
+      ...(favEnfObj ? (favEnfObj.cycles || []) : [])
+    ];
+    const totalCreds = activeCycles.reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
+    const numCycles = activeCycles.length;
+    const numEmphases = (p.emphases || []).length;
 
-    // Calcular si el estudiante ya tiene avance guardado en esta carrera
+    // Calcular si el estudiante ya tiene avance guardado en esta carrera (incluyendo énfasis favorito)
     const statusSets = getCourseStatusSets(p.id);
     let passedCreds = 0;
-    (p.cycles || []).forEach(cyc => (cyc.courses || []).forEach(c => {
+    activeCycles.forEach(cyc => (cyc.courses || []).forEach(c => {
       passedCreds += getPassedCreditsForCourse(c, statusSets.passed);
     }));
     const pct = totalCreds > 0 ? Math.round((passedCreds / totalCreds) * 100) : 0;
