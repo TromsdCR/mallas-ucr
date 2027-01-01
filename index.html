@@ -3800,7 +3800,7 @@
             code,
             name,
             cred: Number(cred) || 0,
-            co: cos || [],
+            co: (cos || []).filter(c => c && c !== code),
             cycleLabel,
             isRetry: statusSets.failed.has(code),
             isCurrentlyEnrolled: statusSets.enrolled.has(code),
@@ -3813,15 +3813,39 @@
         (cyc.courses || []).forEach(c => {
           const splitInfo = parseSplitCourse(c);
           if (splitInfo) {
-            evaluateCandidate(splitInfo.mainCode, splitInfo.mainName, splitInfo.mainCred, c.req, [splitInfo.labCode], label);
-            evaluateCandidate(splitInfo.labCode, splitInfo.labName, splitInfo.labCred, c.req, [splitInfo.mainCode], label);
+            const mainCos = Array.from(new Set([...(c.co || []), splitInfo.labCode])).filter(x => x !== splitInfo.mainCode);
+            const labCos = [splitInfo.mainCode];
+            evaluateCandidate(splitInfo.mainCode, splitInfo.mainName, splitInfo.mainCred, c.req, mainCos, label);
+            evaluateCandidate(splitInfo.labCode, splitInfo.labName, splitInfo.labCred, c.req, labCos, label);
           } else {
             evaluateCandidate(c.code, c.name, c.cred, c.req, c.co, label);
           }
         });
       });
 
-      return eligible;
+      // Validación iterativa de correquisitos:
+      // Un curso solo puede matricularse si sus correquisitos ya están aprobados
+      // o también son elegibles para llevarse en este mismo semestre.
+      const eligibleSet = new Set(eligible.map(c => c.code));
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const cand of eligible) {
+          if (!eligibleSet.has(cand.code)) continue;
+          const allCosAvailable = (cand.co || []).every(coCode => {
+            const entry = lookup.get(coCode);
+            if (!entry) return true;
+            const neededCodes = entry.isSplit ? [entry.mainCode, entry.labCode] : [coCode];
+            return neededCodes.every(nc => effectivePassed.has(nc) || eligibleSet.has(nc));
+          });
+          if (!allCosAvailable) {
+            eligibleSet.delete(cand.code);
+            changed = true;
+          }
+        }
+      }
+
+      return eligible.filter(c => eligibleSet.has(c.code));
     }
 
     function slotsOverlap(s1, s2) {
