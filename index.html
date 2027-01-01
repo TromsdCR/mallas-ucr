@@ -1128,6 +1128,69 @@
       color: #dbeafe;
     }
 
+  /* =========================================================================
+       TCU MARCABLE COMO APROBADO (Escritorio, Celular y Modo Oscuro)
+       ========================================================================= */
+    .milestone-divider.is-tcu-milestone .diamond-box,
+    .milestone-divider.is-tcu-milestone .milestone-tag {
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    body.progress-mode .milestone-divider.is-tcu-milestone .diamond-box:hover::before,
+    body.progress-mode .milestone-divider.is-tcu-milestone .milestone-tag:hover {
+      border-color: #10b981;
+      background: #ecfdf5;
+    }
+    .milestone-divider.is-tcu-passed .diamond-box::before {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      border-width: 2.2px !important;
+    }
+    .milestone-divider.is-tcu-passed .diamond-label {
+      color: #065f46 !important;
+    }
+    .milestone-divider.is-tcu-passed .milestone-tag {
+      background: #ecfdf5 !important;
+      border-color: #10b981 !important;
+      color: #065f46 !important;
+    }
+    body.dark-mode .milestone-divider.is-tcu-passed .diamond-box::before,
+    body.dark-mode .milestone-divider.is-tcu-passed .milestone-tag {
+      background: #064e3b !important;
+      border-color: #10b981 !important;
+      color: #d1fae5 !important;
+    }
+    body.dark-mode .milestone-divider.is-tcu-passed .diamond-label {
+      color: #d1fae5 !important;
+    }
+    @media print {
+      .milestone-divider.is-tcu-passed .diamond-box::before,
+      .milestone-divider.is-tcu-passed .milestone-tag {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    /* =========================================================================
+       CORRECCIÓN DE HOVER Y ACTIVO EN EL BUSCADOR (Ctrl + K) EN MODO OSCURO
+       ========================================================================= */
+    body.dark-mode .hover\:bg-slate-50:hover {
+      background-color: #1e293b !important;
+    }
+    body.dark-mode .hover\:bg-slate-100:hover,
+    body.dark-mode .hover\:bg-slate-200:hover {
+      background-color: #334155 !important;
+    }
+    body.dark-mode .bg-blue-50\/80,
+    body.dark-mode .bg-blue-50 {
+      background-color: #1e3a5f !important;
+      border-color: #3b82f6 !important;
+    }
+    body.dark-mode #modalSearchPlans .status-chip.bg-slate-900 {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+    }
+  
   </style>
 </head>
 <body class="min-h-screen pb-8 flex flex-col">
@@ -2721,16 +2784,23 @@
       `;
 
       if (cycle.milestoneAfter) {
+        const isTcuMilestone = /\btcu\b/i.test(`${cycle.milestoneAfter.diamond || ""} ${cycle.milestoneAfter.tag || ""}`);
+        const isTcuPassed = isTcuMilestone && statusSets.passed.has("TCU");
+        const tcuAttr = isTcuMilestone
+          ? `onclick="toggleTcuMilestone()" title="${isTcuPassed ? "TCU aprobado (clic en modo Aprobados para desmarcar)" : "Clic en modo Aprobados para marcar el TCU como aprobado"}"`
+          : "";
+        const tcuClass = isTcuMilestone ? `is-tcu-milestone ${isTcuPassed ? "is-tcu-passed" : ""}` : "";
+
         html += `
-          <div class="milestone-divider">
+          <div class="milestone-divider ${tcuClass}">
             <div class="dashed-line-wrap">
               <div class="dashed-line"></div>
-              <span class="milestone-tag">${cycle.milestoneAfter.tag}</span>
+              <span class="milestone-tag" ${tcuAttr}>${isTcuPassed ? "✓ TCU Aprobado · " : ""}${cycle.milestoneAfter.tag}</span>
               <div class="dashed-line"></div>
             </div>
             <div class="diamond-cell">
-              <div class="diamond-box">
-                <span class="diamond-label">${cycle.milestoneAfter.diamond}</span>
+              <div class="diamond-box" ${tcuAttr}>
+                <span class="diamond-label">${isTcuPassed ? "✓ " : ""}${cycle.milestoneAfter.diamond}</span>
               </div>
             </div>
           </div>
@@ -5162,6 +5232,25 @@
       const idx = passedMap[plan.id].indexOf(code);
       if (idx >= 0) passedMap[plan.id].splice(idx, 1);
       else passedMap[plan.id].push(code);
+      saveProgress();
+      renderActivePlan();
+    }
+
+    function toggleTcuMilestone() {
+      if (clickMode !== "progress") {
+        showToast("Cambia al modo 'Aprobados' arriba para marcar o desmarcar el TCU.");
+        return;
+      }
+      const plan = getActivePlan();
+      if (!passedMap[plan.id]) passedMap[plan.id] = [];
+      const idx = passedMap[plan.id].indexOf("TCU");
+      if (idx >= 0) {
+        passedMap[plan.id].splice(idx, 1);
+        showToast("TCU desmarcado.");
+      } else {
+        passedMap[plan.id].push("TCU");
+        showToast("¡TCU (300 horas) marcado como aprobado!");
+      }
       saveProgress();
       renderActivePlan();
     }
