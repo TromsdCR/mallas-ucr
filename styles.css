@@ -1293,3 +1293,103 @@ border-top-color: #34d399 !important;
    border-color: #fbbf24;
    color: #fef3c7;
  }
+
+/* =========================================================================
+   CARRERAS FIJADAS EN INICIO (Acceso Rápido)
+   ========================================================================= */
+.pin-plan-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+.pin-plan-btn:hover,
+.pin-plan-btn.is-pinned {
+  background: #fef3c7;
+  border-color: #f59e0b;
+  color: #b45309;
+}
+.pinned-home-section {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 18px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+body.dark-mode .pinned-home-section {
+  background: rgba(120, 53, 15, 0.22) !important;
+  border-color: rgba(245, 158, 11, 0.4) !important;
+}
+body.dark-mode .pin-plan-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #94a3b8;
+}
+body.dark-mode .pin-plan-btn:hover,
+body.dark-mode .pin-plan-btn.is-pinned {
+  background: #78350f;
+  border-color: #fbbf24;
+  color: #fef3c7;
+}
+
+
+Paso 2: Cambios en app.js
+
+Abre app.js y aplica estos 5 puntos en orden usando Ctrl + F:
+
+2.1. Declarar la clave y la lista de carreras fijadas
+
+Busca:
+const FAV_ENFASIS_KEY = "mallas_ucr_fav_enfasis_v1";
+y pega justo debajo:
+
+const FAV_PLANS_KEY = "mallas_ucr_fav_plans_v1";
+
+
+Unas líneas más abajo, busca:
+let favEnfasisMap = {}; // { planId: emphasisId }
+y pega justo debajo:
+
+let favPlans = []; // [planId1, planId2]
+
+
+2.2. Cargar las carreras fijadas en loadState()
+
+Busca:
+
+    const rawFav = localStorage.getItem(FAV_ENFASIS_KEY);
+    favEnfasisMap = rawFav ? JSON.parse(rawFav) : {};
+  } catch (e) {
+    plans = structuredClone(DEFAULT_PLANS);
+    passedMap = {};
+    historyMap = {};
+    plannerMap = {};
+    favEnfasisMap = {};
+  }
+
+
+y reemplázalo por:
+
+    const rawFav = localStorage.getItem(FAV_ENFASIS_KEY);
+    favEnfasisMap = rawFav ? JSON.parse(rawFav) : {};
+    const rawFavPlans = localStorage.getItem(FAV_PLANS_KEY);
+    favPlans = rawFavPlans ? JSON.parse(rawFavPlans) : [];
+    if (!Array.isArray(favPlans)) favPlans = [];
+  } catch (e) {
+    plans = structuredClone(DEFAULT_PLANS);
+    passedMap = {};
+    historyMap = {};
+    plannerMap = {};
+    favEnfasisMap = {};
+    favPlans = [];
+  }
