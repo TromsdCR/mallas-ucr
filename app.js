@@ -358,6 +358,7 @@ const PROGRESS_KEY = "mallas_ucr_progress_v1";
 const HISTORY_KEY = "mallas_ucr_history_v1";
 const PLANNER_KEY = "mallas_ucr_planner_v1";
 const FAV_ENFASIS_KEY = "mallas_ucr_fav_enfasis_v1";
+const FAV_PLANS_KEY = "mallas_ucr_fav_plans_v1";
 const EXTERNAL_INDEX_URL = "./planes/indice.json";
 const EXTERNAL_PLAN_DIR = "./planes/";
 const LEGACY_CATALOG_URL = "./planes.json";
@@ -375,6 +376,7 @@ let passedMap = {}; // { planId: [code1, code2] }
 let historyMap = {}; // { planId: [ { id, term: 'I'|'II'|'III', year: 2026, courses: [...] } ] }
 let plannerMap = {}; // { planId: { assumeEnrolledPassed: true, selectedCourses: [...] } }
 let favEnfasisMap = {}; // { planId: emphasisId }
+let favPlans = []; // [planId1, planId2]
 let plannerValidCombos = [];
 let plannerComboIndex = 0;
 let editingGroupTarget = null; // { courseCode, groupId }
@@ -481,12 +483,16 @@ function loadState() {
     plannerMap = rawPlan ? JSON.parse(rawPlan) : {};
     const rawFav = localStorage.getItem(FAV_ENFASIS_KEY);
     favEnfasisMap = rawFav ? JSON.parse(rawFav) : {};
+    const rawFavPlans = localStorage.getItem(FAV_PLANS_KEY);
+    favPlans = rawFavPlans ? JSON.parse(rawFavPlans) : [];
+    if (!Array.isArray(favPlans)) favPlans = [];
   } catch (e) {
     plans = structuredClone(DEFAULT_PLANS);
     passedMap = {};
     historyMap = {};
     plannerMap = {};
     favEnfasisMap = {};
+    favPlans = [];
   }
   activePlanId = plans[0].id;
 }
@@ -600,6 +606,29 @@ function saveFavEnfasis() {
   try {
     localStorage.setItem(FAV_ENFASIS_KEY, JSON.stringify(favEnfasisMap));
   } catch (e) {}
+}
+
+function saveFavPlans() {
+  try {
+    localStorage.setItem(FAV_PLANS_KEY, JSON.stringify(favPlans));
+  } catch (e) {}
+}
+
+function toggleFavPlan(planId, event) {
+  if (event) {
+    event.stopPropagation();
+    event.preventDefault();
+  }
+  const idx = favPlans.indexOf(planId);
+  if (idx >= 0) {
+    favPlans.splice(idx, 1);
+    showToast("Carrera quitada de tu acceso rápido.");
+  } else {
+    favPlans.unshift(planId);
+    showToast("★ Carrera fijada en la pantalla de inicio.");
+  }
+  saveFavPlans();
+  if (currentView === "home") renderHomeView();
 }
 
 function syncFavEnfasisButton(plan) {
@@ -1089,6 +1118,9 @@ function renderHomeView() {
     const totalCreds = (p.cycles || []).reduce((acc, cyc) => acc + sumCredits(cyc.courses), 0);
     const numCycles = (p.cycles || []).length;
     const numEmphases = (p.emphases || []).length;
+    const isPinned = favPlans.includes(p.id);
+    const favEnfId = favEnfasisMap[p.id];
+    const favEnfObj = (favEnfId && p.emphases) ? p.emphases.find(e => e.id === favEnfId) : null;
 
     // Calcular si el estudiante ya tiene avance guardado en esta carrera
     const statusSets = getCourseStatusSets(p.id);
@@ -1104,15 +1136,20 @@ function renderHomeView() {
       : "bg-white hover:bg-slate-50/70 border-slate-200 hover:border-slate-400";
 
     return `
-      <button type="button" onclick="openPlanView('${p.id}')"
-        class="group text-left ${cardTone} border rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
+      <div role="button" tabindex="0" onclick="openPlanView('${p.id}')"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPlanView('${p.id}');}"
+        class="group text-left cursor-pointer ${cardTone} border rounded-2xl p-5 shadow-xs hover:shadow-md transition-all flex flex-col justify-between gap-4">
         <div>
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-start justify-between gap-2 mb-2.5">
             <div class="flex flex-wrap items-center gap-1.5">
               ${p.careerCode ? `<span class="text-[11px] font-mono font-bold text-slate-700 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-md">${p.careerCode}</span>` : ""}
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.badgeClass}">${stInfo.label}</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${stInfo.badgeClass}">${stInfo.label}</span>${p.version ? `<span class="text-[11px] font-semibold text-slate-500">${p.version}</span>` : ""}
             </div>
-            ${p.version ? `<span class="text-[11px] font-semibold text-slate-500">${p.version}</span>` : ""}
+            <button type="button" onclick="toggleFavPlan('${p.id}', event)"
+              class="pin-plan-btn ${isPinned ? "is-pinned" : ""}"
+              title="${isPinned ? "Quitar carrera fijada del inicio" : "Fijar carrera en el inicio para acceso rápido"}">
+              ${isPinned ? "★" : "☆"}
+            </button>
           </div>
 
           <h3 class="text-sm sm:text-base font-extrabold text-slate-900 group-hover:text-blue-700 transition leading-snug">
@@ -1121,6 +1158,11 @@ function renderHomeView() {
           <p class="text-xs text-slate-500 mt-1 line-clamp-2">
             ${p.institution || "Universidad de Costa Rica"}
           </p>
+          ${favEnfObj ? `
+            <div class="mt-2 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-100/80 border border-amber-300/80 text-[10.5px] font-bold text-amber-900 max-w-full truncate">
+              <span class="truncate">★ ${favEnfObj.title}</span>
+            </div>
+          ` : ""}
         </div>
 
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
@@ -1140,15 +1182,14 @@ function renderHomeView() {
             <div class="flex flex-wrap items-center gap-2 font-medium">
               <span><strong>${totalCreds}</strong> créd.</span>
               <span class="text-slate-300">•</span>
-              <span>${numCycles} ciclos</span>
-              ${numEmphases > 0 ? `<span class="text-slate-300">•</span><span>${numEmphases} ${numEmphases === 1 ? "bloque lic." : "énfasis"}</span>` : ""}
+              <span>${numCycles} ciclos</span>${numEmphases > 0 ? `<span class="text-slate-300">•</span><span>${numEmphases} ${numEmphases === 1 ? "bloque lic." : "énfasis"}</span>` : ""}
             </div>
             <span class="text-xs font-bold ${isArchived ? "text-slate-600" : "text-blue-600"} group-hover:translate-x-0.5 transition-transform">
               ${isArchived ? "Consultar →" : "Abrir →"}
             </span>
           </div>
         </div>
-      </button>
+      </div>
     `;
   };
 
@@ -1183,6 +1224,32 @@ function renderHomeView() {
     `
     : "";
 
+   const pinnedPlans = favPlans
+    .map(id => plans.find(p => p.id === id))
+    .filter(Boolean);
+
+  const pinnedSectionHTML = (!normQuery && pinnedPlans.length > 0)
+    ? `
+      <div class="pinned-home-section">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-base">⭐</span>
+            <div>
+              <h2 class="text-sm font-extrabold text-slate-900">Mi Carrera · Acceso Rápido</h2>
+              <p class="text-[11px] text-slate-600">Tus planes fijados para entrar directo sin tener que buscarlos.</p>
+            </div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-100 border border-amber-300 text-[11px] font-bold text-amber-900">
+            ${pinnedPlans.length} ${pinnedPlans.length === 1 ? "fijada" : "fijadas"}
+          </span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${pinnedPlans.map(p => buildPlanCardHTML(p, p.status === "historico")).join("")}
+        </div>
+      </div>
+    `
+    : "";
+
   container.innerHTML = `
     <!-- Encabezado principal del menú de inicio -->
     <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white rounded-3xl p-6 sm:p-9 shadow-lg border border-slate-700/60 mb-6">
@@ -1210,6 +1277,8 @@ function renderHomeView() {
         </div>
       </div>
     </div>
+
+    ${pinnedSectionHTML}
 
     <!-- Filtros de estado y contador -->
     <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
@@ -4215,6 +4284,10 @@ function initEvents() {
       } else {
         favEnfasisMap[plan.id] = val;
         saveFavEnfasis();
+        if (!favPlans.includes(plan.id)) {
+         favPlans.unshift(plan.id);
+         saveFavPlans();
+        }
         showToast("¡Énfasis guardado como predeterminado para esta carrera!");
       }
       syncFavEnfasisButton(plan);
@@ -4514,7 +4587,8 @@ function initPhase1Extras() {
         passedMap,
         historyMap,
         plannerMap,
-        favEnfasisMap
+        favEnfasisMap,
+        favPlans
       };
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadFile(`respaldo_mallas_ucr_${dateTag}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
@@ -4547,6 +4621,8 @@ function initPhase1Extras() {
               savePlanner();
               favEnfasisMap = data.favEnfasisMap || {};
               saveFavEnfasis();
+              favPlans = Array.isArray(data.favPlans) ? data.favPlans : [];
+              saveFavPlans();
               closeModal("modalUserBackup");
               if (currentView === "home") renderHomeView();
               else renderActivePlan();
