@@ -1,1168 +1,1168 @@
-    /* =========================================================================
-       ESTILOS DEL DOCUMENTO DE MALLA CURRICULAR (Estilo Ingeniería Eléctrica)
-       ========================================================================= */
-    :root {
-      --bg-sheet: #ffffff;
-      --ink-main: #111827;
-      --border-course: #1f2937;
-      --accent-req: #111827;
-      --accent-co: #1d4ed8;
-      --accent-co-bg: #eff6ff;
-      --accent-co-border: #bfdbfe;
-
-      --hl-selected-bg: #1e293b;
-      --hl-selected-text: #ffffff;
-      --hl-req-bg: #fef3c7;
-      --hl-req-border: #d97706;
-      --hl-co-bg: #dbeafe;
-      --hl-co-border: #2563eb;
-      --hl-unlock-bg: #d1fae5;
-      --hl-unlock-border: #059669;
-      --hl-passed-bg: #ecfdf5;
-      --hl-passed-border: #10b981;
-    }
-
-    body {
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #f1f5f9;
-      color: var(--ink-main);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    .sheet {
-      max-width: 1240px;
-      margin: 0 auto 24px;
-      background: var(--bg-sheet);
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 28px 28px 32px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
-    }
-
-    .doc-header {
-      text-align: center;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid #e5e7eb;
-    }
-
-    .doc-header .inst {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: #1f2937;
-      text-transform: uppercase;
-    }
-
-    .doc-header h1 {
-      font-size: 17px;
-      font-weight: 800;
-      color: #0f172a;
-      margin: 4px 0;
-      text-transform: uppercase;
-    }
-
-    .doc-header .meta {
-      font-size: 12px;
-      color: #4b5563;
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-top: 4px;
-    }
-
-    .doc-header .meta strong {
-      color: #111827;
-    }
-
-    .grid-top-labels {
-      display: grid;
-      grid-template-columns: 38px 1fr 96px;
-      align-items: end;
-      margin-bottom: 6px;
-    }
-
-    .credits-col-title {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: #374151;
-      line-height: 1.15;
-    }
-
-    .cycle-row {
-      display: grid;
-      grid-template-columns: 38px 1fr 96px;
-      align-items: center;
-      padding: 6px 0 10px;
-      position: relative;
-    }
-
-    .cycle-roman {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      font-weight: 700;
-      color: #111827;
-      text-align: center;
-      align-self: end;
-      padding-bottom: 24px;
-    }
-
-    .cycle-courses {
-      display: grid;
-      grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
-      gap: 10px;
-      align-items: end;
-    }
-
-    .cycle-credits {
-      text-align: center;
-      font-size: 15px;
-      font-weight: 700;
-      color: #111827;
-      align-self: end;
-      padding-bottom: 24px;
-    }
-
-    .course-slot {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      min-width: 0;
-    }
-
-    .req-block {
-      width: 100%;
-      min-height: 26px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      margin-bottom: 2px;
-      padding: 0 2px;
-    }
-
-    .req-inner {
-      display: inline-flex;
-      align-items: flex-end;
-      justify-content: center;
-      max-width: 100%;
-    }
-
-    .req-text-stack {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      text-align: right;
-      font-size: 9.5px;
-      line-height: 1.18;
-      font-weight: 600;
-      color: var(--accent-req);
-      padding-right: 4px;
-      padding-bottom: 4px;
-      max-width: calc(100% - 14px);
-    }
-
-    .req-line {
-      white-space: normal;
-      word-break: break-word;
-    }
-
-    .co-badge {
-      color: var(--accent-co);
-      background: var(--accent-co-bg);
-      border: 1px solid var(--accent-co-border);
-      border-radius: 3px;
-      padding: 0 3px;
-      margin-top: 1px;
-      font-weight: 700;
-      font-size: 9px;
-      display: inline-block;
-    }
-
-    .equiv-note {
-      font-size: 9px;
-      font-weight: 700;
-      color: #92400e;
-      background: #fef3c7;
-      border: 1px solid #fde68a;
-      border-radius: 4px;
-      padding: 0 4px;
-      margin-top: 2px;
-      display: none;
-    }
-
-    body.show-equiv .equiv-note {
-      display: inline-block;
-    }
-
-    .elbow-arrow {
-      flex-shrink: 0;
-      width: 14px;
-      height: 18px;
-      display: block;
-      margin-bottom: -2px;
-    }
-
-    .course-pill {
-      width: 100%;
-      min-height: 70px;
-      border: 1.8px solid var(--border-course);
-      border-radius: 34px;
-      background: #ffffff;
-      padding: 7px 11px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
-      position: relative;
-      user-select: none;
-    }
-
-    /* Píldora dividida horizontalmente (Teoría + Laboratorio, estilo oficial UCR) */
-    .course-pill.is-split {
-      padding: 0;
-      overflow: hidden;
-      min-height: 82px;
-    }
-
-    .course-split-top,
-    .course-split-bottom {
-      width: 100%;
-      padding: 5px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: background-color 0.15s ease;
-    }
-
-    .course-split-bottom {
-      border-top: 1.6px solid var(--border-course);
-    }
-
-    .course-split-top.is-passed,
-    .course-split-bottom.is-passed {
-      background: var(--hl-passed-bg);
-    }
-
-    .course-split-top.is-enrolled,
-    .course-split-bottom.is-enrolled {
-      background: #eff6ff;
-    }
-
-    .course-split-top.is-failed,
-    .course-split-bottom.is-failed {
-      background: #fef2f2;
-    }
-
-    .course-split-top.is-missing-req,
-    .course-split-bottom.is-missing-req {
-      background: #fee2e2;
-      box-shadow: inset 0 0 0 2px #dc2626;
-    }
-
-    .course-pill.is-selected .course-split-top,
-    .course-pill.is-selected .course-split-bottom {
-      background: transparent;
-    }
-
-    .course-pill.is-req .course-split-top,
-    .course-pill.is-req .course-split-bottom,
-    .course-pill.is-co .course-split-top,
-    .course-pill.is-co .course-split-bottom,
-    .course-pill.is-unlock .course-split-top,
-    .course-pill.is-unlock .course-split-bottom {
-      background: transparent;
-    }
-
-    .course-pill.is-selected .course-split-bottom {
-      border-top-color: rgba(255, 255, 255, 0.4);
-    }
-
-    .course-pill.is-req .course-split-bottom {
-      border-top-color: var(--hl-req-border);
-    }
-
-    .course-pill.is-co .course-split-bottom {
-      border-top-color: var(--hl-co-border);
-    }
-
-    .course-pill.is-unlock .course-split-bottom {
-      border-top-color: var(--hl-unlock-border);
-    }
-
-    .course-pill.is-passed .course-split-bottom {
-      border-top-color: var(--hl-passed-border);
-    }
-
-    .course-pill.is-enrolled .course-split-bottom {
-      border-top-color: #3b82f6;
-    }
-
-    .course-pill.is-failed .course-split-bottom {
-      border-top-color: #ef4444;
-    }
-
-    .course-pill:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
-    }
-
-    .course-code {
-      font-size: 10.5px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #111827;
-      margin-bottom: 2px;
-    }
-
-    .course-name {
-      font-size: 10px;
-      font-weight: 500;
-      color: #1f2937;
-      line-height: 1.15;
-    }
-
-    .course-cred {
-      font-size: 10px;
-      font-weight: 700;
-      color: #111827;
-      margin-top: 2px;
-    }
-
-    /* Estados interactivos */
-    .course-pill.is-selected {
-      background: var(--hl-selected-bg);
-      border-color: var(--hl-selected-bg);
-      box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.2);
-    }
-    .course-pill.is-selected .course-code,
-    .course-pill.is-selected .course-name,
-    .course-pill.is-selected .course-cred {
-      color: var(--hl-selected-text);
-    }
-
-    .course-pill.is-req {
-      background: var(--hl-req-bg);
-      border-color: var(--hl-req-border);
-      border-width: 2.2px;
-    }
-
-    .course-pill.is-co {
-      background: var(--hl-co-bg);
-      border-color: var(--hl-co-border);
-      border-width: 2.2px;
-    }
-
-    .course-pill.is-unlock {
-      background: var(--hl-unlock-bg);
-      border-color: var(--hl-unlock-border);
-      border-width: 2.2px;
-    }
-
-    .course-pill.is-dimmed {
-      opacity: 0.32;
-    }
-
-    .course-pill.is-passed {
-      background: var(--hl-passed-bg);
-      border-color: var(--hl-passed-border);
-      border-width: 2.2px;
-    }
-
-    .course-pill.is-enrolled {
-      background: #eff6ff;
-      border-color: #3b82f6;
-      border-width: 2.2px;
-    }
-
-    .course-pill.is-failed {
-      background: #fef2f2;
-      border-color: #ef4444;
-      border-width: 2.2px;
-    }
-
-    .course-pill.is-missing-req {
-      background: #fee2e2;
-      border-color: #dc2626;
-      border-width: 2.4px;
-      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
-    }
-
-    .course-pill.is-blocked-target {
-      border-color: #f59e0b;
-      border-width: 2.4px;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
-    }
-
-    .passed-check {
-      position: absolute;
-      top: 4px;
-      right: 10px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #059669;
-    }
-
-    .status-pill-tag {
-      position: absolute;
-      top: 3px;
-      right: 9px;
-      font-size: 8.5px;
-      font-weight: 800;
-      padding: 0 4px;
-      border-radius: 999px;
-      line-height: 1.3;
-    }
-
-    .status-pill-tag.enrolled {
-      background: #dbeafe;
-      color: #1d4ed8;
-    }
-
-    .status-pill-tag.failed {
-      background: #fee2e2;
-      color: #b91c1c;
-    }
-
-    /* Separadores punteados y rombos de hitos */
-    .milestone-divider {
-      display: grid;
-      grid-template-columns: 38px 1fr 96px;
-      align-items: center;
-      margin: 4px 0 6px;
-    }
-
-    .dashed-line-wrap {
-      grid-column: 1 / 3;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .dashed-line {
-      flex: 1;
-      border-top: 1.8px dashed #374151;
-    }
-
-    .milestone-tag {
-      font-size: 10px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: #374151;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      padding: 2px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .diamond-cell {
-      display: flex;
-      justify-content: center;
-    }
-
-    .diamond-box {
-      width: 58px;
-      height: 58px;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .diamond-box::before {
-      content: "";
-      position: absolute;
-      width: 40px;
-      height: 40px;
-      border: 1.6px solid #111827;
-      background: #ffffff;
-      transform: rotate(45deg);
-    }
-
-    .diamond-label {
-      position: relative;
-      z-index: 1;
-      font-size: 8.5px;
-      font-weight: 800;
-      text-align: center;
-      line-height: 1.05;
-      color: #111827;
-      max-width: 50px;
-    }
-
-    .footnotes {
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px solid #e5e7eb;
-      font-size: 11px;
-      color: #374151;
-      line-height: 1.45;
-    }
-
-    .block-footnotes {
-      margin: 10px 0 14px;
-      padding: 10px 14px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-left: 3px solid #334155;
-      border-radius: 8px;
-      font-size: 11px;
-      color: #334155;
-      line-height: 1.45;
-    }
-
-    .block-footnotes p {
-      margin-bottom: 3px;
-    }
-
-    .block-footnotes p:last-child {
-      margin-bottom: 0;
-    }
-
-    .section-banner {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-      border-bottom: 2px solid #111827;
-      padding-bottom: 6px;
-      margin-bottom: 12px;
-    }
-
-    .section-banner h2 {
-      font-size: 14px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: #0f172a;
-    }
-
-    .section-banner span {
-      font-size: 12px;
-      font-weight: 600;
-      color: #475569;
-    }
-
-    .optativos-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px 26px;
-      font-size: 11.5px;
-      line-height: 1.38;
-      margin-top: 10px;
-    }
-
-    .opt-item {
-      padding: 4px 0;
-      border-bottom: 1px dotted #e2e8f0;
-    }
-
-    /* Controles exclusivos de Modo Admin (?admin=1) */
-    body:not(.is-admin) .admin-only {
-      display: none !important;
-    }
-
-    /* Controles visibles únicamente cuando hay una carrera abierta */
-    body.view-home .plan-only {
-      display: none !important;
-    }
-
-    /* Controles exclusivos de modo edición (solo en Modo Admin) */
-    body:not(.edit-mode) .edit-only,
-    body:not(.is-admin) .edit-only {
-      display: none !important;
-    }
-    body.is-admin.edit-mode .edit-only {
-      display: inline-flex;
-    }
-    body:not(.edit-mode) .edit-only-block,
-    body:not(.is-admin) .edit-only-block {
-      display: none !important;
-    }
-    body.is-admin.edit-mode .edit-only-block {
-      display: block;
-    }
-
-    /* Botón de aprobar ciclo completo (solo en modo Aprobados) */
-    body:not(.progress-mode) .progress-only {
-      display: none !important;
-    }
-    .cycle-approve-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      margin-top: 4px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      font-family: "Inter", sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      border: 1px solid #cbd5e1;
-      background: #ffffff;
-      color: #475569;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .cycle-approve-btn:hover {
-      border-color: #10b981;
-      color: #047857;
-      background: #ecfdf5;
-    }
-    .cycle-approve-btn.is-complete {
-      background: #10b981;
-      border-color: #059669;
-      color: #ffffff;
-    }
-    .cycle-approve-btn.is-complete:hover {
-      background: #059669;
-    }
-
-    .add-course-btn {
-      display: none;
-      width: 100%;
-      min-height: 70px;
-      border: 2px dashed #93c5fd;
-      border-radius: 34px;
-      background: #eff6ff;
-      color: #1d4ed8;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.15s ease;
-    }
-    .add-course-btn:hover {
-      background: #dbeafe;
-    }
-    body.edit-mode .add-course-btn {
-      display: flex;
-    }
-
-    .sheet-scroll-wrap {
-      overflow-x: auto;
-    }
-
-    /* Tablets (768px - 980px): mantiene diseño horizontal con scroll suave si hace falta */
-    @media screen and (max-width: 980px) and (min-width: 768px) {
-      .sheet {
-        padding: 18px 14px;
-      }
-      .cycle-row,
-      .grid-top-labels,
-      .milestone-divider {
-        min-width: 820px;
-      }
-      .optativos-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Celulares (< 768px): diseño vertical en tarjetas de 2 columnas, cero scroll horizontal */
-    @media screen and (max-width: 767px) {
-      body {
-        overflow-x: hidden;
-      }
-      .sheet {
-        padding: 16px 12px 20px;
-        border-radius: 12px;
-      }
-      .doc-header h1 {
-        font-size: 14.5px;
-        line-height: 1.3;
-      }
-      .doc-header .inst {
-        font-size: 11px;
-      }
-      .doc-header .meta {
-        gap: 6px 10px;
-        font-size: 11px;
-      }
-      .sheet-scroll-wrap {
-        overflow-x: visible;
-      }
-      .grid-top-labels {
-        display: none;
-      }
-      .cycle-row {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: center;
-        min-width: 0;
-        padding: 12px 0 14px;
-        border-bottom: 1px solid #e2e8f0;
-      }
-      .cycle-roman {
-        order: 1;
-        padding: 3px 10px;
-        margin-bottom: 10px;
-        font-size: 13px;
-        background: #0f172a;
-        color: #ffffff;
-        border-radius: 999px;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        align-self: center;
-      }
-      .cycle-roman::before {
-        content: "Ciclo";
-        font-family: "Inter", sans-serif;
-        font-size: 11px;
-        font-weight: 600;
-        opacity: 0.85;
-      }
-      .cycle-approve-btn {
-        margin-top: 0;
-        margin-left: 4px;
-        padding: 1px 7px;
-      }
-      .cycle-credits {
-        order: 2;
-        padding: 3px 10px;
-        margin-bottom: 10px;
-        font-size: 12px;
-        color: #334155;
-        background: #f1f5f9;
-        border: 1px solid #e2e8f0;
-        border-radius: 999px;
-        align-self: center;
-      }
-      .cycle-credits::after {
-        content: " créd.";
-        font-weight: 600;
-      }
-      .cycle-courses {
-        order: 3;
-        width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-      }
-      .req-block {
-        min-height: 18px;
-      }
-      .req-text-stack {
-        font-size: 8.5px;
-      }
-      .course-pill {
-        border-radius: 20px;
-        min-height: 66px;
-        padding: 8px 6px;
-      }
-      .course-pill.is-split {
-        padding: 0;
-        min-height: 78px;
-      }
-      .course-code {
-        font-size: 10px;
-      }
-      .course-name {
-        font-size: 9.5px;
-      }
-      .add-course-btn {
-        border-radius: 20px;
-        min-height: 66px;
-      }
-      .milestone-divider {
-        display: flex;
-        flex-direction: column;
-        min-width: 0;
-        margin: 10px 0;
-      }
-      .dashed-line-wrap {
-        width: 100%;
-        gap: 6px;
-      }
-      .milestone-tag {
-        white-space: normal;
-        text-align: center;
-        font-size: 9.5px;
-        line-height: 1.25;
-        padding: 4px 10px;
-      }
-      .diamond-cell {
-        display: none;
-      }
-      .optativos-grid {
-        grid-template-columns: 1fr;
-        gap: 4px;
-      }
-      /* Banner de curso seleccionado fijo abajo en celular */
-      #selectionBanner:not(.hidden) {
-        position: fixed;
-        bottom: 10px;
-        left: 10px;
-        right: 10px;
-        z-index: 45;
-        margin: 0;
-        max-height: 32vh;
-        overflow-y: auto;
-        box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-      }
-    }
-
-    @media print {
-      @page {
-        size: letter landscape;
-        margin: 0.7cm;
-      }
-      body {
-        background: #ffffff;
-        padding: 0;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .sheet {
-        max-width: none;
-        border: none;
-        box-shadow: none;
-        margin: 0;
-        padding: 0;
-        page-break-after: always;
-      }
-      .sheet:last-of-type {
-        page-break-after: auto;
-      }
-      .course-pill {
-        min-height: 60px;
-        padding: 5px 8px;
-        box-shadow: none !important;
-        transform: none !important;
-      }
-      .co-badge,
-      .course-pill.is-passed,
-      .course-pill.is-enrolled,
-      .course-pill.is-failed,
-      .course-split-top.is-passed,
-      .course-split-bottom.is-passed,
-      .course-split-top.is-enrolled,
-      .course-split-bottom.is-enrolled,
-      .course-split-top.is-failed,
-      .course-split-bottom.is-failed {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-    }
-
-      /* =========================================================================
-       MODO OSCURO (Dark Mode) — Se desactiva automáticamente al imprimir PDF
-       ========================================================================= */
-    body.dark-mode {
-      background-color: #0b1120;
-      color: #e2e8f0;
-    }
-    body.dark-mode .sheet,
-    body.dark-mode .bg-white {
-      background-color: #111827 !important;
-      border-color: #1f2937 !important;
-      color: #e2e8f0;
-    }
-    body.dark-mode .bg-slate-50,
-    body.dark-mode .bg-slate-100 {
-      background-color: #1e293b !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode .bg-slate-200\/50 {
-      background-color: #111827 !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode .text-slate-900,
-    body.dark-mode .text-slate-800,
-    body.dark-mode .doc-header h1,
-    body.dark-mode .doc-header .inst,
-    body.dark-mode .doc-header .meta strong,
-    body.dark-mode .cycle-roman,
-    body.dark-mode .cycle-credits,
-    body.dark-mode .section-banner h2 {
-      color: #f8fafc !important;
-    }
-    body.dark-mode .text-slate-700,
-    body.dark-mode .text-slate-600,
-    body.dark-mode .doc-header .meta,
-    body.dark-mode .credits-col-title,
-    body.dark-mode .footnotes,
-    body.dark-mode .req-text-stack {
-      color: #cbd5e1 !important;
-    }
-    body.dark-mode .text-slate-500,
-    body.dark-mode .text-slate-400 {
-      color: #94a3b8 !important;
-    }
-    body.dark-mode .border-slate-200,
-    body.dark-mode .border-slate-300,
-    body.dark-mode .doc-header,
-    body.dark-mode .footnotes {
-      border-color: #334155 !important;
-    }
-    body.dark-mode .section-banner {
-      border-bottom-color: #475569 !important;
-    }
-    body.dark-mode input,
-    body.dark-mode select,
-    body.dark-mode textarea {
-      background-color: #0f172a !important;
-      color: #f1f5f9 !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode .course-pill {
-      background-color: #1e293b;
-      border-color: #64748b;
-    }
-    body.dark-mode .course-code,
-    body.dark-mode .course-cred {
-      color: #f8fafc;
-    }
-    body.dark-mode .course-name {
-      color: #cbd5e1;
-    }
-    body.dark-mode .course-split-bottom {
-      border-top-color: #64748b;
-    }
-    body.dark-mode .course-pill.is-selected {
-      background: #f8fafc;
-      border-color: #f8fafc;
-    }
-    body.dark-mode .course-pill.is-selected .course-code,
-    body.dark-mode .course-pill.is-selected .course-name,
-    body.dark-mode .course-pill.is-selected .course-cred {
-      color: #0f172a;
-    }
-    body.dark-mode .course-pill.is-req {
-      background: #451a03;
-      border-color: #f59e0b;
-    }
-    body.dark-mode .course-pill.is-co {
-      background: #172554;
-      border-color: #3b82f6;
-    }
-    body.dark-mode .course-pill.is-unlock {
-      background: #064e3b;
-      border-color: #10b981;
-    }
-    body.dark-mode .course-pill.is-passed,
-    body.dark-mode .course-split-top.is-passed,
-    body.dark-mode .course-split-bottom.is-passed {
-      background: #064e3b;
-      border-color: #10b981;
-    }
-    body.dark-mode .course-pill.is-enrolled,
-    body.dark-mode .course-split-top.is-enrolled,
-    body.dark-mode .course-split-bottom.is-enrolled {
-      background: #172554;
-      border-color: #3b82f6;
-    }
-    body.dark-mode .course-pill.is-failed,
-    body.dark-mode .course-split-top.is-failed,
-    body.dark-mode .course-split-bottom.is-failed {
-      background: #450a0a;
-      border-color: #ef4444;
-    }
-    body.dark-mode .co-badge {
-      background: #1e3a8a;
-      color: #bfdbfe;
-      border-color: #3b82f6;
-    }
-    body.dark-mode .elbow-arrow path {
-      stroke: #cbd5e1;
-    }
-    body.dark-mode .elbow-arrow polygon {
-      fill: #cbd5e1;
-    }
-    body.dark-mode .dashed-line {
-      border-top-color: #64748b;
-    }
-    body.dark-mode .milestone-tag {
-      background: #1e293b;
-      border-color: #475569;
-      color: #e2e8f0;
-    }
-    body.dark-mode .diamond-box::before {
-      background: #1e293b;
-      border-color: #94a3b8;
-    }
-    body.dark-mode .diamond-label {
-      color: #f8fafc;
-    }
-    body.dark-mode .cycle-approve-btn {
-      background: #1e293b;
-      border-color: #475569;
-      color: #cbd5e1;
-    }
-    @media print {
-      body.dark-mode,
-      body.dark-mode .sheet,
-      body.dark-mode .course-pill {
-        background: #ffffff !important;
-        color: #111827 !important;
-      }
-      body.dark-mode .course-code,
-      body.dark-mode .course-name,
-      body.dark-mode .course-cred {
-        color: #111827 !important;
-      }
-    }
-
-    body.dark-mode .bg-slate-50\/80,
-    body.dark-mode .bg-slate-50\/70,
-    body.dark-mode .hover\:bg-slate-50\/70:hover {
-      background-color: #162033 !important;
-      border-color: #334155 !important;
-    }
-    body.dark-mode .hover\:bg-white:hover {
-      background-color: #1e293b !important;
-    }
-    body.dark-mode .bg-slate-200 {
-      background-color: #334155 !important;
-      color: #f1f5f9 !important;
-      border-color: #475569 !important;
-    }
-    body.dark-mode .border-slate-100,
-    body.dark-mode .border-slate-200\/90 {
-      border-color: #334155 !important;
-    }
-    body.dark-mode .block-footnotes {
-      background-color: #1e293b;
-      border-color: #334155;
-      border-left-color: #64748b;
-      color: #cbd5e1;
-    }
-
-    /* Resaltado de Ruta Crítica en la malla */
-    .course-pill.is-critical-path {
-      background: #fff1f2 !important;
-      border-color: #e11d48 !important;
-      border-width: 2.5px !important;
-      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
-    }
-    body.dark-mode .course-pill.is-critical-path {
-      background: #4c0519 !important;
-      border-color: #fb7185 !important;
-    }
-
-    /* Etiquetas interactivas de requisitos en la lista de optativas */
-    .opt-req-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 2px 7px;
-      margin: 2px 4px 0 0;
-      border-radius: 6px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
-      color: #334155;
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .opt-req-chip:hover {
-      background: #e0f2fe;
-      border-color: #38bdf8;
-      color: #0369a1;
-    }
-    .opt-req-chip.is-met {
-      background: #ecfdf5;
-      border-color: #6ee7b7;
-      color: #065f46;
-    }
-    .opt-req-chip.is-co {
-      background: #eff6ff;
-      border-color: #bfdbfe;
-      color: #1d4ed8;
-    }
-    body.dark-mode .opt-req-chip {
-      background: #1e293b;
-      border-color: #475569;
-      color: #e2e8f0;
-    }
-    body.dark-mode .opt-req-chip:hover {
-      background: #0c4a6e;
-      border-color: #38bdf8;
-      color: #e0f2fe;
-    }
-    body.dark-mode .opt-req-chip.is-met {
-      background: #064e3b;
-      border-color: #10b981;
-      color: #d1fae5;
-    }
-    body.dark-mode .opt-req-chip.is-co {
-      background: #1e3a8a;
-      border-color: #3b82f6;
-      color: #dbeafe;
-    }
+/* =========================================================================
+   ESTILOS DEL DOCUMENTO DE MALLA CURRICULAR (Estilo Ingeniería Eléctrica)
+   ========================================================================= */
+:root {
+  --bg-sheet: #ffffff;
+  --ink-main: #111827;
+  --border-course: #1f2937;
+  --accent-req: #111827;
+  --accent-co: #1d4ed8;
+  --accent-co-bg: #eff6ff;
+  --accent-co-border: #bfdbfe;
+
+  --hl-selected-bg: #1e293b;
+  --hl-selected-text: #ffffff;
+  --hl-req-bg: #fef3c7;
+  --hl-req-border: #d97706;
+  --hl-co-bg: #dbeafe;
+  --hl-co-border: #2563eb;
+  --hl-unlock-bg: #d1fae5;
+  --hl-unlock-border: #059669;
+  --hl-passed-bg: #ecfdf5;
+  --hl-passed-border: #10b981;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f1f5f9;
+  color: var(--ink-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+.sheet {
+  max-width: 1240px;
+  margin: 0 auto 24px;
+  background: var(--bg-sheet);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 28px 28px 32px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+.doc-header {
+  text-align: center;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1.5px solid #e5e7eb;
+}
+
+.doc-header .inst {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #1f2937;
+  text-transform: uppercase;
+}
+
+.doc-header h1 {
+  font-size: 17px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 4px 0;
+  text-transform: uppercase;
+}
+
+.doc-header .meta {
+  font-size: 12px;
+  color: #4b5563;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.doc-header .meta strong {
+  color: #111827;
+}
+
+.grid-top-labels {
+  display: grid;
+  grid-template-columns: 38px 1fr 96px;
+  align-items: end;
+  margin-bottom: 6px;
+}
+
+.credits-col-title {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #374151;
+  line-height: 1.15;
+}
+
+.cycle-row {
+  display: grid;
+  grid-template-columns: 38px 1fr 96px;
+  align-items: center;
+  padding: 6px 0 10px;
+  position: relative;
+}
+
+.cycle-roman {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+  text-align: center;
+  align-self: end;
+  padding-bottom: 24px;
+}
+
+.cycle-courses {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.cycle-credits {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  align-self: end;
+  padding-bottom: 24px;
+}
+
+.course-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+}
+
+.req-block {
+  width: 100%;
+  min-height: 26px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  margin-bottom: 2px;
+  padding: 0 2px;
+}
+
+.req-inner {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.req-text-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  font-size: 9.5px;
+  line-height: 1.18;
+  font-weight: 600;
+  color: var(--accent-req);
+  padding-right: 4px;
+  padding-bottom: 4px;
+  max-width: calc(100% - 14px);
+}
+
+.req-line {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.co-badge {
+  color: var(--accent-co);
+  background: var(--accent-co-bg);
+  border: 1px solid var(--accent-co-border);
+  border-radius: 3px;
+  padding: 0 3px;
+  margin-top: 1px;
+  font-weight: 700;
+  font-size: 9px;
+  display: inline-block;
+}
+
+.equiv-note {
+  font-size: 9px;
+  font-weight: 700;
+  color: #92400e;
+  background: #fef3c7;
+  border: 1px solid #fde68a;
+  border-radius: 4px;
+  padding: 0 4px;
+  margin-top: 2px;
+  display: none;
+}
+
+body.show-equiv .equiv-note {
+  display: inline-block;
+}
+
+.elbow-arrow {
+  flex-shrink: 0;
+  width: 14px;
+  height: 18px;
+  display: block;
+  margin-bottom: -2px;
+}
+
+.course-pill {
+  width: 100%;
+  min-height: 70px;
+  border: 1.8px solid var(--border-course);
+  border-radius: 34px;
+  background: #ffffff;
+  padding: 7px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+  user-select: none;
+}
+
+/* Píldora dividida horizontalmente (Teoría + Laboratorio, estilo oficial UCR) */
+.course-pill.is-split {
+  padding: 0;
+  overflow: hidden;
+  min-height: 82px;
+}
+
+.course-split-top,
+.course-split-bottom {
+  width: 100%;
+  padding: 5px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: background-color 0.15s ease;
+}
+
+.course-split-bottom {
+  border-top: 1.6px solid var(--border-course);
+}
+
+.course-split-top.is-passed,
+.course-split-bottom.is-passed {
+  background: var(--hl-passed-bg);
+}
+
+.course-split-top.is-enrolled,
+.course-split-bottom.is-enrolled {
+  background: #eff6ff;
+}
+
+.course-split-top.is-failed,
+.course-split-bottom.is-failed {
+  background: #fef2f2;
+}
+
+.course-split-top.is-missing-req,
+.course-split-bottom.is-missing-req {
+  background: #fee2e2;
+  box-shadow: inset 0 0 0 2px #dc2626;
+}
+
+.course-pill.is-selected .course-split-top,
+.course-pill.is-selected .course-split-bottom {
+  background: transparent;
+}
+
+.course-pill.is-req .course-split-top,
+.course-pill.is-req .course-split-bottom,
+.course-pill.is-co .course-split-top,
+.course-pill.is-co .course-split-bottom,
+.course-pill.is-unlock .course-split-top,
+.course-pill.is-unlock .course-split-bottom {
+  background: transparent;
+}
+
+.course-pill.is-selected .course-split-bottom {
+  border-top-color: rgba(255, 255, 255, 0.4);
+}
+
+.course-pill.is-req .course-split-bottom {
+  border-top-color: var(--hl-req-border);
+}
+
+.course-pill.is-co .course-split-bottom {
+  border-top-color: var(--hl-co-border);
+}
+
+.course-pill.is-unlock .course-split-bottom {
+  border-top-color: var(--hl-unlock-border);
+}
+
+.course-pill.is-passed .course-split-bottom {
+  border-top-color: var(--hl-passed-border);
+}
+
+.course-pill.is-enrolled .course-split-bottom {
+  border-top-color: #3b82f6;
+}
+
+.course-pill.is-failed .course-split-bottom {
+  border-top-color: #ef4444;
+}
+
+.course-pill:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+}
+
+.course-code {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.course-name {
+  font-size: 10px;
+  font-weight: 500;
+  color: #1f2937;
+  line-height: 1.15;
+}
+
+.course-cred {
+  font-size: 10px;
+  font-weight: 700;
+  color: #111827;
+  margin-top: 2px;
+}
+
+/* Estados interactivos */
+.course-pill.is-selected {
+  background: var(--hl-selected-bg);
+  border-color: var(--hl-selected-bg);
+  box-shadow: 0 0 0 3px rgba(30, 41, 59, 0.2);
+}
+.course-pill.is-selected .course-code,
+.course-pill.is-selected .course-name,
+.course-pill.is-selected .course-cred {
+  color: var(--hl-selected-text);
+}
+
+.course-pill.is-req {
+  background: var(--hl-req-bg);
+  border-color: var(--hl-req-border);
+  border-width: 2.2px;
+}
+
+.course-pill.is-co {
+  background: var(--hl-co-bg);
+  border-color: var(--hl-co-border);
+  border-width: 2.2px;
+}
+
+.course-pill.is-unlock {
+  background: var(--hl-unlock-bg);
+  border-color: var(--hl-unlock-border);
+  border-width: 2.2px;
+}
+
+.course-pill.is-dimmed {
+  opacity: 0.32;
+}
+
+.course-pill.is-passed {
+  background: var(--hl-passed-bg);
+  border-color: var(--hl-passed-border);
+  border-width: 2.2px;
+}
+
+.course-pill.is-enrolled {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  border-width: 2.2px;
+}
+
+.course-pill.is-failed {
+  background: #fef2f2;
+  border-color: #ef4444;
+  border-width: 2.2px;
+}
+
+.course-pill.is-missing-req {
+  background: #fee2e2;
+  border-color: #dc2626;
+  border-width: 2.4px;
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.22);
+}
+
+.course-pill.is-blocked-target {
+  border-color: #f59e0b;
+  border-width: 2.4px;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+}
+
+.passed-check {
+  position: absolute;
+  top: 4px;
+  right: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #059669;
+}
+
+.status-pill-tag {
+  position: absolute;
+  top: 3px;
+  right: 9px;
+  font-size: 8.5px;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 999px;
+  line-height: 1.3;
+}
+
+.status-pill-tag.enrolled {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.status-pill-tag.failed {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Separadores punteados y rombos de hitos */
+.milestone-divider {
+  display: grid;
+  grid-template-columns: 38px 1fr 96px;
+  align-items: center;
+  margin: 4px 0 6px;
+}
+
+.dashed-line-wrap {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashed-line {
+  flex: 1;
+  border-top: 1.8px dashed #374151;
+}
+
+.milestone-tag {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #374151;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.diamond-cell {
+  display: flex;
+  justify-content: center;
+}
+
+.diamond-box {
+  width: 58px;
+  height: 58px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.diamond-box::before {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 1.6px solid #111827;
+  background: #ffffff;
+  transform: rotate(45deg);
+}
+
+.diamond-label {
+  position: relative;
+  z-index: 1;
+  font-size: 8.5px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.05;
+  color: #111827;
+  max-width: 50px;
+}
+
+.footnotes {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid #e5e7eb;
+  font-size: 11px;
+  color: #374151;
+  line-height: 1.45;
+}
+
+.block-footnotes {
+  margin: 10px 0 14px;
+  padding: 10px 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid #334155;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #334155;
+  line-height: 1.45;
+}
+
+.block-footnotes p {
+  margin-bottom: 3px;
+}
+
+.block-footnotes p:last-child {
+  margin-bottom: 0;
+}
+
+.section-banner {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  border-bottom: 2px solid #111827;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+}
+
+.section-banner h2 {
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #0f172a;
+}
+
+.section-banner span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.optativos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 26px;
+  font-size: 11.5px;
+  line-height: 1.38;
+  margin-top: 10px;
+}
+
+.opt-item {
+  padding: 4px 0;
+  border-bottom: 1px dotted #e2e8f0;
+}
+
+/* Controles exclusivos de Modo Admin (?admin=1) */
+body:not(.is-admin) .admin-only {
+  display: none !important;
+}
+
+/* Controles visibles únicamente cuando hay una carrera abierta */
+body.view-home .plan-only {
+  display: none !important;
+}
+
+/* Controles exclusivos de modo edición (solo en Modo Admin) */
+body:not(.edit-mode) .edit-only,
+body:not(.is-admin) .edit-only {
+  display: none !important;
+}
+body.is-admin.edit-mode .edit-only {
+  display: inline-flex;
+}
+body:not(.edit-mode) .edit-only-block,
+body:not(.is-admin) .edit-only-block {
+  display: none !important;
+}
+body.is-admin.edit-mode .edit-only-block {
+  display: block;
+}
+
+/* Botón de aprobar ciclo completo (solo en modo Aprobados) */
+body:not(.progress-mode) .progress-only {
+  display: none !important;
+}
+.cycle-approve-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 4px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-family: "Inter", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.cycle-approve-btn:hover {
+  border-color: #10b981;
+  color: #047857;
+  background: #ecfdf5;
+}
+.cycle-approve-btn.is-complete {
+  background: #10b981;
+  border-color: #059669;
+  color: #ffffff;
+}
+.cycle-approve-btn.is-complete:hover {
+  background: #059669;
+}
+
+.add-course-btn {
+  display: none;
+  width: 100%;
+  min-height: 70px;
+  border: 2px dashed #93c5fd;
+  border-radius: 34px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+.add-course-btn:hover {
+  background: #dbeafe;
+}
+body.edit-mode .add-course-btn {
+  display: flex;
+}
+
+.sheet-scroll-wrap {
+  overflow-x: auto;
+}
+
+/* Tablets (768px - 980px): mantiene diseño horizontal con scroll suave si hace falta */
+@media screen and (max-width: 980px) and (min-width: 768px) {
+  .sheet {
+    padding: 18px 14px;
+  }
+  .cycle-row,
+  .grid-top-labels,
+  .milestone-divider {
+    min-width: 820px;
+  }
+  .optativos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Celulares (< 768px): diseño vertical en tarjetas de 2 columnas, cero scroll horizontal */
+@media screen and (max-width: 767px) {
+  body {
+    overflow-x: hidden;
+  }
+  .sheet {
+    padding: 16px 12px 20px;
+    border-radius: 12px;
+  }
+  .doc-header h1 {
+    font-size: 14.5px;
+    line-height: 1.3;
+  }
+  .doc-header .inst {
+    font-size: 11px;
+  }
+  .doc-header .meta {
+    gap: 6px 10px;
+    font-size: 11px;
+  }
+  .sheet-scroll-wrap {
+    overflow-x: visible;
+  }
+  .grid-top-labels {
+    display: none;
+  }
+  .cycle-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    min-width: 0;
+    padding: 12px 0 14px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .cycle-roman {
+    order: 1;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    background: #0f172a;
+    color: #ffffff;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    align-self: center;
+  }
+  .cycle-roman::before {
+    content: "Ciclo";
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    opacity: 0.85;
+  }
+  .cycle-approve-btn {
+    margin-top: 0;
+    margin-left: 4px;
+    padding: 1px 7px;
+  }
+  .cycle-credits {
+    order: 2;
+    padding: 3px 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #334155;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 999px;
+    align-self: center;
+  }
+  .cycle-credits::after {
+    content: " créd.";
+    font-weight: 600;
+  }
+  .cycle-courses {
+    order: 3;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .req-block {
+    min-height: 18px;
+  }
+  .req-text-stack {
+    font-size: 8.5px;
+  }
+  .course-pill {
+    border-radius: 20px;
+    min-height: 66px;
+    padding: 8px 6px;
+  }
+  .course-pill.is-split {
+    padding: 0;
+    min-height: 78px;
+  }
+  .course-code {
+    font-size: 10px;
+  }
+  .course-name {
+    font-size: 9.5px;
+  }
+  .add-course-btn {
+    border-radius: 20px;
+    min-height: 66px;
+  }
+  .milestone-divider {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 10px 0;
+  }
+  .dashed-line-wrap {
+    width: 100%;
+    gap: 6px;
+  }
+  .milestone-tag {
+    white-space: normal;
+    text-align: center;
+    font-size: 9.5px;
+    line-height: 1.25;
+    padding: 4px 10px;
+  }
+  .diamond-cell {
+    display: none;
+  }
+  .optativos-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  /* Banner de curso seleccionado fijo abajo en celular */
+  #selectionBanner:not(.hidden) {
+    position: fixed;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    z-index: 45;
+    margin: 0;
+    max-height: 32vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+  }
+}
+
+@media print {
+  @page {
+    size: letter landscape;
+    margin: 0.7cm;
+  }
+  body {
+    background: #ffffff;
+    padding: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .sheet {
+    max-width: none;
+    border: none;
+    box-shadow: none;
+    margin: 0;
+    padding: 0;
+    page-break-after: always;
+  }
+  .sheet:last-of-type {
+    page-break-after: auto;
+  }
+  .course-pill {
+    min-height: 60px;
+    padding: 5px 8px;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .co-badge,
+  .course-pill.is-passed,
+  .course-pill.is-enrolled,
+  .course-pill.is-failed,
+  .course-split-top.is-passed,
+  .course-split-bottom.is-passed,
+  .course-split-top.is-enrolled,
+  .course-split-bottom.is-enrolled,
+  .course-split-top.is-failed,
+  .course-split-bottom.is-failed {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
 
   /* =========================================================================
-       TCU MARCABLE COMO APROBADO (Escritorio, Celular y Modo Oscuro)
-       ========================================================================= */
-    .milestone-divider.is-tcu-milestone .diamond-box,
-    .milestone-divider.is-tcu-milestone .milestone-tag {
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    body.progress-mode .milestone-divider.is-tcu-milestone .diamond-box:hover::before,
-    body.progress-mode .milestone-divider.is-tcu-milestone .milestone-tag:hover {
-      border-color: #10b981;
-      background: #ecfdf5;
-    }
-    .milestone-divider.is-tcu-passed .diamond-box::before {
-      background: #ecfdf5 !important;
-      border-color: #10b981 !important;
-      border-width: 2.2px !important;
-    }
-    .milestone-divider.is-tcu-passed .diamond-label {
-      color: #065f46 !important;
-    }
-    .milestone-divider.is-tcu-passed .milestone-tag {
-      background: #ecfdf5 !important;
-      border-color: #10b981 !important;
-      color: #065f46 !important;
-    }
-    body.dark-mode .milestone-divider.is-tcu-passed .diamond-box::before,
-    body.dark-mode .milestone-divider.is-tcu-passed .milestone-tag {
-      background: #064e3b !important;
-      border-color: #10b981 !important;
-      color: #d1fae5 !important;
-    }
-    body.dark-mode .milestone-divider.is-tcu-passed .diamond-label {
-      color: #d1fae5 !important;
-    }
-    @media print {
-      .milestone-divider.is-tcu-passed .diamond-box::before,
-      .milestone-divider.is-tcu-passed .milestone-tag {
-        -webkit-print-color-adjust: exact;
-        print-color-adjust: exact;
-      }
-    }
+   MODO OSCURO (Dark Mode) — Se desactiva automáticamente al imprimir PDF
+   ========================================================================= */
+body.dark-mode {
+  background-color: #0b1120;
+  color: #e2e8f0;
+}
+body.dark-mode .sheet,
+body.dark-mode .bg-white {
+  background-color: #111827 !important;
+  border-color: #1f2937 !important;
+  color: #e2e8f0;
+}
+body.dark-mode .bg-slate-50,
+body.dark-mode .bg-slate-100 {
+  background-color: #1e293b !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .bg-slate-200\/50 {
+  background-color: #111827 !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .text-slate-900,
+body.dark-mode .text-slate-800,
+body.dark-mode .doc-header h1,
+body.dark-mode .doc-header .inst,
+body.dark-mode .doc-header .meta strong,
+body.dark-mode .cycle-roman,
+body.dark-mode .cycle-credits,
+body.dark-mode .section-banner h2 {
+  color: #f8fafc !important;
+}
+body.dark-mode .text-slate-700,
+body.dark-mode .text-slate-600,
+body.dark-mode .doc-header .meta,
+body.dark-mode .credits-col-title,
+body.dark-mode .footnotes,
+body.dark-mode .req-text-stack {
+  color: #cbd5e1 !important;
+}
+body.dark-mode .text-slate-500,
+body.dark-mode .text-slate-400 {
+  color: #94a3b8 !important;
+}
+body.dark-mode .border-slate-200,
+body.dark-mode .border-slate-300,
+body.dark-mode .doc-header,
+body.dark-mode .footnotes {
+  border-color: #334155 !important;
+}
+body.dark-mode .section-banner {
+  border-bottom-color: #475569 !important;
+}
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #0f172a !important;
+  color: #f1f5f9 !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .course-pill {
+  background-color: #1e293b;
+  border-color: #64748b;
+}
+body.dark-mode .course-code,
+body.dark-mode .course-cred {
+  color: #f8fafc;
+}
+body.dark-mode .course-name {
+  color: #cbd5e1;
+}
+body.dark-mode .course-split-bottom {
+  border-top-color: #64748b;
+}
+body.dark-mode .course-pill.is-selected {
+  background: #f8fafc;
+  border-color: #f8fafc;
+}
+body.dark-mode .course-pill.is-selected .course-code,
+body.dark-mode .course-pill.is-selected .course-name,
+body.dark-mode .course-pill.is-selected .course-cred {
+  color: #0f172a;
+}
+body.dark-mode .course-pill.is-req {
+  background: #451a03;
+  border-color: #f59e0b;
+}
+body.dark-mode .course-pill.is-co {
+  background: #172554;
+  border-color: #3b82f6;
+}
+body.dark-mode .course-pill.is-unlock {
+  background: #064e3b;
+  border-color: #10b981;
+}
+body.dark-mode .course-pill.is-passed,
+body.dark-mode .course-split-top.is-passed,
+body.dark-mode .course-split-bottom.is-passed {
+  background: #064e3b;
+  border-color: #10b981;
+}
+body.dark-mode .course-pill.is-enrolled,
+body.dark-mode .course-split-top.is-enrolled,
+body.dark-mode .course-split-bottom.is-enrolled {
+  background: #172554;
+  border-color: #3b82f6;
+}
+body.dark-mode .course-pill.is-failed,
+body.dark-mode .course-split-top.is-failed,
+body.dark-mode .course-split-bottom.is-failed {
+  background: #450a0a;
+  border-color: #ef4444;
+}
+body.dark-mode .co-badge {
+  background: #1e3a8a;
+  color: #bfdbfe;
+  border-color: #3b82f6;
+}
+body.dark-mode .elbow-arrow path {
+  stroke: #cbd5e1;
+}
+body.dark-mode .elbow-arrow polygon {
+  fill: #cbd5e1;
+}
+body.dark-mode .dashed-line {
+  border-top-color: #64748b;
+}
+body.dark-mode .milestone-tag {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+body.dark-mode .diamond-box::before {
+  background: #1e293b;
+  border-color: #94a3b8;
+}
+body.dark-mode .diamond-label {
+  color: #f8fafc;
+}
+body.dark-mode .cycle-approve-btn {
+  background: #1e293b;
+  border-color: #475569;
+  color: #cbd5e1;
+}
+@media print {
+  body.dark-mode,
+  body.dark-mode .sheet,
+  body.dark-mode .course-pill {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+  body.dark-mode .course-code,
+  body.dark-mode .course-name,
+  body.dark-mode .course-cred {
+    color: #111827 !important;
+  }
+}
 
-    /* =========================================================================
-       CORRECCIÓN DE HOVER Y ACTIVO EN EL BUSCADOR (Ctrl + K) EN MODO OSCURO
-       ========================================================================= */
-    body.dark-mode .hover\:bg-slate-50:hover {
-      background-color: #1e293b !important;
-    }
-    body.dark-mode .hover\:bg-slate-100:hover,
-    body.dark-mode .hover\:bg-slate-200:hover {
-      background-color: #334155 !important;
-    }
-    body.dark-mode .bg-blue-50\/80,
-    body.dark-mode .bg-blue-50 {
-      background-color: #1e3a5f !important;
-      border-color: #3b82f6 !important;
-    }
-    body.dark-mode #modalSearchPlans .status-chip.bg-slate-900 {
-      background-color: #2563eb !important;
-      color: #ffffff !important;
-    }
+body.dark-mode .bg-slate-50\/80,
+body.dark-mode .bg-slate-50\/70,
+body.dark-mode .hover\:bg-slate-50\/70:hover {
+  background-color: #162033 !important;
+  border-color: #334155 !important;
+}
+body.dark-mode .hover\:bg-white:hover {
+  background-color: #1e293b !important;
+}
+body.dark-mode .bg-slate-200 {
+  background-color: #334155 !important;
+  color: #f1f5f9 !important;
+  border-color: #475569 !important;
+}
+body.dark-mode .border-slate-100,
+body.dark-mode .border-slate-200\/90 {
+  border-color: #334155 !important;
+}
+body.dark-mode .block-footnotes {
+  background-color: #1e293b;
+  border-color: #334155;
+  border-left-color: #64748b;
+  color: #cbd5e1;
+}
+
+/* Resaltado de Ruta Crítica en la malla */
+.course-pill.is-critical-path {
+  background: #fff1f2 !important;
+  border-color: #e11d48 !important;
+  border-width: 2.5px !important;
+  box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.22);
+}
+body.dark-mode .course-pill.is-critical-path {
+  background: #4c0519 !important;
+  border-color: #fb7185 !important;
+}
+
+/* Etiquetas interactivas de requisitos en la lista de optativas */
+.opt-req-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  margin: 2px 4px 0 0;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.opt-req-chip:hover {
+  background: #e0f2fe;
+  border-color: #38bdf8;
+  color: #0369a1;
+}
+.opt-req-chip.is-met {
+  background: #ecfdf5;
+  border-color: #6ee7b7;
+  color: #065f46;
+}
+.opt-req-chip.is-co {
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1d4ed8;
+}
+body.dark-mode .opt-req-chip {
+  background: #1e293b;
+  border-color: #475569;
+  color: #e2e8f0;
+}
+body.dark-mode .opt-req-chip:hover {
+  background: #0c4a6e;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+body.dark-mode .opt-req-chip.is-met {
+  background: #064e3b;
+  border-color: #10b981;
+  color: #d1fae5;
+}
+body.dark-mode .opt-req-chip.is-co {
+  background: #1e3a8a;
+  border-color: #3b82f6;
+  color: #dbeafe;
+}
+
+/* =========================================================================
+   TCU MARCABLE COMO APROBADO (Escritorio, Celular y Modo Oscuro)
+   ========================================================================= */
+.milestone-divider.is-tcu-milestone .diamond-box,
+.milestone-divider.is-tcu-milestone .milestone-tag {
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+body.progress-mode .milestone-divider.is-tcu-milestone .diamond-box:hover::before,
+body.progress-mode .milestone-divider.is-tcu-milestone .milestone-tag:hover {
+  border-color: #10b981;
+  background: #ecfdf5;
+}
+.milestone-divider.is-tcu-passed .diamond-box::before {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  border-width: 2.2px !important;
+}
+.milestone-divider.is-tcu-passed .diamond-label {
+  color: #065f46 !important;
+}
+.milestone-divider.is-tcu-passed .milestone-tag {
+  background: #ecfdf5 !important;
+  border-color: #10b981 !important;
+  color: #065f46 !important;
+}
+body.dark-mode .milestone-divider.is-tcu-passed .diamond-box::before,
+body.dark-mode .milestone-divider.is-tcu-passed .milestone-tag {
+  background: #064e3b !important;
+  border-color: #10b981 !important;
+  color: #d1fae5 !important;
+}
+body.dark-mode .milestone-divider.is-tcu-passed .diamond-label {
+  color: #d1fae5 !important;
+}
+@media print {
+  .milestone-divider.is-tcu-passed .diamond-box::before,
+  .milestone-divider.is-tcu-passed .milestone-tag {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* =========================================================================
+   CORRECCIÓN DE HOVER Y ACTIVO EN EL BUSCADOR (Ctrl + K) EN MODO OSCURO
+   ========================================================================= */
+body.dark-mode .hover\:bg-slate-50:hover {
+  background-color: #1e293b !important;
+}
+body.dark-mode .hover\:bg-slate-100:hover,
+body.dark-mode .hover\:bg-slate-200:hover {
+  background-color: #334155 !important;
+}
+body.dark-mode .bg-blue-50\/80,
+body.dark-mode .bg-blue-50 {
+  background-color: #1e3a5f !important;
+  border-color: #3b82f6 !important;
+}
+body.dark-mode #modalSearchPlans .status-chip.bg-slate-900 {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
