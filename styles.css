@@ -1258,3 +1258,38 @@ border-top-color: #60a5fa !important;
 body.dark-mode .course-pill.is-unlock .course-split-bottom {
 border-top-color: #34d399 !important;
 }
+
+
+.fav-enfasis-btn {
+   padding: 6px 10px;
+   border-radius: 8px;
+   border: 1px solid #cbd5e1;
+   background: #f8fafc;
+   color: #475569;
+   font-size: 11px;
+   font-weight: 700;
+   cursor: pointer;
+   white-space: nowrap;
+   transition: all 0.15s ease;
+ }
+ .fav-enfasis-btn:hover {
+   border-color: #f59e0b;
+   color: #92400e;
+   background: #fef3c7;
+ }
+ .fav-enfasis-btn.is-fav {
+   background: #fef3c7;
+   border-color: #f59e0b;
+   color: #92400e;
+ }
+ body.dark-mode .fav-enfasis-btn {
+   background: #1e293b;
+   border-color: #475569;
+   color: #cbd5e1;
+ }
+ body.dark-mode .fav-enfasis-btn.is-fav,
+ body.dark-mode .fav-enfasis-btn:hover {
+   background: #78350f;
+   border-color: #fbbf24;
+   color: #fef3c7;
+ }
