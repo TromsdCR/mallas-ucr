@@ -357,6 +357,7 @@ const STORAGE_KEY = "mallas_ucr_portal_v1";
 const PROGRESS_KEY = "mallas_ucr_progress_v1";
 const HISTORY_KEY = "mallas_ucr_history_v1";
 const PLANNER_KEY = "mallas_ucr_planner_v1";
+const FAV_ENFASIS_KEY = "mallas_ucr_fav_enfasis_v1";
 const EXTERNAL_INDEX_URL = "./planes/indice.json";
 const EXTERNAL_PLAN_DIR = "./planes/";
 const LEGACY_CATALOG_URL = "./planes.json";
@@ -373,6 +374,7 @@ let activeSelectedCode = null;
 let passedMap = {}; // { planId: [code1, code2] }
 let historyMap = {}; // { planId: [ { id, term: 'I'|'II'|'III', year: 2026, courses: [...] } ] }
 let plannerMap = {}; // { planId: { assumeEnrolledPassed: true, selectedCourses: [...] } }
+let favEnfasisMap = {}; // { planId: emphasisId }
 let plannerValidCombos = [];
 let plannerComboIndex = 0;
 let editingGroupTarget = null; // { courseCode, groupId }
@@ -477,11 +479,14 @@ function loadState() {
     historyMap = rawHist ? JSON.parse(rawHist) : {};
     const rawPlan = localStorage.getItem(PLANNER_KEY);
     plannerMap = rawPlan ? JSON.parse(rawPlan) : {};
+    const rawFav = localStorage.getItem(FAV_ENFASIS_KEY);
+    favEnfasisMap = rawFav ? JSON.parse(rawFav) : {};
   } catch (e) {
     plans = structuredClone(DEFAULT_PLANS);
     passedMap = {};
     historyMap = {};
     plannerMap = {};
+    favEnfasisMap = {};
   }
   activePlanId = plans[0].id;
 }
@@ -589,6 +594,36 @@ function savePlanner() {
   try {
     localStorage.setItem(PLANNER_KEY, JSON.stringify(plannerMap));
   } catch (e) {}
+}
+
+function saveFavEnfasis() {
+  try {
+    localStorage.setItem(FAV_ENFASIS_KEY, JSON.stringify(favEnfasisMap));
+  } catch (e) {}
+}
+
+function syncFavEnfasisButton(plan) {
+  const btn = document.getElementById("btnFavEnfasis");
+  const sel = document.getElementById("enfasisFilter");
+  if (!btn || !sel || !plan) return;
+
+  const currentVal = sel.value || "all";
+  const savedFav = favEnfasisMap[plan.id];
+
+  if (currentVal === "all") {
+    btn.textContent = savedFav ? "★ Fijado" : "☆ Fijar";
+    btn.classList.toggle("is-fav", Boolean(savedFav));
+    btn.title = savedFav
+      ? "Quitar tu énfasis favorito guardado para esta carrera"
+      : "Selecciona un énfasis para fijarlo como predeterminado";
+  } else {
+    const isCurrentFav = savedFav === currentVal;
+    btn.textContent = isCurrentFav ? "★ Favorito" : "☆ Fijar";
+    btn.classList.toggle("is-fav", isCurrentFav);
+    btn.title = isCurrentFav
+      ? "Quitar este énfasis como predeterminado"
+      : "Guardar este énfasis como predeterminado para esta carrera";
+  }
 }
 
 function getActivePlan() {
@@ -956,6 +991,9 @@ function renderPlanSelector() {
     }
   }
 
+   const enfSel = document.getElementById("enfasisFilter");
+  if (enfSel) enfSel.dataset.planId = "";
+    
   clearHighlights();
   renderPlanSelector();
   renderHomeView();
@@ -1374,6 +1412,18 @@ function renderActivePlan() {
   if (plan.emphases && plan.emphases.length > 0) {
     enfWrap.classList.remove("hidden");
     enfWrap.classList.add("flex");
+    const isSamePlan = enfSel.dataset.planId === plan.id;
+    const prevVal = isSamePlan ? (enfSel.value || "all") : (favEnfasisMap[plan.id] || "all");
+    enfSel.dataset.planId = plan.id;
+    enfSel.innerHTML = `<option value="all">Todos los énfasis (${plan.emphases.length})</option>` +
+      plan.emphases.map(e => `<option value="${e.id}">${e.title}</option>`).join("");
+    enfSel.value = [...enfSel.options].some(o => o.value === prevVal) ? prevVal : "all";
+    syncFavEnfasisButton(plan);
+  } else {
+    enfSel.dataset.planId = "";
+    enfWrap.classList.add("hidden");
+    enfWrap.classList.remove("flex");
+  }
     const prevVal = enfSel.value || "all";
     enfSel.innerHTML = `<option value="all">Todos los énfasis (${plan.emphases.length})</option>` +
       plan.emphases.map(e => `<option value="${e.id}">${e.title}</option>`).join("");
@@ -4149,6 +4199,34 @@ function initEvents() {
   document.getElementById("clearSelectionBtn").addEventListener("click", clearHighlights);
 
   document.getElementById("enfasisFilter").addEventListener("change", renderActivePlan);
+   const favBtn = document.getElementById("btnFavEnfasis");
+  if (favBtn) {
+    favBtn.addEventListener("click", () => {
+      const plan = getActivePlan();
+      const sel = document.getElementById("enfasisFilter");
+      if (!plan || !sel) return;
+
+      const val = sel.value || "all";
+      if (val === "all") {
+        if (favEnfasisMap[plan.id]) {
+          delete favEnfasisMap[plan.id];
+          saveFavEnfasis();
+          showToast("Se quitó el énfasis favorito de esta carrera.");
+        } else {
+          showToast("Primero elige un énfasis en el menú desplegable.");
+        }
+      } else if (favEnfasisMap[plan.id] === val) {
+        delete favEnfasisMap[plan.id];
+        saveFavEnfasis();
+        showToast("Se quitó el énfasis favorito de esta carrera.");
+      } else {
+        favEnfasisMap[plan.id] = val;
+        saveFavEnfasis();
+        showToast("¡Énfasis guardado como predeterminado para esta carrera!");
+      }
+      syncFavEnfasisButton(plan);
+    });
+  }
   document.getElementById("btnToggleEquiv").addEventListener("click", (e) => {
     const on = document.body.classList.toggle("show-equiv");
     e.target.textContent = on ? "Ocultar equivalencias / transición" : "Equivalencias / Transición";
@@ -4442,7 +4520,8 @@ function initPhase1Extras() {
         exportedAt: new Date().toISOString(),
         passedMap,
         historyMap,
-        plannerMap
+        plannerMap,
+        favEnfasisMap
       };
       const dateTag = new Date().toISOString().slice(0, 10);
       downloadFile(`respaldo_mallas_ucr_${dateTag}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
@@ -4473,6 +4552,8 @@ function initPhase1Extras() {
               saveProgress();
               saveHistory();
               savePlanner();
+              favEnfasisMap = data.favEnfasisMap || {};
+              saveFavEnfasis();
               closeModal("modalUserBackup");
               if (currentView === "home") renderHomeView();
               else renderActivePlan();
