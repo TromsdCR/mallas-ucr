@@ -2670,7 +2670,7 @@ function extractSlotsFromLine(rawLine) {
     .replace(/\bViernes\b/gi, "V")
     .replace(/\bS[aá]bado\b/gi, "S");
 
-  const regex = /(?:^|[\s(;|])((?:[LKMJVS](?=$|[\s,:\/\-]))(?:\s*(?:,|\/|-|y|\s)\s*[LKMJVS](?=$|[\s,:\/\-]))*)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*(?:a|-|–|—|hasta)\s*(\d{1,2})(?::(\d{2}))?/gi;
+  const regex = /(?:^|[\s(;|])((?:[LKMJVS](?=$|[\s,.:\/\-]))(?:\s*(?:,|\.|\/|-|y|\s)\s*[LKMJVS](?=$|[\s,.:\/\-]))*)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*(?:a|-|–|—|hasta)\s*(\d{1,2})(?::(\d{2}))?/gi;
   let match;
 
   while ((match = regex.exec(line)) !== null) {
@@ -2769,6 +2769,7 @@ function parseUcrScheduleText(lines, scope = "eligible") {
   const detectedByCode = new Map(); // normCode -> { courseInfo, groupsMap: Map(groupNum -> { number, prof, slots }) }
   let currentAllowedKey = null;
   let currentGroupObj = null;
+  let skipClosedGroup = false;
 
   const courseCodeRegex = /\b([A-Z]{1,4})[-\s]?(\d{4})\b|\b(EG-?I{1,2}|SR-?I{1,2})\b/i;
 
@@ -2776,23 +2777,56 @@ function parseUcrScheduleText(lines, scope = "eligible") {
     const line = (rawLine || "").trim();
     if (!line) continue;
 
-    // Ignorar líneas que solo listan requisitos o correquisitos
+    // Inicio de bloque de curso en Guía de Horarios UCR ("Recinto: ...")
+    if (/^Recinto\s*:/i.test(line)) {
+      currentAllowedKey = null;
+      currentGroupObj = null;
+      skipClosedGroup = false;
+      continue;
+    }
+
+    // Encabezado oficial de curso ("Sigla: XP0254 - ...")
+    if (/^Sigla\s*:/i.test(line)) {
+      const cm = line.match(courseCodeRegex);
+      currentGroupObj = null;
+      skipClosedGroup = false;
+      if (cm) {
+        const rawCode = cm[3] ? cm[3] : `${cm[1]}${cm[2]}`;
+        const normKey = normalizeCodeKey(rawCode);
+        if (allowedMap.has(normKey)) {
+          currentAllowedKey = normKey;
+          if (!detectedByCode.has(normKey)) {
+            detectedByCode.set(normKey, {
+              course: allowedMap.get(normKey),
+              groupsMap: new Map()
+            });
+          }
+        } else {
+          currentAllowedKey = null;
+        }
+      } else {
+        currentAllowedKey = null;
+      }
+      continue;
+    }
+
+    // Ignorar líneas de requisitos, correquisitos o notas administrativas que mencionan otras siglas/grupos
     if (/^(?:req(?:uisito)?s?|correq(?:uisito)?s?)\s*[:.]/i.test(line)) continue;
+    if (/QUEDA\s+MATRIC|SE\s+IMPARTE\s+EN\s+CONJUNTO|EXCLUS(?:IVO|\.)/i.test(line)) continue;
 
     let workingLine = line;
 
-    // 1. Detectar si inicia un nuevo curso (sigla al inicio o en línea sin horarios)
+    // Respaldo para texto pegado manualmente sin "Sigla:" al inicio
     const codeMatch = line.match(courseCodeRegex);
     if (codeMatch) {
       const matchIdx = codeMatch.index || 0;
       const rawCode = codeMatch[3] ? codeMatch[3] : `${codeMatch[1]}${codeMatch[2]}`;
       const normKey = normalizeCodeKey(rawCode);
-      const isLineHeader = matchIdx <= 12 || allowedMap.has(normKey);
-
-      if (isLineHeader) {
+      if (matchIdx <= 12) {
         if (allowedMap.has(normKey)) {
           currentAllowedKey = normKey;
           currentGroupObj = null;
+          skipClosedGroup = false;
           if (!detectedByCode.has(normKey)) {
             detectedByCode.set(normKey, {
               course: allowedMap.get(normKey),
@@ -2800,10 +2834,10 @@ function parseUcrScheduleText(lines, scope = "eligible") {
             });
           }
           workingLine = line.slice(matchIdx + codeMatch[0].length).trim();
-        } else if (matchIdx <= 6) {
-          // Empezó otro curso distinto que no corresponde al filtro: cerrar el curso actual
+        } else {
           currentAllowedKey = null;
           currentGroupObj = null;
+          skipClosedGroup = false;
           continue;
         }
       }
@@ -2811,9 +2845,9 @@ function parseUcrScheduleText(lines, scope = "eligible") {
 
     if (!currentAllowedKey) continue;
 
-    // 2. Detectar número de grupo (explícito "Grupo 001" / "G01" o numérico al inicio de fila "001 ...")
+    // 2. Detectar número de grupo (soporta "Grupo: 901.", "Grupo 001", "G01" o "001 ...")
     let foundGroupNum = null;
-    const explicitGrp = workingLine.match(/\b(?:Grupo|Gr\.?|Grp\.?|G-?)\s*0*(\d{1,3})\b/i);
+    const explicitGrp = workingLine.match(/\b(?:Grupo|Gr\.?|Grp\.?|G-?)\s*:?\s*0*(\d{1,3})\b/i);
     if (explicitGrp) {
       foundGroupNum = String(parseInt(explicitGrp[1], 10)).padStart(2, "0");
     } else {
@@ -2821,7 +2855,6 @@ function parseUcrScheduleText(lines, scope = "eligible") {
       if (leadingGrp) {
         const rawNumToken = workingLine.match(/^(\d{1,3})\b/)[1];
         const numVal = parseInt(leadingGrp[1], 10);
-        // En UCR los grupos suelen ser 001, 01, 02... (evitar años o créditos sueltos sin horario)
         if ((rawNumToken.length >= 2 || extractSlotsFromLine(workingLine).length > 0) && numVal >= 1 && numVal <= 999) {
           foundGroupNum = String(numVal).padStart(2, "0");
           workingLine = workingLine.slice(rawNumToken.length).trim();
@@ -2831,6 +2864,12 @@ function parseUcrScheduleText(lines, scope = "eligible") {
 
     const entry = detectedByCode.get(currentAllowedKey);
     if (foundGroupNum) {
+      if (/\bCERRADO\b/i.test(workingLine)) {
+        skipClosedGroup = true;
+        currentGroupObj = null;
+        continue;
+      }
+      skipClosedGroup = false;
       if (!entry.groupsMap.has(foundGroupNum)) {
         entry.groupsMap.set(foundGroupNum, {
           number: foundGroupNum,
@@ -2840,6 +2879,8 @@ function parseUcrScheduleText(lines, scope = "eligible") {
       }
       currentGroupObj = entry.groupsMap.get(foundGroupNum);
     }
+
+    if (skipClosedGroup) continue;
 
     // 3. Extraer bloques de horario en esta línea
     const slots = extractSlotsFromLine(workingLine);
