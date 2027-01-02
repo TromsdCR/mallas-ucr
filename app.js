@@ -3116,7 +3116,6 @@ function renderPlannerView() {
             groupNum: grp.number,
             prof: grp.prof || "",
             color,
-            isFirstHour: h === st
             isFirstHour: h === st,
             room: slot.room || ""
           });
