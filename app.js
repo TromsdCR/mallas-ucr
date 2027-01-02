@@ -2660,7 +2660,7 @@ function normalizeCodeKey(code) {
  */
 function extractRoomFromLine(rawLine) {
   if (!rawLine) return "";
-  const m = rawLine.match(/\b((?:\d{4}|AV\d{2})\s+[A-ZÁÉÍÓÚÑ]{2,3}(?:\s*-\s*|\s+)[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s.\-]{1,42})/i);
+  const m = rawLine.match(/\b((?:\d{3,4}|AV\d{2})\s+[A-ZÁÉÍÓÚÑ]{1,4}(?:\s*-\s*|\s+)[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s.\-]{1,48})/i);
   if (!m) return "";
   return m[1]
     .replace(/\b(?:EXCLUS(?:IVO|\.)|QUEDA\s+MATRIC|SE\s+IMPARTE|M[AÁ]S\s+\d|AULA\s+\d).*$/i, "")
@@ -5270,6 +5270,7 @@ function exportSchedulePNG() {
       const st = Math.max(minH, Number(slot.start));
       const en = Math.min(maxH, Number(slot.end));
       if (en <= st) return;
+      const roomLabel = (slot.room || grp.prof || "").trim();
       (slot.days || []).forEach(day => {
         const dIdx = dayIndexMap[day];
         if (dIdx === undefined) return;
@@ -5291,21 +5292,18 @@ function exportSchedulePNG() {
         ctx.fillText(`${sc.code} · G${grp.number}`, x + 10, y + 20, bw - 20);
 
         ctx.font = "600 12px Inter, system-ui, sans-serif";
-        ctx.fillText(sc.name, x + 10, y + 38, bw - 20);
+        ctx.fillText(sc.name, x + 10, y + 37, bw - 20);
 
         const timeLabel = `${String(st).padStart(2, "0")}:00 - ${String(en).padStart(2, "0")}:00`;
-        const roomLabel = slot.room || "";
 
-        if (bh >= 66) {
-          ctx.font = "600 11px Inter, system-ui, sans-serif";
-          ctx.fillText(roomLabel ? `📍 ${roomLabel}` : timeLabel, x + 10, y + 56, bw - 20);
+        if (bh >= 52) {
+          ctx.font = "700 11px Inter, system-ui, sans-serif";
+          ctx.fillText(roomLabel ? `📍 ${roomLabel}` : timeLabel, x + 10, y + 54, bw - 20);
         }
-        if (bh >= 86) {
+        if (bh >= 74 && roomLabel) {
           ctx.font = "500 10.5px Inter, system-ui, sans-serif";
-          const extraLine = roomLabel
-            ? `${timeLabel}${grp.prof ? " · " + grp.prof : ""}`
-            : (grp.prof || "");
-          if (extraLine) ctx.fillText(extraLine, x + 10, y + 73, bw - 20);
+          const extraLine = `${timeLabel}${slot.room && grp.prof ? " · " + grp.prof : ""}`;
+          ctx.fillText(extraLine, x + 10, y + 71, bw - 20);
         }
       });
     });
@@ -5366,6 +5364,8 @@ function exportScheduleICS() {
       const stH = pad2(Number(slot.start) || 7);
       const enH = pad2(Number(slot.end) || 9);
       (slot.days || []).forEach(day => {
+      const loc = (slot.room || grp.prof || "").trim();
+      (slot.days || []).forEach(day => {
         if (!dayToJs[day]) return;
         const dateStr = getNextDateForWeekday(dayToJs[day]);
         evIdx++;
@@ -5374,7 +5374,7 @@ function exportScheduleICS() {
           `UID:mallas-ucr-${Date.now()}-${evIdx}@troms`,
           `DTSTAMP:${stamp}`,
           `SUMMARY:${esc(sc.code + " - " + sc.name + " (G" + grp.number + ")")}`,
-          `LOCATION:${esc(slot.room || "")}`,
+          `LOCATION:${esc(loc)}`,
           `DESCRIPTION:${esc("Carrera: " + plan.title + (slot.room ? " | Aula: " + slot.room : "") + (grp.prof ? " | Prof.: " + grp.prof : ""))}`,
           `DTSTART:${dateStr}T${stH}0000`,
           `DTEND:${dateStr}T${enH}0000`,
@@ -5382,7 +5382,6 @@ function exportScheduleICS() {
           "END:VEVENT"
         );
       });
-    });
   });
 
   lines.push("END:VCALENDAR");
