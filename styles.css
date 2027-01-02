@@ -1341,3 +1341,74 @@ body.dark-mode .pin-plan-btn.is-pinned {
   border-color: #fbbf24;
   color: #fef3c7;
 }
+
+/* =========================================================================
+   CONTRASTE EN MODO OSCURO: PLANIFICADOR, CURSOS EN LISTA Y MODAL PDF
+   ========================================================================= */
+body.dark-mode .bg-blue-50\/50 {
+  background-color: #172554 !important;
+  border-color: #3b82f6 !important;
+}
+body.dark-mode .bg-blue-100 {
+  background-color: #1e3a8a !important;
+  border-color: #3b82f6 !important;
+  color: #dbeafe !important;
+}
+body.dark-mode .text-blue-900,
+body.dark-mode .text-blue-800 {
+  color: #dbeafe !important;
+}
+body.dark-mode .text-blue-700 {
+  color: #93c5fd !important;
+}
+
+/* Cursos ya agregados ("✓ En lista") y avisos en verde */
+body.dark-mode .bg-emerald-50,
+body.dark-mode .bg-emerald-50\/70,
+body.dark-mode .bg-emerald-50\/40 {
+  background-color: #064e3b !important;
+  border-color: #10b981 !important;
+}
+body.dark-mode .bg-emerald-100 {
+  background-color: #065f46 !important;
+  border-color: #10b981 !important;
+  color: #d1fae5 !important;
+}
+body.dark-mode .text-emerald-900,
+body.dark-mode .text-emerald-800,
+body.dark-mode .text-emerald-700 {
+  color: #a7f3d0 !important;
+}
+
+/* Avisos en ámbar, rojo, rosa e índigo (Historial, Planificador y Modales) */
+body.dark-mode .bg-amber-50,
+body.dark-mode .bg-amber-50\/80 {
+  background-color: #451a03 !important;
+  border-color: #d97706 !important;
+}
+body.dark-mode .text-amber-950,
+body.dark-mode .text-amber-900,
+body.dark-mode .text-amber-800 {
+  color: #fef3c7 !important;
+}
+body.dark-mode .bg-red-50,
+body.dark-mode .bg-rose-50 {
+  background-color: #450a0a !important;
+  border-color: #ef4444 !important;
+}
+body.dark-mode .text-red-800,
+body.dark-mode .text-red-700,
+body.dark-mode .text-rose-900,
+body.dark-mode .text-rose-800,
+body.dark-mode .text-rose-700 {
+  color: #fecaca !important;
+}
+body.dark-mode .bg-indigo-50 {
+  background-color: #1e1b4b !important;
+  border-color: #6366f1 !important;
+}
+body.dark-mode .text-indigo-900,
+body.dark-mode .text-indigo-800,
+body.dark-mode .text-indigo-700 {
+  color: #e0e7ff !important;
+}
