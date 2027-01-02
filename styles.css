@@ -1412,3 +1412,55 @@ body.dark-mode .text-indigo-800,
 body.dark-mode .text-indigo-700 {
   color: #e0e7ff !important;
 }
+
+/* =========================================================================
+   COLORES DE GRUPOS DEL PLANIFICADOR Y ETIQUETAS DE CHOQUE EN MODO OSCURO
+   ========================================================================= */
+body.dark-mode .bg-violet-100 {
+  background-color: #3b0764 !important;
+  border-color: #a855f7 !important;
+  color: #f3e8ff !important;
+}
+body.dark-mode .text-violet-900 { color: #f3e8ff !important; }
+
+body.dark-mode .bg-amber-100 {
+  background-color: #78350f !important;
+  border-color: #f59e0b !important;
+  color: #fef3c7 !important;
+}
+body.dark-mode .text-amber-900 { color: #fef3c7 !important; }
+
+body.dark-mode .bg-rose-100 {
+  background-color: #4c0519 !important;
+  border-color: #fb7185 !important;
+  color: #ffe4e6 !important;
+}
+body.dark-mode .text-rose-900 { color: #ffe4e6 !important; }
+
+body.dark-mode .bg-cyan-100 {
+  background-color: #164e63 !important;
+  border-color: #22d3ee !important;
+  color: #cffafe !important;
+}
+body.dark-mode .text-cyan-900 { color: #cffafe !important; }
+
+body.dark-mode .bg-fuchsia-100 {
+  background-color: #4a044e !important;
+  border-color: #e879f9 !important;
+  color: #fae8ff !important;
+}
+body.dark-mode .text-fuchsia-900 { color: #fae8ff !important; }
+
+body.dark-mode .bg-lime-100 {
+  background-color: #1a2e05 !important;
+  border-color: #84cc16 !important;
+  color: #ecfccb !important;
+}
+body.dark-mode .text-lime-900 { color: #ecfccb !important; }
+
+/* Etiqueta de choque ("⚠ Choque: ...") legible en modo oscuro */
+body.dark-mode .bg-red-100 {
+  background-color: #7f1d1d !important;
+  border-color: #ef4444 !important;
+  color: #fee2e2 !important;
+}
