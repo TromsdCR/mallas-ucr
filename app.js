@@ -2378,7 +2378,7 @@ function formatSlotSummary(slots) {
     const dStr = (s.days || []).join("-");
     const st = String(s.start).padStart(2, "0") + ":00";
     const en = String(s.end).padStart(2, "0") + ":00";
-    return `${dStr} ${st}-${en}`;
+    return `${dStr} ${st}-${en}${s.room ? ` (${s.room})` : ""}`;
   }).join(" · ");
 }
 
@@ -2658,6 +2658,17 @@ function normalizeCodeKey(code) {
  * Soporta formatos UCR como "L, J 08:00 a 09:50", "K-V 10:00-11:50", "L 13 a 15:50",
  * redondeando los minutos finales >= 30 (ej. :50) a la hora completa siguiente.
  */
+function extractRoomFromLine(rawLine) {
+  if (!rawLine) return "";
+  const m = rawLine.match(/\b((?:\d{4}|AV\d{2})\s+[A-ZÁÉÍÓÚÑ]{2,3}(?:\s*-\s*|\s+)[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s.\-]{1,42})/i);
+  if (!m) return "";
+  return m[1]
+    .replace(/\b(?:EXCLUS(?:IVO|\.)|QUEDA\s+MATRIC|SE\s+IMPARTE|M[AÁ]S\s+\d|AULA\s+\d).*$/i, "")
+    .replace(/\b[LKMJVS](?:[\s,./-]+[LKMJVS])*\s+\d{1,2}:\d{2}.*$/i, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function extractSlotsFromLine(rawLine) {
   const slots = [];
   if (!rawLine) return slots;
@@ -2670,6 +2681,7 @@ function extractSlotsFromLine(rawLine) {
     .replace(/\bViernes\b/gi, "V")
     .replace(/\bS[aá]bado\b/gi, "S");
 
+  const room = extractRoomFromLine(rawLine);
   const regex = /(?:^|[\s(;|])((?:[LKMJVS](?=$|[\s,.:\/\-]))(?:\s*(?:,|\.|\/|-|y|\s)\s*[LKMJVS](?=$|[\s,.:\/\-]))*)\s*:?\s*(\d{1,2})(?::(\d{2}))?\s*(?:a|-|–|—|hasta)\s*(\d{1,2})(?::(\d{2}))?/gi;
   let match;
 
@@ -2686,7 +2698,7 @@ function extractSlotsFromLine(rawLine) {
     const days = Array.from(new Set(daysStr.match(/[LKMJVS]/g) || []));
     if (days.length === 0) continue;
 
-    slots.push({ days, start: startH, end: normalizedEnd });
+    slots.push({ days, start: startH, end: normalizedEnd, room });
   }
 
   return slots;
@@ -2882,6 +2894,18 @@ function parseUcrScheduleText(lines, scope = "eligible") {
 
     if (skipClosedGroup) continue;
 
+    // Capturar nombre del profesor si aparece en la línea del grupo
+    if (currentGroupObj && !currentGroupObj.prof) {
+      const profMatch = line.match(/\bProfesor\s*:\s*([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ\s]{4,60})/i);
+      if (profMatch) {
+        const cleanProf = profMatch[1]
+          .replace(/\b(?:Aula\s+y\s+Edificio|D[ií]a\s+y\s+Hora|Modalidad).*$/i, "")
+          .replace(/\s+/g, " ")
+          .trim();
+        if (cleanProf.length >= 5) currentGroupObj.prof = cleanProf;
+      }
+    }
+
     // 3. Extraer bloques de horario en esta línea
     const slots = extractSlotsFromLine(workingLine);
     if (slots.length > 0) {
@@ -2899,6 +2923,13 @@ function parseUcrScheduleText(lines, scope = "eligible") {
         );
         if (!already) currentGroupObj.slots.push(s);
       });
+    } else if (currentGroupObj && currentGroupObj.slots.length > 0) {
+      // Si el PDF puso el Aula y Edificio en la línea siguiente, asociarlo al bloque sin aula
+      const standaloneRoom = extractRoomFromLine(workingLine);
+      if (standaloneRoom) {
+        const slotWithoutRoom = currentGroupObj.slots.find(s => !s.room);
+        if (slotWithoutRoom) slotWithoutRoom.room = standaloneRoom;
+      }
     }
   }
 
@@ -3086,6 +3117,8 @@ function renderPlannerView() {
             prof: grp.prof || "",
             color,
             isFirstHour: h === st
+            isFirstHour: h === st,
+            room: slot.room || ""
           });
         }
       });
@@ -3129,6 +3162,7 @@ function renderPlannerView() {
               <div class="rounded-md ${e.color.bg} border ${e.color.border} ${e.color.text} px-1.5 py-1 text-[10px] leading-tight h-full">
                 <div class="font-extrabold truncate">${e.code} <span class="font-bold opacity-80">G${e.groupNum}</span></div>
                 ${e.isFirstHour ? `<div class="truncate text-[9px] opacity-90">${e.name}</div>` : ""}
+                ${e.isFirstHour && e.room ? `<div class="truncate text-[8.5px] font-semibold opacity-80">📍 ${e.room}</div>` : ""}
               </div>
             </td>
           `;
@@ -5151,7 +5185,7 @@ function exportSchedulePNG() {
   const padX = 44;
   const headerH = 115;
   const dayHeaderH = 44;
-  const rowH = 58;
+  const rowH = 66;
   const footerH = 46;
   const H = headerH + dayHeaderH + hoursCount * rowH + footerH;
   const timeColW = 92;
@@ -5255,15 +5289,24 @@ function exportSchedulePNG() {
         ctx.fillStyle = pal.text;
         ctx.textAlign = "left";
         ctx.font = "800 14px Inter, system-ui, sans-serif";
-        ctx.fillText(`${sc.code} · G${grp.number}`, x + 10, y + 22, bw - 20);
+        ctx.fillText(`${sc.code} · G${grp.number}`, x + 10, y + 20, bw - 20);
 
         ctx.font = "600 12px Inter, system-ui, sans-serif";
-        ctx.fillText(sc.name, x + 10, y + 40, bw - 20);
+        ctx.fillText(sc.name, x + 10, y + 38, bw - 20);
 
-        if (bh >= 70) {
-          ctx.font = "500 11px Inter, system-ui, sans-serif";
-          const sub = `${String(st).padStart(2, "0")}:00 - ${String(en).padStart(2, "0")}:00${grp.prof ? " · " + grp.prof : ""}`;
-          ctx.fillText(sub, x + 10, y + 58, bw - 20);
+        const timeLabel = `${String(st).padStart(2, "0")}:00 - ${String(en).padStart(2, "0")}:00`;
+        const roomLabel = slot.room || "";
+
+        if (bh >= 66) {
+          ctx.font = "600 11px Inter, system-ui, sans-serif";
+          ctx.fillText(roomLabel ? `📍 ${roomLabel}` : timeLabel, x + 10, y + 56, bw - 20);
+        }
+        if (bh >= 86) {
+          ctx.font = "500 10.5px Inter, system-ui, sans-serif";
+          const extraLine = roomLabel
+            ? `${timeLabel}${grp.prof ? " · " + grp.prof : ""}`
+            : (grp.prof || "");
+          if (extraLine) ctx.fillText(extraLine, x + 10, y + 73, bw - 20);
         }
       });
     });
@@ -5332,7 +5375,8 @@ function exportScheduleICS() {
           `UID:mallas-ucr-${Date.now()}-${evIdx}@troms`,
           `DTSTAMP:${stamp}`,
           `SUMMARY:${esc(sc.code + " - " + sc.name + " (G" + grp.number + ")")}`,
-          `DESCRIPTION:${esc("Carrera: " + plan.title + (grp.prof ? " | " + grp.prof : ""))}`,
+          `LOCATION:${esc(slot.room || "")}`,
+          `DESCRIPTION:${esc("Carrera: " + plan.title + (slot.room ? " | Aula: " + slot.room : "") + (grp.prof ? " | Prof.: " + grp.prof : ""))}`,
           `DTSTART:${dateStr}T${stH}0000`,
           `DTEND:${dateStr}T${enH}0000`,
           `RRULE:FREQ=WEEKLY;COUNT=16;BYDAY=${dayToIcs[day]}`,
