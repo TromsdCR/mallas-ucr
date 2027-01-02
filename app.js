@@ -5363,7 +5363,6 @@ function exportScheduleICS() {
     grp.slots.forEach(slot => {
       const stH = pad2(Number(slot.start) || 7);
       const enH = pad2(Number(slot.end) || 9);
-      (slot.days || []).forEach(day => {
       const loc = (slot.room || grp.prof || "").trim();
       (slot.days || []).forEach(day => {
         if (!dayToJs[day]) return;
@@ -5382,6 +5381,7 @@ function exportScheduleICS() {
           "END:VEVENT"
         );
       });
+    });
   });
 
   lines.push("END:VCALENDAR");
